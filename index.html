@@ -297,6 +297,19 @@
 
   /* ── 마무리 ── */
   .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+  .sharebox{
+    margin-top:12px;background:var(--paper-2);border:1px solid var(--line-2);
+    border-radius:12px;padding:12px;
+  }
+  .sharebox p{margin:0 0 8px;font-size:12px;color:var(--ink-3);line-height:1.5}
+  .sharebox textarea{
+    width:100%;min-height:148px;resize:vertical;
+    border:1px solid var(--line);border-radius:8px;
+    background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:13px;line-height:1.6;
+    padding:10px;
+    -webkit-user-select:text;user-select:text;
+  }
   .btn{
     min-height:50px;border-radius:13px;cursor:pointer;font-family:inherit;
     font-size:14.5px;font-weight:600;
@@ -667,6 +680,7 @@
         '<button class="btn primary" type="button" id="shareBtn">'+IC.share+' 결과 공유</button>'+
         '<button class="btn" type="button" id="againBtn">'+IC.back2+' 다시 진단</button>'+
       '</div>'+
+      '<div class="sharebox" id="shareBox" hidden><p>아래 내용을 길게 눌러 복사해 보내셔도 됩니다.</p><textarea id="shareText" readonly></textarea></div>'+
 
       '<p class="foot"><b>홀리템 모먼츠</b> · 겨울 살림 진단<br>'+
       '이 진단은 생활 습관을 정리한 참고 자료입니다. 소비전력은 제조사 표시값, 요금은 누진 단계에 따라 달라지므로 금액 대신 kWh로 비교했습니다. 제품 가격·재고는 판매처 기준이며 달라질 수 있습니다.</p>'+
@@ -729,20 +743,36 @@
     var url = "https://holyyomi.github.io/winter-check/";
     if(navigator.share){
       navigator.share({title:"내 겨울 난방비·집콕 불편 10초 자가진단", text:text, url:url})
-        .catch(function(){ copy(text); });
+        .catch(function(){ copy(text); showTextBox(text); });
       return;
     }
     copy(text);
+    showTextBox(text);
+  }
+
+  function showTextBox(text){
+    var box = document.getElementById('shareBox');
+    var ta = document.getElementById('shareText');
+    if(!box || !ta){ showToast("결과를 준비하지 못했습니다"); return; }
+    ta.value = text;
+    box.hidden = false;
+    box.scrollIntoView({block:'center', behavior:'smooth'});
+    showToast("아래 칸을 길게 눌러 복사해 주세요");
   }
 
   function copy(text){
-    var done = function(){ showToast("진단 결과를 복사했습니다"); };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
-    } else { legacyCopy(text, done); }
+      navigator.clipboard.writeText(text).then(
+        function(){ showToast("진단 결과를 복사했습니다"); },
+        function(){ if(!legacyCopy(text)) showTextBox(text); }
+      );
+      return;
+    }
+    if(!legacyCopy(text)) showTextBox(text);
   }
 
-  function legacyCopy(text, done){
+  function legacyCopy(text){
+    var ok = false;
     var ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly','');
@@ -750,9 +780,10 @@
     ta.style.left = '-9999px';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); done(); }
-    catch(e){ showToast("복사가 막혀 있습니다. 화면을 길게 눌러 복사해 주세요"); }
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
     document.body.removeChild(ta);
+    if(ok) showToast("진단 결과를 복사했습니다");
+    return ok;
   }
 
   render();
