@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>겨울 집콕 10초 자가진단</title>
+<meta name="description" content="가장 시린 순간 세 가지만 고르면, 이번 겨울 전기요금을 줄이는 순서와 상황에 맞는 해결템을 바로 알려드립니다.">
+<meta property="og:title" content="내 겨울 난방비·집콕 불편 10초 자가진단">
+<meta property="og:description" content="3문항, 10초. 가장 시린 순간으로 보는 이번 겨울 전기요금 절약 순서.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF6EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">
+<style>
+  :root{
+    --paper:#FBF6EC;
+    --paper-2:#F3EADB;
+    --card:#FFFDF8;
+    --ink:#23201C;
+    --ink-2:#5C5449;
+    --ink-3:#8A8072;
+    --line:#E7DBC7;
+    --line-2:#D9C9AF;
+    --ember:#B94E24;
+    --ember-2:#E0773C;
+    --ember-soft:#F6E2D3;
+    --pine:#2E473C;
+    --pine-soft:#DDE6DF;
+    --seal:#A93A2D;
+    --shadow:0 20px 44px -28px rgba(70,45,20,.55);
+    --shadow-soft:0 10px 26px -20px rgba(70,45,20,.5);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#111417;
+      --paper-2:#161A1E;
+      --card:#1A1F24;
+      --ink:#F3ECE1;
+      --ink-2:#B6ADA1;
+      --ink-3:#8B8378;
+      --line:#2B3238;
+      --line-2:#3A434B;
+      --ember:#F2915C;
+      --ember-2:#FFB07A;
+      --ember-soft:#33231C;
+      --pine:#9FC0AC;
+      --pine-soft:#1F2B25;
+      --seal:#E27B66;
+      --shadow:0 22px 48px -26px rgba(0,0,0,.8);
+      --shadow-soft:0 10px 26px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;line-height:1.7;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .wrap{
+    width:100%;max-width:520px;margin:0 auto;
+    padding:22px 20px calc(40px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:760px){
+    .wrap{max-width:760px;padding:40px 28px 64px}
+  }
+
+  /* ── 머리말 ── */
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:20px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;
+  }
+  .brand svg{width:18px;height:18px;flex:none}
+  .season{
+    font-size:12px;font-weight:600;color:var(--ember);
+    border:1px solid var(--line-2);border-radius:999px;
+    padding:4px 11px;white-space:nowrap;
+  }
+
+  /* ── 진행 ── */
+  .progress{display:flex;align-items:center;gap:8px;margin-bottom:26px}
+  .seg{
+    flex:1;height:4px;border-radius:999px;background:var(--line);
+    overflow:hidden;
+  }
+  .seg i{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--ember),var(--ember-2));
+    transition:width .35s ease;
+  }
+  .seg.on i{width:100%}
+  .step-no{
+    font-size:12px;font-weight:700;color:var(--ink-3);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+
+  /* ── 질문 ── */
+  .q-kicker{
+    font-size:12.5px;font-weight:700;color:var(--ember);
+    letter-spacing:.08em;margin:0 0 8px;
+  }
+  h1{
+    font-family:Jua,"Apple SD Gothic Neo",Pretendard,sans-serif;
+    font-size:clamp(25px,7.4vw,34px);
+    line-height:1.34;letter-spacing:-0.02em;
+    margin:0 0 6px;color:var(--ink);
+    font-weight:400;
+  }
+  .q-sub{margin:0 0 22px;color:var(--ink-2);font-size:14.5px;line-height:1.65}
+
+  .opts{display:grid;gap:10px;margin:0;padding:0;border:0}
+  .opt{
+    display:flex;align-items:center;gap:14px;width:100%;
+    text-align:left;cursor:pointer;
+    background:var(--card);color:inherit;
+    border:1px solid var(--line);border-radius:16px;
+    padding:14px 15px;min-height:64px;
+    font-family:inherit;font-size:16px;line-height:1.4;
+    box-shadow:var(--shadow-soft);
+    transition:transform .14s ease,border-color .18s ease,background .18s ease;
+  }
+  .opt:active{transform:scale(.985)}
+  .opt:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+  .opt .ic{
+    flex:none;width:44px;height:44px;border-radius:13px;
+    background:var(--paper-2);
+    display:grid;place-items:center;
+  }
+  .opt .ic svg{width:26px;height:26px}
+  .opt .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .opt .lb{font-weight:600;font-size:16px;letter-spacing:-0.01em}
+  .opt .sm{font-size:12.5px;color:var(--ink-3);line-height:1.45}
+  .opt[aria-pressed="true"]{
+    border-color:var(--ember);
+    background:var(--ember-soft);
+  }
+  .opt[aria-pressed="true"] .ic{background:var(--card)}
+  .opts.row{grid-template-columns:1fr}
+  @media (min-width:560px){
+    .opts.row{grid-template-columns:repeat(3,1fr)}
+    .opts.row .opt{flex-direction:column;align-items:flex-start;gap:10px;min-height:104px}
+  }
+  .back{
+    margin-top:18px;background:none;border:0;padding:8px 0;cursor:pointer;
+    color:var(--ink-3);font-family:inherit;font-size:13.5px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .back:hover{color:var(--ink)}
+
+  /* ── 결과 ── */
+  .res-head{margin-bottom:18px}
+  .res-head .kicker{
+    display:inline-block;font-size:12px;font-weight:700;color:var(--pine);
+    background:var(--pine-soft);border-radius:8px;padding:4px 10px;
+    letter-spacing:.04em;margin-bottom:10px;
+  }
+  .res-head h1{font-size:clamp(24px,7vw,32px);margin-bottom:10px}
+  .res-head p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+  .rx{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:24px 20px 20px;
+    box-shadow:var(--shadow);
+    margin-bottom:16px;
+    overflow:hidden;
+  }
+  .rx::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--ember),var(--ember-2));
+  }
+  .rx-h{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin-bottom:4px;
+  }
+  .rx-h .t{
+    font-family:Jua,pretendard,sans-serif;font-size:19px;letter-spacing:-0.01em;
+  }
+  .rx-h .n{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .rx-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 12px}
+  .rx-tags span{
+    font-size:11.5px;color:var(--ink-2);background:var(--paper-2);
+    border-radius:6px;padding:3px 8px;white-space:nowrap;
+  }
+  .rx-q{
+    margin:0 0 18px;font-size:14px;color:var(--ink-2);
+  }
+  .rx-q b{color:var(--ink);font-weight:600}
+
+  .cmp{
+    display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;
+    margin-bottom:14px;
+  }
+  .cmp .box{
+    background:var(--paper-2);border-radius:12px;padding:11px 12px;
+    min-width:0;
+  }
+  .cmp .box.after{background:var(--pine-soft)}
+  .cmp .who{font-size:11.5px;color:var(--ink-3);display:block;margin-bottom:3px}
+  .cmp .box.after .who{color:var(--pine)}
+  .cmp .val{font-size:14px;font-weight:600;line-height:1.4;word-break:keep-all}
+  .cmp .arrow{display:grid;place-items:center;color:var(--ink-3);font-size:15px}
+
+  .saved{
+    border-top:1px dashed var(--line-2);padding-top:14px;margin-bottom:16px;
+  }
+  .saved .num{
+    font-family:Jua,pretendard,sans-serif;
+    font-size:clamp(24px,7vw,30px);color:var(--ember);
+    letter-spacing:-0.01em;line-height:1.25;display:block;
+  }
+  .saved .cap{font-size:13px;color:var(--ink-2)}
+  .fine{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:8px 0 0}
+
+  .tips{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .tips li{
+    position:relative;padding-left:20px;font-size:14px;color:var(--ink-2);line-height:1.62;
+  }
+  .tips li::before{
+    content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;
+    border-radius:50%;background:var(--ember-2);
+  }
+
+  /* ── 해결템 ── */
+  .solve{margin-top:26px}
+  .solve-h{
+    display:flex;align-items:center;gap:8px;margin:0 0 4px;
+    font-family:Jua,pretendard,sans-serif;font-size:19px;
+  }
+  .solve-h svg{width:19px;height:19px;flex:none}
+  .disclosure{
+    font-size:12.5px;line-height:1.65;color:var(--ink-2);
+    background:var(--paper-2);border-radius:10px;
+    padding:10px 12px;margin:10px 0 14px;
+    word-break:keep-all;
+  }
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px 17px;margin-bottom:11px;box-shadow:var(--shadow-soft);
+  }
+  .item.main{border-color:var(--line-2);box-shadow:var(--shadow)}
+  .item-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .rank{
+    flex:none;font-size:11px;font-weight:700;letter-spacing:.02em;
+    border-radius:7px;padding:3px 8px;white-space:nowrap;
+  }
+  .item.main .rank{background:var(--ember);color:var(--card)}
+  @media (prefers-color-scheme: dark){ .item.main .rank{color:#181410} }
+  .item:not(.main) .rank{background:var(--paper-2);color:var(--ink-2)}
+  .item .nm{
+    font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-0.01em;
+    word-break:keep-all;flex:1;min-width:0;
+  }
+  .item .pr{
+    font-size:13px;color:var(--ink-2);margin-bottom:6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .item .why{
+    font-size:13.5px;color:var(--ink-2);line-height:1.62;margin:0 0 11px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
+  .chip{
+    font-size:11.5px;color:var(--ink-2);background:var(--paper-2);
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;min-height:48px;
+    border-radius:12px;text-decoration:none;
+    font-size:15px;font-weight:700;letter-spacing:-0.01em;
+    background:var(--ember);color:#FFF8F1;
+    border:1px solid transparent;
+  }
+  @media (prefers-color-scheme: dark){ .cta{color:#191410} }
+  .item:not(.main) .cta{
+    background:transparent;color:var(--ink);
+    border-color:var(--line-2);font-weight:600;font-size:14px;min-height:44px;
+  }
+  .cta svg{width:15px;height:15px}
+  .link-note{font-size:11.5px;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
+  .shop-all{
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    font-size:13px;color:var(--pine);text-decoration:none;
+    border-bottom:1px solid var(--pine);padding-bottom:1px;margin-top:6px;
+  }
+  .shop-all svg{width:12px;height:12px;flex:none}
+
+  /* ── 마무리 ── */
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+  .btn{
+    min-height:50px;border-radius:13px;cursor:pointer;font-family:inherit;
+    font-size:14.5px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    border:1px solid var(--line-2);background:var(--card);color:var(--ink);
+  }
+  .btn.primary{background:var(--pine);border-color:transparent;color:#F6F2E8}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#12160F} }
+  .btn svg{width:16px;height:16px}
+  .btn:active{transform:scale(.985)}
+
+  .foot{
+    margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--ink-3);line-height:1.75;
+  }
+  .foot b{color:var(--ink-2);font-weight:600}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    background:var(--ink);color:var(--paper);
+    font-size:13.5px;padding:11px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+    z-index:9;max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .fadein{animation:fade .32s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span>홀리템 모먼츠 · 겨울 살림 진단</span>
+    </div>
+    <span class="season">12월 · 집콕</span>
+  </header>
+
+  <div id="app" aria-live="polite"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ───────────────────────────────────────────────
+     진단 데이터
+     · 소비전력은 제조사 표시값, 요금은 kWh로만 비교합니다.
+     · 제휴 링크는 워크스페이스에 검증 저장된 정식 URL만 씁니다.
+     ─────────────────────────────────────────────── */
+  var AFF_IRIVER = "https://naver.me/xDCWWHpE";
+  var AFF_PUREPOT = "https://smartstore.naver.com/purepot_korea/products/12139891322?NaPm=ct%3Dmx744svx%7Cci%3Daffiliate%7Ctr%3Daff%7Ctrx%3D1016956063127840%7Chk%3D168af948262baa3dcd5c523e5d23d1ae98843eae";
+  var AFF_DUPLEX = "https://naver.me/Gy3WhUx6";
+  var AFF_CSHOP  = "https://cshop.naver.com/holytem";
+
+  var P = {
+    purepot:{
+      nm:"퓨어팟 신발건조기 더 퓨어폭스 ECO",
+      pr:"39,800원 · 무료배송",
+      chips:["운동화 2켤레","접이식","30분"],
+      url:AFF_PUREPOT, cta:"제품 정보 보기",
+      generic:"비·눈이 잦은 계절에는 신발 한 켤레를 말리는 시간이 하루를 바꿉니다.",
+      why:{
+        rainy:"운동화 안쪽까지 30분. 비가 6일 이어져도 신발이 바닥에 쌓이지 않습니다.",
+        bath:"욕실에서 못 말린 수건·슬리퍼까지 같이. 문 닫고 돌리는 동안 다른 일을 합니다."
+      }
+    },
+    iriver:{
+      nm:"아이리버 USB 온열 방석 IHP-270U",
+      pr:"74,000원 → 37,900원",
+      chips:["USB 10W","12시간 자동 차단","리뷰 1,851"],
+      url:AFF_IRIVER, cta:"제품 정보 보기",
+      generic:"앉아 있는 시간이 긴 곳이라면, 발밑보다 먼저 엉덩이를 데우는 쪽이 체감이 큽니다.",
+      why:{
+        seat:"1,500W 히터 대신 10W. 앉는 순간부터 엉덩이와 허벅지가 따뜻합니다.",
+        back:"허리를 받치는 자리가 따뜻하면, 찜질기 없이 버티는 시간이 늘어납니다.",
+        hand:"손이 시린 날, 주머니에 넣는 대신 앉아 있는 동안 온기가 유지됩니다."
+      }
+    },
+    hani:{
+      nm:"한일의료기 프리볼트 온열찜질기",
+      pr:"53,800원",
+      chips:["20분 타이머","프리볼트","허리·배"],
+      url:AFF_CSHOP, cta:"크리에이터샵 열기", shopLevel:true,
+      note:"샵에서 「한일의료기 프리볼트 온열찜질기」로 확인하실 수 있습니다.",
+      generic:"하루 20분씩 짧게 쓰는 쪽이 켜둔 채 지내는 것보다 부담이 적습니다.",
+      why:{
+        back:"허리·배 20분. 전기장판처럼 밤새 켜두지 않아도 됩니다.",
+        seat:"허리까지 같이 시린 날, 방석 위에 얹어 20분.",
+        hand:"손끝이 시린 날, 무릎 위에 올려두면 손까지 덥혀집니다."
+      }
+    },
+    hottehat:{
+      nm:"핫뜨하트 오로라 듀얼 충전식 손난로",
+      pr:"39,900원",
+      chips:["듀얼 발열","단계 조절","보조배터리 충전"],
+      url:AFF_CSHOP, cta:"크리에이터샵 열기", shopLevel:true,
+      note:"샵에서 「핫뜨하트 오로라 듀얼 충전식 손난로」로 확인하실 수 있습니다.",
+      generic:"야외에 오래 있다면, 손에 쥐고 있는 시간이 긴 쪽이 결국 손난로입니다.",
+      why:{
+        hand:"한 번 충전으로 하루. 보조배터리로 충전되면 가방에 하나로 겨울이 정리됩니다.",
+        back:"무릎·배 위에 얹어두는 용도로도. 휴대가 가벼운 쪽이 결국 손이 갑니다."
+      }
+    },
+    duplex:{
+      nm:"듀플렉스 PTC 미니 온풍기 DP-AK15FH",
+      pr:"52,900원 → 29,800원",
+      chips:["PTC 1,500W","미니 사이즈","30분"],
+      url:AFF_DUPLEX, cta:"제품 정보 보기",
+      generic:"짧게 켜고 끄는 용도라면 1,500W라도 30분이면 0.75 kWh입니다.",
+      why:{
+        bath:"문 닫고 30분. 거울 김서림이 3분이면 사라집니다.",
+        rainy:"빨래가 안 마르는 날, 욕실 문 닫고 30분이면 신발 옆까지 덥혀집니다.",
+        seat:"책상 아래 30분이면 발밑부터. 8시간 켜두지 않는 게 요령입니다.",
+        back:"허리보다 발밑이 시린 날, 30분만 켜는 용도로."
+      }
+    }
+  };
+
+  var D = {
+    rainy:{
+      lb:"비 오는 날, 젖은 신발", sm:"현관에 하루 종일 젖은 운동화",
+      head:"당신의 겨울은 마르지 않는 신발에서 시작됩니다",
+      pair:["purepot","duplex"],
+      before:{who:"신문지 하루", val:"공짜, 대신 하루"},
+      after:{who:"건조 30분", val:"30분, 바로 신음"},
+      saved:null,
+      savedCap:"신문지로 하루를 기다리는 대신, 30분 뒤 바로 신습니다.",
+      savedTail:"젖은 신발이 바닥에 쌓이지 않습니다",
+      tips:[
+        "비가 6일 이어지면 신발 6켤레가 동시에 젖습니다. 말릴 자리를 먼저 정해두세요.",
+        "신문지는 냄새가 덜하지만 하루가 걸립니다. 다음 날 또 젖는 날엔 시간이 이깁니다.",
+        "신발은 바닥에서 살짝 띄워 바람이 통하게 두면 안쪽까지 훨씬 빨리 마릅니다."
+      ]
+    },
+    seat:{
+      lb:"의자에 앉으면 엉덩이가 시림", sm:"사무실·독서실, 앉은 지 10분",
+      head:"당신의 겨울은 의자 위에서 가장 춥습니다",
+      pair:["iriver","duplex"],
+      before:{who:"히터 1,500W · 8시간", val:"12 kWh"},
+      after:{who:"방석 10W · 8시간", val:"0.08 kWh"},
+      saved:"하루 11.9 kWh",
+      savedTail:"한 달(30일)이면 358 kWh",
+      savedCap:"같은 시간을 앉아 있어도 쓰는 전력이 150분의 1입니다.",
+      tips:[
+        "히터를 8시간 켜두기보다 앉는 자리만 데우는 쪽이 총 kWh가 훨씬 적습니다.",
+        "방석은 1인용이라 의자 앞쪽만 따뜻합니다. 허리까지 덮는 얇은 담요를 얹으면 체감이 다릅니다.",
+        "USB 전원이면 책상에서 쓰기 편합니다. 사내 규정만 한 번 확인하세요."
+      ]
+    },
+    back:{
+      lb:"허리·배가 뻐근함", sm:"소파에 앉아 있으면 허리부터",
+      head:"당신의 겨울은 허리에서 옵니다",
+      pair:["hani","iriver"],
+      before:{who:"전기장판 · 8시간", val:"1.2 kWh"},
+      after:{who:"찜질기 · 20분", val:"0.013 kWh"},
+      saved:"하루 1.19 kWh",
+      savedTail:"한 달(30일)이면 36 kWh",
+      savedCap:"켜두는 시간이 다르면 한 달 값도 100배 차이 납니다.",
+      tips:[
+        "찜질기 20분이면 허리가 풀립니다. 잠들면 화상 위험이 있어 타이머는 필수입니다.",
+        "전기장판은 켜둔 시간만큼 그대로 요금이 됩니다. 밤새 켜는 습관부터 줄이세요.",
+        "따뜻하게 한 뒤 10분 스트레칭을 붙이면 온기가 훨씬 오래 갑니다."
+      ]
+    },
+    hand:{
+      lb:"출퇴근 손끝이 시림", sm:"장갑을 껴도 남는 20분",
+      head:"당신의 겨울은 손끝에서 먼저 옵니다",
+      pair:["hottehat","hani"],
+      before:{who:"일회용 하루 1개", val:"12월 12,000원"},
+      after:{who:"충전식 1회 충전", val:"하루 종일"},
+      saved:"12월 12,000원",
+      savedTail:"내년 12월까지 두 번이면 본전",
+      savedCap:"12월만 쓰는 계산이면, 한 해 두 번으로 값이 갚입니다.",
+      tips:[
+        "일회용은 하루 한 개씩, 12월이면 12,000원입니다. 충전식은 한 번 충전으로 하루를 갑니다.",
+        "충전 중 발열이 고른지, KC 인증이 있는지 먼저 확인하세요.",
+        "비행기 반입은 기내 규정이 다릅니다. 보조배터리와 같은 기준으로 보세요."
+      ]
+    },
+    bath:{
+      lb:"욕실 들어서는 순간", sm:"문 열고 들어선 3초",
+      head:"당신의 겨울은 욕실 3초에서 결정됩니다",
+      pair:["duplex","purepot"],
+      before:{who:"매일 1시간 켜두기", val:"1.5 kWh/일"},
+      after:{who:"문 닫고 30분", val:"0.75 kWh/일"},
+      saved:"한 달 22 kWh",
+      savedTail:"3단 누진이면 6천 원대",
+      savedCap:"켜둔 채 나오는 시간만 줄여도 한 달 22 kWh가 사라집니다.",
+      tips:[
+        "1,500W 온풍기 30분이면 0.75 kWh. 매일이면 한 달 22 kWh입니다.",
+        "문을 닫고 30분만. 켜둔 채 나오면 그대로 요금이 됩니다.",
+        "습한 날은 문을 조금 열어두는 편이 안전합니다."
+      ]
+    }
+  };
+
+  var PLACE = {
+    home:{lb:"집", sm:"집에서 보내는 시간이 많다",
+      line:"집에서 보내는 시간이 긴 만큼, 작은 불편이 하루 종일 따라옵니다."},
+    office:{lb:"사무실·독서실", sm:"내 자리에서만 버틴다",
+      line:"사무실·독서실은 히터를 마음대로 못 켜고 끕니다. 내 자리만 데우는 쪽이 현실적입니다."},
+    outdoor:{lb:"야외", sm:"출퇴근·이동이 많다",
+      line:"야외에서는 전기보다 몸에 붙이는 쪽이 먼저입니다. 충전 방식과 인증을 확인하세요."}
+  };
+
+  var WORRY = {
+    high:{lb:"고지서 열기가 무섭다", sm:"누진 구간이 걱정된다",
+      tip:"누진 3단에 걸리면 같은 kWh도 단가가 크게 올라갑니다. 금액보다 총 kWh를 먼저 보세요."},
+    mid:{lb:"조금은 신경 쓰인다", sm:"작년보다 올라서",
+      tip:"같은 사용량도 집집마다 금액이 다릅니다. 금액보다 kWh로 비교하세요."},
+    low:{lb:"아직은 여유 있다", sm:"1월에 오르면 그때",
+      tip:"지금의 습관이 1월 고지서를 바꿉니다. 1~2월에 구간이 올라가는 집이 가장 많습니다."}
+  };
+
+  /* ── 아이콘 ── */
+  var IC = {
+    rainy:'<svg viewBox="0 0 24 24" fill="none" stroke="#5E7F93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h10.2a3.3 3.3 0 0 0 .2-6.6 4.6 4.6 0 0 0-8.8-1.2A3.4 3.4 0 0 0 7 15Z"/><path d="M8 18l-.8 2M12 18l-.8 2M16 18l-.8 2"/></svg>',
+    seat:'<svg viewBox="0 0 24 24" fill="none" stroke="#B94E24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V7.5A2.5 2.5 0 0 1 9.5 5h5A2.5 2.5 0 0 1 17 7.5V11"/><path d="M5 11.5A1.5 1.5 0 0 1 6.5 13H8v3h8v-3h1.5A1.5 1.5 0 0 1 19 14.5V17"/><path d="M8.5 20v-4M15.5 20v-4"/></svg>',
+    back:'<svg viewBox="0 0 24 24" fill="none" stroke="#A93A2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a2 2 0 1 0 0-.01"/><path d="M12 7v6"/><path d="M8.4 9.5c1.4.8 2.4 1 3.6 1s2.2-.2 3.6-1"/><path d="M9 21l3-5 3 5"/></svg>',
+    hand:'<svg viewBox="0 0 24 24" fill="none" stroke="#2E473C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V7a1.5 1.5 0 0 1 3 0v7.5c0 3-2 6-5.2 6-2 0-3.4-.8-4.6-2.4L4 14.2a1.6 1.6 0 0 1 2.5-2l1.5 1.6"/></svg>',
+    bath:'<svg viewBox="0 0 24 24" fill="none" stroke="#B94E24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5h17"/><path d="M5 12.5V8.2A1.7 1.7 0 0 1 6.7 6.5h1.1"/><path d="M5.6 12.5v2.6A3.4 3.4 0 0 0 9 18.5h6a3.4 3.4 0 0 0 3.4-3.4v-2.6"/><path d="M8.6 20.2 7.8 22M15.4 20.2l.8 1.8"/><path d="M8.2 4.4c0 .9.9 1.1.9 2"/></svg>',
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg>',
+    office:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.9A1.9 1.9 0 0 1 10.9 4h2.2A1.9 1.9 0 0 1 15 5.9v1.6"/><path d="M3 12.6h18"/></svg>',
+    outdoor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.4" cy="6.6" r="2"/><path d="M2 20.5h20"/><path d="M4.5 20.5 11 9.5l6.5 11"/></svg>',
+    leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 5 8.5 5 15a5 5 0 0 0 5 5c6.5 0 10-5 10-15Z"/><path d="M9 20c0-5 3-8 8-10"/></svg>',
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>',
+    back2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v4h4"/></svg>',
+    out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>'
+  };
+
+  var app = document.getElementById('app');
+  var toast = document.getElementById('toast');
+  var state = {step:1, d:null, p:null, w:null};
+  var lastResult = null;
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function progress(){
+    var n = state.step > 3 ? 3 : state.step;
+    var label = state.step > 3 ? "진단 완료" : "10초 진단";
+    return '<div class="progress">'+
+      [1,2,3].map(function(i){return '<span class="seg'+(i<=n?' on':'')+'"><i></i></span>';}).join('')+
+      '<span class="step-no">'+label+'</span></div>';
+  }
+
+  function q1(){
+    var items = [
+      ["rainy","비 오는 날, 젖은 신발","현관에 하루 종일 젖은 운동화"],
+      ["seat","의자에 앉으면 엉덩이가 시림","사무실·독서실, 앉은 지 10분"],
+      ["back","허리·배가 뻐근함","소파에 앉아 있으면 허리부터"],
+      ["hand","출퇴근 손끝이 시림","장갑을 껴도 남는 20분"],
+      ["bath","욕실 들어서는 순간","문 열고 들어선 3초"]
+    ];
+    return '<section class="fadein">'+progress()+
+      '<p class="q-kicker">Q1 · 가장 시린 순간</p>'+
+      '<h1>요즘 하루 중<br>가장 시린 순간은?</h1>'+
+      '<p class="q-sub">한 가지만 고르면 됩니다. 나머지는 제가 짐작해서 채웁니다.</p>'+
+      '<div class="opts">'+items.map(function(o){
+        return '<button class="opt" type="button" data-k="'+o[0]+'" aria-pressed="'+(state.d===o[0])+'">'+
+          '<span class="ic">'+IC[o[0]]+'</span>'+
+          '<span class="tx"><span class="lb">'+o[1]+'</span><span class="sm">'+o[2]+'</span></span>'+
+        '</button>';
+      }).join('')+'</div></section>';
+  }
+
+  function q2(){
+    return '<section class="fadein">'+progress()+
+      '<p class="q-kicker">Q2 · 주로 쓰는 장소</p>'+
+      '<h1>그 순간은<br>주로 어디인가요?</h1>'+
+      '<p class="q-sub">같은 불편도 장소에 따라 해법이 달라집니다.</p>'+
+      '<div class="opts row">'+Object.keys(PLACE).map(function(k){
+        var o = PLACE[k];
+        return '<button class="opt" type="button" data-k="'+k+'" aria-pressed="'+(state.p===k)+'">'+
+          '<span class="ic">'+IC[k]+'</span>'+
+          '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
+        '</button>';
+      }).join('')+'</div>'+
+      '<button class="back" type="button" data-back="1">← 이전 질문</button></section>';
+  }
+
+  function q3(){
+    return '<section class="fadein">'+progress()+
+      '<p class="q-kicker">Q3 · 마지막 한 가지</p>'+
+      '<h1>이번 달 전기요금,<br>얼마나 신경 쓰이나요?</h1>'+
+      '<p class="q-sub">금액은 집집마다 다르니, 부담 정도만 알려주세요.</p>'+
+      '<div class="opts">'+Object.keys(WORRY).map(function(k){
+        var o = WORRY[k];
+        return '<button class="opt" type="button" data-k="'+k+'" aria-pressed="'+(state.w===k)+'">'+
+          '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
+        '</button>';
+      }).join('')+'</div>'+
+      '<button class="back" type="button" data-back="2">← 이전 질문</button></section>';
+  }
+
+  function pick(d, p){
+    var pair = D[d].pair.slice();
+    if(p === "office" && pair[0] !== "iriver") pair[1] = "iriver";
+    if(p === "outdoor" && pair[0] !== "hottehat") pair[1] = "hottehat";
+    if(pair[0] === pair[1]) pair[1] = (pair[0] === "iriver" ? "duplex" : "iriver");
+    return pair;
+  }
+
+  function itemHTML(key, rank, d, p){
+    var it = P[key];
+    var why = it.why[d] || it.generic || it.why.seat || it.why.back;
+    var main = rank === 1;
+    return '<article class="item'+(main?' main':'')+'">'+
+      '<div class="item-top"><span class="rank">'+(main?'1순위':'2순위')+'</span>'+
+        '<span class="nm">'+esc(it.nm)+'</span></div>'+
+      '<p class="pr">'+esc(it.pr)+'</p>'+
+      '<p class="why">'+esc(why)+'</p>'+
+      '<div class="chips">'+it.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div>'+
+      '<a class="cta" href="'+it.url+'" target="_blank" rel="noopener sponsored">'+esc(it.cta)+' '+IC.out+'</a>'+
+      (it.note ? '<p class="link-note">'+esc(it.note)+'</p>' : '')+
+    '</article>';
+  }
+
+  function result(){
+    var d = D[state.d], p = PLACE[state.p], w = WORRY[state.w];
+    var pair = pick(state.d, state.p);
+    var tips = d.tips.concat([w.tip]);
+    lastResult = {d:state.d, p:state.p, w:state.w, pair:pair};
+
+    var savedHTML = '<div class="saved">'+
+      '<span class="num">'+esc(d.saved || "말리는 시간 30분")+'</span>'+
+      '<span class="cap">'+esc(d.savedTail || d.savedCap)+'</span>'+
+      '<p class="fine">'+esc(d.savedCap)+'</p>'+
+      (d.saved ? '<p class="fine">소비전력은 제조사 표시값 기준입니다. 히터는 온도 조절로 실제 덜 돌아갑니다.</p>' : '')+
+    '</div>';
+
+    return '<section class="fadein">'+
+      '<div class="res-head">'+
+        '<span class="kicker">진단 완료</span>'+
+        '<h1>'+esc(d.head)+'</h1>'+
+        '<p>'+esc(p.line)+'</p>'+
+      '</div>'+
+
+      '<div class="rx">'+
+        '<div class="rx-h"><span class="t">겨울 처방</span><span class="n">10초 진단</span></div>'+
+        '<div class="rx-tags"><span>'+esc(p.lb)+'</span><span>'+esc(w.lb)+'</span></div>'+
+        '<p class="rx-q"><b>'+esc(d.lb)+'</b> · '+esc(d.sm)+'.</p>'+
+        '<div class="cmp">'+
+          '<div class="box"><span class="who">지금 방식</span><span class="val">'+esc(d.before.who)+'<br>'+esc(d.before.val)+'</span></div>'+
+          '<div class="arrow">→</div>'+
+          '<div class="box after"><span class="who">바꾸면</span><span class="val">'+esc(d.after.who)+'<br>'+esc(d.after.val)+'</span></div>'+
+        '</div>'+
+        savedHTML+
+        '<ul class="tips">'+tips.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+      '</div>'+
+
+      '<div class="solve">'+
+        '<h2 class="solve-h">'+IC.leaf+' 상황에 맞는 해결템</h2>'+
+        '<p class="disclosure">이 링크를 통해 구매가 이루어질 경우 네이버 쇼핑 커넥트 활동의 일환으로 수수료를 제공받습니다.</p>'+
+        itemHTML(pair[0], 1, state.d, state.p)+
+        itemHTML(pair[1], 2, state.d, state.p)+
+        '<a class="shop-all" href="'+AFF_CSHOP+'" target="_blank" rel="noopener sponsored">겨울 살림템 전체 보기 '+IC.out+'</a>'+
+      '</div>'+
+
+      '<div class="acts">'+
+        '<button class="btn primary" type="button" id="shareBtn">'+IC.share+' 결과 공유</button>'+
+        '<button class="btn" type="button" id="againBtn">'+IC.back2+' 다시 진단</button>'+
+      '</div>'+
+
+      '<p class="foot"><b>홀리템 모먼츠</b> · 겨울 살림 진단<br>'+
+      '이 진단은 생활 습관을 정리한 참고 자료입니다. 소비전력은 제조사 표시값, 요금은 누진 단계에 따라 달라지므로 금액 대신 kWh로 비교했습니다. 제품 가격·재고는 판매처 기준이며 달라질 수 있습니다.</p>'+
+    '</section>';
+  }
+
+  function render(){
+    if(state.step === 1) app.innerHTML = q1();
+    else if(state.step === 2) app.innerHTML = q2();
+    else if(state.step === 3) app.innerHTML = q3();
+    else app.innerHTML = result();
+    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+    bind();
+  }
+
+  function bind(){
+    app.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.dataset.k;
+        if(state.step === 1){ state.d = k; state.step = 2; }
+        else if(state.step === 2){ state.p = k; state.step = 3; }
+        else { state.w = k; state.step = 4; }
+        render();
+      });
+    });
+    app.querySelectorAll('[data-back]').forEach(function(b){
+      b.addEventListener('click', function(){ state.step = Number(b.dataset.back); render(); });
+    });
+    var again = document.getElementById('againBtn');
+    if(again) again.addEventListener('click', function(){
+      state = {step:1, d:null, p:null, w:null};
+      render();
+    });
+    var share = document.getElementById('shareBtn');
+    if(share) share.addEventListener('click', doShare);
+  }
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(showToast.t);
+    showToast.t = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+
+  function resultText(){
+    if(!lastResult) return "";
+    var d = D[lastResult.d], p = PLACE[lastResult.p];
+    var pair = lastResult.pair;
+    return "내 겨울 난방비 10초 진단\n"+
+      "· 가장 시린 순간: "+d.lb+"\n"+
+      "· 주로 있는 곳: "+p.lb+"\n"+
+      "· 처방: "+(d.saved || "말리는 시간 30분")+(d.savedTail ? " ("+d.savedTail+")" : "")+"\n"+
+      "· 1순위: "+P[pair[0]].nm+"\n"+
+      "· 2순위: "+P[pair[1]].nm+"\n"+
+      "진단: https://holyyomi.github.io/winter-check/";
+  }
+
+  function doShare(){
+    var text = resultText();
+    var url = "https://holyyomi.github.io/winter-check/";
+    if(navigator.share){
+      navigator.share({title:"내 겨울 난방비·집콕 불편 10초 자가진단", text:text, url:url})
+        .catch(function(){ copy(text); });
+      return;
+    }
+    copy(text);
+  }
+
+  function copy(text){
+    var done = function(){ showToast("진단 결과를 복사했습니다"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
+    } else { legacyCopy(text, done); }
+  }
+
+  function legacyCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch(e){ showToast("복사가 막혀 있습니다. 화면을 길게 눌러 복사해 주세요"); }
+    document.body.removeChild(ta);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
