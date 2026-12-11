@@ -11,6 +11,49 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FBF6EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">
+
+<!-- GA4 계측 · 측정 ID G-S65TFCQT4G (속성 HolyTem Insight / 스트림 holyyomi 웹앱) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S65TFCQT4G"></script>
+<script>
+(function(){
+  window.__CTA_APP = "winter-check";
+  window.__CTA_SRC = (function(){
+    try{
+      var q = new URLSearchParams(location.search);
+      var s = String(q.get("src") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 40);
+      if(s){ try{ sessionStorage.setItem("cta_src", s); }catch(e){} return s; }
+      return sessionStorage.getItem("cta_src") || "direct";
+    }catch(e){ return "direct"; }
+  })();
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", "G-S65TFCQT4G", {page_title: document.title, page_location: location.href});
+  gtag("set", {user_properties: {entry_src: window.__CTA_SRC}});
+  /* CTA 클릭 계측 — data-intent 를 가진 요소(버튼·링크)를 잡아 cta_click 전송 */
+  document.addEventListener("click", function(ev){
+    var el = ev.target;
+    while(el && el !== document){
+      if(el.getAttribute){
+        var intent = el.getAttribute("data-intent");
+        if(intent){
+          var label = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+          gtag("event", "cta_click", {
+            src: window.__CTA_SRC || "direct",
+            intent: intent,
+            app: window.__CTA_APP,
+            focus: "none",
+            cta_text: label
+          });
+          return;
+        }
+      }
+      el = el.parentNode;
+    }
+  }, true);
+})();
+</script>
+
 <style>
   :root{
     --paper:#FBF6EC;
@@ -631,7 +674,7 @@
       '<p class="pr">'+esc(it.pr)+'</p>'+
       '<p class="why">'+esc(why)+'</p>'+
       '<div class="chips">'+it.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div>'+
-      '<a class="cta" href="'+it.url+'" target="_blank" rel="noopener sponsored">'+esc(it.cta)+' '+IC.out+'</a>'+
+      '<a class="cta" href="'+it.url+'" target="_blank" rel="noopener sponsored" data-intent="product_'+key+'" data-partner="naver">'+esc(it.cta)+' '+IC.out+'</a>'+
       (it.note ? '<p class="link-note">'+esc(it.note)+'</p>' : '')+
     '</article>';
   }
@@ -674,11 +717,11 @@
         '<p class="disclosure">이 링크를 통해 구매가 이루어질 경우 네이버 쇼핑 커넥트 활동의 일환으로 수수료를 제공받습니다.</p>'+
         itemHTML(pair[0], 1, state.d, state.p)+
         itemHTML(pair[1], 2, state.d, state.p)+
-        '<a class="shop-all" href="'+AFF_CSHOP+'" target="_blank" rel="noopener sponsored">겨울 살림템 전체 보기 '+IC.out+'</a>'+
+        '<a class="shop-all" href="'+AFF_CSHOP+'" target="_blank" rel="noopener sponsored" data-intent="shop_all" data-partner="naver">겨울 살림템 전체 보기 '+IC.out+'</a>'+
       '</div>'+
 
       '<div class="acts">'+
-        '<button class="btn primary" type="button" id="shareBtn">'+IC.share+' 결과 공유</button>'+
+        '<button class="btn primary" type="button" id="shareBtn" data-intent="share">'+IC.share+' 결과 공유</button>'+
         '<button class="btn" type="button" id="againBtn">'+IC.back2+' 다시 진단</button>'+
       '</div>'+
       '<div class="sharebox" id="shareBox" hidden><p>아래 내용을 길게 눌러 복사해 보내셔도 됩니다.</p><textarea id="shareText" readonly></textarea></div>'+
