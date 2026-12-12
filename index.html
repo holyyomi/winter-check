@@ -339,6 +339,14 @@
   }
   .shop-all svg{width:12px;height:12px;flex:none}
 
+  /* ── 겨울 대비 ── */
+  .care{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .care-k{
+    font-family:Jua,pretendard,sans-serif;font-size:16px;
+    margin:0 0 10px;color:var(--ink-2);
+  }
+  .care .item{margin-bottom:0;box-shadow:none}
+
   /* ── 마무리 ── */
   .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
   .sharebox{
@@ -411,28 +419,44 @@
      · 소비전력은 제조사 표시값, 요금은 kWh로만 비교합니다.
      · 제휴 링크는 워크스페이스에 검증 저장된 정식 URL만 씁니다.
      ─────────────────────────────────────────────── */
-  var AFF_IRIVER = "https://naver.me/xDCWWHpE";
-  var AFF_PUREPOT = "https://smartstore.naver.com/purepot_korea/products/12139891322?NaPm=ct%3Dmx744svx%7Cci%3Daffiliate%7Ctr%3Daff%7Ctrx%3D1016956063127840%7Chk%3D168af948262baa3dcd5c523e5d23d1ae98843eae";
-  var AFF_DUPLEX = "https://naver.me/Gy3WhUx6";
-  var AFF_CSHOP  = "https://cshop.naver.com/holytem";
+  var AFF_DEHUM   = "https://link.coupang.com/a/jpVeulBm9Y";
+  var AFF_BATHHTR = "https://link.coupang.com/a/jpVhsJztfw";
+  var AFF_SEATPAD = "https://link.coupang.com/a/jpVjgYLKou";
+  var AFF_HEATPAD = "https://link.coupang.com/a/jpVlhLsBEW";
+  var AFF_HANDWRM = "https://link.coupang.com/a/jpVmz4eO8y";
+  var AFF_SHOEDRY = "https://link.coupang.com/a/jpVnUAHLye";
+  var AFF_MINIHTR = "https://link.coupang.com/a/jpVoVWEXu0";
+  var AFF_FREEZE  = "https://link.coupang.com/a/jpVqbDDOPQ";
 
   var P = {
-    purepot:{
-      nm:"퓨어팟 신발건조기 더 퓨어폭스 ECO",
-      pr:"39,800원 · 무료배송",
-      chips:["운동화 2켤레","접이식","30분"],
-      url:AFF_PUREPOT, cta:"제품 정보 보기",
-      generic:"비·눈이 잦은 계절에는 신발 한 켤레를 말리는 시간이 하루를 바꿉니다.",
+    dehum:{
+      nm:"위닉스 뽀송 인버터 제습기 20L",
+      pr:"371,580원 · 정가 579,000원",
+      chips:["하루 20L","에너지 1등급","연속배수·바퀴"],
+      url:AFF_DEHUM, cta:"쿠팡에서 보기",
+      generic:"겨울 실내 습기는 창틀 결로와 곰팡이로 이어집니다. 난방을 올리기 전에 습도부터 잡는 쪽이 결국 쌉니다.",
       why:{
-        rainy:"운동화 안쪽까지 30분. 비가 6일 이어져도 신발이 바닥에 쌓이지 않습니다.",
-        bath:"욕실에서 못 말린 수건·슬리퍼까지 같이. 문 닫고 돌리는 동안 다른 일을 합니다."
+        rainy:"비가 이어지는 날엔 신발과 빨래에서 올라온 습기까지 겹칩니다. 20L면 원룸·투룸 한 채를 하루에 말립니다.",
+        bath:"욕실 문을 닫아두는 시간이 길수록 습기는 방까지 퍼집니다. 세탁실·욕실 쪽에 두고 돌리는 용도로 충분합니다.",
+        seat:"습도가 높으면 같은 온도에서도 더 춥게 느껴집니다. 방석을 사기 전에 습도부터 확인해 보세요."
       }
     },
-    iriver:{
-      nm:"아이리버 USB 온열 방석 IHP-270U",
-      pr:"74,000원 → 37,900원",
-      chips:["USB 10W","12시간 자동 차단","리뷰 1,851"],
-      url:AFF_IRIVER, cta:"제품 정보 보기",
+    bathheater:{
+      nm:"한일 욕실 온풍기 (벽걸이·리모컨)",
+      pr:"159,000원 · 정가 199,000원",
+      chips:["벽걸이형","RF 리모컨","26년 신제품"],
+      url:AFF_BATHHTR, cta:"쿠팡에서 보기",
+      generic:"욕실은 히터를 들고 들어갈 수 없는 공간이라, 붙여두고 미리 켜는 쪽이 결국 편합니다.",
+      why:{
+        bath:"문 열고 들어선 3초가 문제라면, 벽에 붙여두고 리모컨으로 미리 켜두는 쪽이 가장 빠릅니다.",
+        rainy:"빨래가 안 마르는 날, 욕실 문 닫고 30분이면 옷걸이에 걸어둔 빨래까지 덥혀집니다."
+      }
+    },
+    seatpad:{
+      nm:"아이리버 엉뜨 USB 온열 방석",
+      pr:"31,410원 · 정가 39,800원",
+      chips:["USB 10W","270×270mm","샌드베이지"],
+      url:AFF_SEATPAD, cta:"쿠팡에서 보기",
       generic:"앉아 있는 시간이 긴 곳이라면, 발밑보다 먼저 엉덩이를 데우는 쪽이 체감이 큽니다.",
       why:{
         seat:"1,500W 히터 대신 10W. 앉는 순간부터 엉덩이와 허벅지가 따뜻합니다.",
@@ -440,12 +464,11 @@
         hand:"손이 시린 날, 주머니에 넣는 대신 앉아 있는 동안 온기가 유지됩니다."
       }
     },
-    hani:{
-      nm:"한일의료기 프리볼트 온열찜질기",
-      pr:"53,800원",
-      chips:["20분 타이머","프리볼트","허리·배"],
-      url:AFF_CSHOP, cta:"크리에이터샵 열기", shopLevel:true,
-      note:"샵에서 「한일의료기 프리볼트 온열찜질기」로 확인하실 수 있습니다.",
+    heatpad:{
+      nm:"제스파 전기 온열 찜질기",
+      pr:"35,400원 · 정가 76,000원",
+      chips:["국내제조","20분 타이머","허리·배"],
+      url:AFF_HEATPAD, cta:"쿠팡에서 보기",
       generic:"하루 20분씩 짧게 쓰는 쪽이 켜둔 채 지내는 것보다 부담이 적습니다.",
       why:{
         back:"허리·배 20분. 전기장판처럼 밤새 켜두지 않아도 됩니다.",
@@ -453,30 +476,47 @@
         hand:"손끝이 시린 날, 무릎 위에 올려두면 손까지 덥혀집니다."
       }
     },
-    hottehat:{
-      nm:"핫뜨하트 오로라 듀얼 충전식 손난로",
-      pr:"39,900원",
-      chips:["듀얼 발열","단계 조절","보조배터리 충전"],
-      url:AFF_CSHOP, cta:"크리에이터샵 열기", shopLevel:true,
-      note:"샵에서 「핫뜨하트 오로라 듀얼 충전식 손난로」로 확인하실 수 있습니다.",
+    handwarmer:{
+      nm:"핫뜨하트 오로라 듀얼 손난로",
+      pr:"31,800원 · 정가 59,900원",
+      chips:["듀얼 발열","보조배터리 충전","단계 조절"],
+      url:AFF_HANDWRM, cta:"쿠팡에서 보기",
       generic:"야외에 오래 있다면, 손에 쥐고 있는 시간이 긴 쪽이 결국 손난로입니다.",
       why:{
         hand:"한 번 충전으로 하루. 보조배터리로 충전되면 가방에 하나로 겨울이 정리됩니다.",
         back:"무릎·배 위에 얹어두는 용도로도. 휴대가 가벼운 쪽이 결국 손이 갑니다."
       }
     },
-    duplex:{
-      nm:"듀플렉스 PTC 미니 온풍기 DP-AK15FH",
-      pr:"52,900원 → 29,800원",
+    shoedry:{
+      nm:"신일전자 다용도 신발건조기",
+      pr:"95,160원 · 정가 150,000원",
+      chips:["SCD-C500JA","정품 선택","화이트·블랙"],
+      url:AFF_SHOEDRY, cta:"쿠팡에서 보기",
+      generic:"비·눈이 잦은 계절에는 신발 한 켤레를 말리는 시간이 하루를 바꿉니다.",
+      why:{
+        rainy:"운동화 안쪽까지 한 번에. 비가 6일 이어져도 신발이 현관에 쌓이지 않습니다.",
+        bath:"욕실에서 못 말린 수건·슬리퍼까지 같이. 문 닫고 돌리는 동안 다른 일을 합니다."
+      }
+    },
+    miniheater:{
+      nm:"듀플렉스 PTC 미니 온풍기",
+      pr:"29,800원 · 정가 126,000원",
       chips:["PTC 1,500W","미니 사이즈","30분"],
-      url:AFF_DUPLEX, cta:"제품 정보 보기",
+      url:AFF_MINIHTR, cta:"쿠팡에서 보기",
       generic:"짧게 켜고 끄는 용도라면 1,500W라도 30분이면 0.75 kWh입니다.",
       why:{
-        bath:"문 닫고 30분. 거울 김서림이 3분이면 사라집니다.",
-        rainy:"빨래가 안 마르는 날, 욕실 문 닫고 30분이면 신발 옆까지 덥혀집니다.",
         seat:"책상 아래 30분이면 발밑부터. 8시간 켜두지 않는 게 요령입니다.",
+        bath:"문 닫고 30분. 거울 김서림이 3분이면 사라집니다.",
         back:"허리보다 발밑이 시린 날, 30분만 켜는 용도로."
       }
+    },
+    freezecable:{
+      nm:"국산 동파방지 열선 20m",
+      pr:"53,500원 · 정가 67,900원",
+      chips:["센서 자동전원","KC 인증","20m"],
+      url:AFF_FREEZE, cta:"쿠팡에서 보기",
+      generic:"노출 배관과 계량기함처럼 새벽에 가장 먼저 언 자리에 감습니다. 온도가 내려가면 센서가 알아서 켭니다.",
+      why:{}
     }
   };
 
@@ -484,7 +524,7 @@
     rainy:{
       lb:"비 오는 날, 젖은 신발", sm:"현관에 하루 종일 젖은 운동화",
       head:"당신의 겨울은 마르지 않는 신발에서 시작됩니다",
-      pair:["purepot","duplex"],
+      pair:["dehum","shoedry"],
       before:{who:"신문지 하루", val:"공짜, 대신 하루"},
       after:{who:"건조 30분", val:"30분, 바로 신음"},
       saved:null,
@@ -499,7 +539,7 @@
     seat:{
       lb:"의자에 앉으면 엉덩이가 시림", sm:"사무실·독서실, 앉은 지 10분",
       head:"당신의 겨울은 의자 위에서 가장 춥습니다",
-      pair:["iriver","duplex"],
+      pair:["seatpad","miniheater"],
       before:{who:"히터 1,500W · 8시간", val:"12 kWh"},
       after:{who:"방석 10W · 8시간", val:"0.08 kWh"},
       saved:"하루 11.9 kWh",
@@ -514,7 +554,7 @@
     back:{
       lb:"허리·배가 뻐근함", sm:"소파에 앉아 있으면 허리부터",
       head:"당신의 겨울은 허리에서 옵니다",
-      pair:["hani","iriver"],
+      pair:["heatpad","seatpad"],
       before:{who:"전기장판 · 8시간", val:"1.2 kWh"},
       after:{who:"찜질기 · 20분", val:"0.013 kWh"},
       saved:"하루 1.19 kWh",
@@ -529,7 +569,7 @@
     hand:{
       lb:"출퇴근 손끝이 시림", sm:"장갑을 껴도 남는 20분",
       head:"당신의 겨울은 손끝에서 먼저 옵니다",
-      pair:["hottehat","hani"],
+      pair:["handwarmer","heatpad"],
       before:{who:"일회용 하루 1개", val:"12월 12,000원"},
       after:{who:"충전식 1회 충전", val:"하루 종일"},
       saved:"12월 12,000원",
@@ -544,7 +584,7 @@
     bath:{
       lb:"욕실 들어서는 순간", sm:"문 열고 들어선 3초",
       head:"당신의 겨울은 욕실 3초에서 결정됩니다",
-      pair:["duplex","purepot"],
+      pair:["bathheater","dehum"],
       before:{who:"매일 1시간 켜두기", val:"1.5 kWh/일"},
       after:{who:"문 닫고 30분", val:"0.75 kWh/일"},
       saved:"한 달 22 kWh",
@@ -658,9 +698,9 @@
 
   function pick(d, p){
     var pair = D[d].pair.slice();
-    if(p === "office" && pair[0] !== "iriver") pair[1] = "iriver";
-    if(p === "outdoor" && pair[0] !== "hottehat") pair[1] = "hottehat";
-    if(pair[0] === pair[1]) pair[1] = (pair[0] === "iriver" ? "duplex" : "iriver");
+    if(p === "office" && pair[1] !== "seatpad") pair[1] = "seatpad";
+    if(p === "outdoor" && pair[1] !== "handwarmer") pair[1] = "handwarmer";
+    if(pair[0] === pair[1]) pair[1] = (pair[0] === "seatpad" ? "miniheater" : "seatpad");
     return pair;
   }
 
@@ -668,13 +708,14 @@
     var it = P[key];
     var why = it.why[d] || it.generic || it.why.seat || it.why.back;
     var main = rank === 1;
+    var lbl = main ? '1순위' : (rank === 2 ? '2순위' : '동파 대비');
     return '<article class="item'+(main?' main':'')+'">'+
-      '<div class="item-top"><span class="rank">'+(main?'1순위':'2순위')+'</span>'+
+      '<div class="item-top"><span class="rank">'+lbl+'</span>'+
         '<span class="nm">'+esc(it.nm)+'</span></div>'+
       '<p class="pr">'+esc(it.pr)+'</p>'+
       '<p class="why">'+esc(why)+'</p>'+
       '<div class="chips">'+it.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div>'+
-      '<a class="cta" href="'+it.url+'" target="_blank" rel="noopener sponsored" data-intent="product_'+key+'" data-partner="naver">'+esc(it.cta)+' '+IC.out+'</a>'+
+      '<a class="cta" href="'+it.url+'" target="_blank" rel="noopener sponsored" data-intent="product_'+key+'" data-partner="coupang">'+esc(it.cta)+' '+IC.out+'</a>'+
       (it.note ? '<p class="link-note">'+esc(it.note)+'</p>' : '')+
     '</article>';
   }
@@ -714,10 +755,13 @@
 
       '<div class="solve">'+
         '<h2 class="solve-h">'+IC.leaf+' 상황에 맞는 해결템</h2>'+
-        '<p class="disclosure">이 링크를 통해 구매가 이루어질 경우 네이버 쇼핑 커넥트 활동의 일환으로 수수료를 제공받습니다.</p>'+
+        '<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'+
         itemHTML(pair[0], 1, state.d, state.p)+
         itemHTML(pair[1], 2, state.d, state.p)+
-        '<a class="shop-all" href="'+AFF_CSHOP+'" target="_blank" rel="noopener sponsored" data-intent="shop_all" data-partner="naver">겨울 살림템 전체 보기 '+IC.out+'</a>'+
+        '<div class="care">'+
+          '<p class="care-k">이번 겨울, 집이 먼저 얼지 않게</p>'+
+          itemHTML("freezecable", 0, state.d, state.p)+
+        '</div>'+
       '</div>'+
 
       '<div class="acts">'+
@@ -727,7 +771,7 @@
       '<div class="sharebox" id="shareBox" hidden><p>아래 내용을 길게 눌러 복사해 보내셔도 됩니다.</p><textarea id="shareText" readonly></textarea></div>'+
 
       '<p class="foot"><b>홀리템 모먼츠</b> · 겨울 살림 진단<br>'+
-      '이 진단은 생활 습관을 정리한 참고 자료입니다. 소비전력은 제조사 표시값, 요금은 누진 단계에 따라 달라지므로 금액 대신 kWh로 비교했습니다. 제품 가격·재고는 판매처 기준이며 달라질 수 있습니다.</p>'+
+      '이 진단은 생활 습관을 정리한 참고 자료입니다. 소비전력은 제조사 표시값, 요금은 누진 단계에 따라 달라지므로 금액 대신 kWh로 비교했습니다. 제품 가격은 2026년 12월 12일 쿠팡 판매가 기준이며, 쿠폰·특가·재고에 따라 달라질 수 있습니다. 이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>'+
     '</section>';
   }
 
