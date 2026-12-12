@@ -419,37 +419,39 @@
      · 소비전력은 제조사 표시값, 요금은 kWh로만 비교합니다.
      · 제휴 링크는 워크스페이스에 검증 저장된 정식 URL만 씁니다.
      ─────────────────────────────────────────────── */
-  var AFF_DEHUM   = "https://link.coupang.com/a/jpVeulBm9Y";
-  var AFF_BATHHTR = "https://link.coupang.com/a/jpVhsJztfw";
+  var AFF_DEHUM   = "https://link.coupang.com/a/jp9C6zp3OC";  // 물먹는하마 습기제거제 300g×16
+  var AFF_INSUL   = "https://link.coupang.com/a/jp9FO6BJ3A";  // 탐사 3중 단열뽁뽁이 2개
   var AFF_SEATPAD = "https://link.coupang.com/a/jpVjgYLKou";
   var AFF_HEATPAD = "https://link.coupang.com/a/jpVlhLsBEW";
   var AFF_HANDWRM = "https://link.coupang.com/a/jpVmz4eO8y";
-  var AFF_SHOEDRY = "https://link.coupang.com/a/jpVnUAHLye";
+  var AFF_SHOEDRY = "https://link.coupang.com/a/jp9HEzlRvg";  // 소싱 제로 신발 건조기 소형
   var AFF_MINIHTR = "https://link.coupang.com/a/jpVoVWEXu0";
   var AFF_FREEZE  = "https://link.coupang.com/a/jpVqbDDOPQ";
 
+  /* 2026-12-12 20:00 전면 교체: 10만 원 넘는 제습기·욕실온풍기·신발건조기를 빼고
+     1~3만 원대 로켓배송 저관여템(제습제·단열뽁뽁이·소형 신발건조기)으로 바꿨습니다. */
   var P = {
     dehum:{
-      nm:"위닉스 뽀송 인버터 제습기 20L",
-      pr:"371,580원 · 정가 579,000원",
-      chips:["하루 20L","에너지 1등급","연속배수·바퀴"],
+      nm:"물먹는하마 습기제거제 옷장용 300g × 16개",
+      pr:"23,500원 · 정가 33,800원",
+      chips:["300g×16개","옷장·신발장","로켓배송"],
       url:AFF_DEHUM, cta:"쿠팡에서 보기",
-      generic:"겨울 실내 습기는 창틀 결로와 곰팡이로 이어집니다. 난방을 올리기 전에 습도부터 잡는 쪽이 결국 쌉니다.",
+      generic:"제습기를 들이는 대신 옷장·신발장·창틀에 넣어두는 쪽입니다. 물이 차면 버리면 되고, 전기도 쓰지 않습니다.",
       why:{
-        rainy:"비가 이어지는 날엔 신발과 빨래에서 올라온 습기까지 겹칩니다. 20L면 원룸·투룸 한 채를 하루에 말립니다.",
-        bath:"욕실 문을 닫아두는 시간이 길수록 습기는 방까지 퍼집니다. 세탁실·욕실 쪽에 두고 돌리는 용도로 충분합니다.",
-        seat:"습도가 높으면 같은 온도에서도 더 춥게 느껴집니다. 방석을 사기 전에 습도부터 확인해 보세요."
+        rainy:"젖은 신발을 신발장에 넣기 전에 한 칸에 하나. 비가 이어지는 주에 신발장 안 냄새가 훨씬 덜 올라옵니다.",
+        bath:"욕실 수납장과 세탁실 선반에 하나씩. 문 닫아둔 공간의 습기를 먼저 잡습니다.",
+        seat:"습도가 높으면 같은 온도에서도 더 춥게 느껴집니다. 방석을 사기 전에 옷장 습도부터 확인해 보세요."
       }
     },
-    bathheater:{
-      nm:"한일 욕실 온풍기 (벽걸이·리모컨)",
-      pr:"159,000원 · 정가 199,000원",
-      chips:["벽걸이형","RF 리모컨","26년 신제품"],
-      url:AFF_BATHHTR, cta:"쿠팡에서 보기",
-      generic:"욕실은 히터를 들고 들어갈 수 없는 공간이라, 붙여두고 미리 켜는 쪽이 결국 편합니다.",
+    insul:{
+      nm:"탐사 국내생산 3중 단열뽁뽁이 에어캡 (2개)",
+      pr:"18,770원 · 정가 21,800원",
+      chips:["3중 단열","창문 결로","로켓배송"],
+      url:AFF_INSUL, cta:"쿠팡에서 보기",
+      generic:"창문 유리에 붙여두면 안쪽에 물이 맺히는 자리부터 줄어듭니다. 난방을 올리기 전에 막는 쪽입니다.",
       why:{
-        bath:"문 열고 들어선 3초가 문제라면, 벽에 붙여두고 리모컨으로 미리 켜두는 쪽이 가장 빠릅니다.",
-        rainy:"빨래가 안 마르는 날, 욕실 문 닫고 30분이면 옷걸이에 걸어둔 빨래까지 덥혀집니다."
+        bath:"욕실 창은 유리 한 장이라 가장 먼저 차갑고 물이 맺힙니다. 여기 붙여두면 결로와 찬 기운이 1차로 막힙니다.",
+        rainy:"빨래를 넣어둔 방 창문에 붙여두면 안쪽 결로와 찬 기운이 줄어듭니다."
       }
     },
     seatpad:{
@@ -488,14 +490,14 @@
       }
     },
     shoedry:{
-      nm:"신일전자 다용도 신발건조기",
-      pr:"95,160원 · 정가 150,000원",
-      chips:["SCD-C500JA","정품 선택","화이트·블랙"],
+      nm:"소싱 제로 신발 건조기 (DSHJ-S-1904)",
+      pr:"23,220원 · 정가 35,900원",
+      chips:["265g","애쉬","로켓배송"],
       url:AFF_SHOEDRY, cta:"쿠팡에서 보기",
-      generic:"비·눈이 잦은 계절에는 신발 한 켤레를 말리는 시간이 하루를 바꿉니다.",
+      generic:"신발 한 켤레에 하나씩 넣어두는 소형 건조기입니다. 큰 건조기를 두는 대신 신발 안쪽만 말립니다.",
       why:{
-        rainy:"운동화 안쪽까지 한 번에. 비가 6일 이어져도 신발이 현관에 쌓이지 않습니다.",
-        bath:"욕실에서 못 말린 수건·슬리퍼까지 같이. 문 닫고 돌리는 동안 다른 일을 합니다."
+        rainy:"운동화 안쪽에 넣고 30분에서 한 시간. 다음 날 또 젖는 주에도 신발이 현관에 쌓이지 않습니다.",
+        bath:"욕실에서 못 말린 슬리퍼까지. 265g이라 신발장에 같이 넣어둘 수 있습니다."
       }
     },
     miniheater:{
@@ -584,7 +586,7 @@
     bath:{
       lb:"욕실 들어서는 순간", sm:"문 열고 들어선 3초",
       head:"당신의 겨울은 욕실 3초에서 결정됩니다",
-      pair:["bathheater","dehum"],
+      pair:["miniheater","insul"],
       before:{who:"매일 1시간 켜두기", val:"1.5 kWh/일"},
       after:{who:"문 닫고 30분", val:"0.75 kWh/일"},
       saved:"한 달 22 kWh",
