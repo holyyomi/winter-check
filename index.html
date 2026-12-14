@@ -51,6 +51,17 @@
       el = el.parentNode;
     }
   }, true);
+  /* 보조 이벤트 계측 — data-ev 에 적힌 이름으로 전송 (goldbox_click 등) */
+  document.addEventListener("click", function(ev){
+    var el = ev.target;
+    while(el && el !== document){
+      if(el.getAttribute){
+        var k = el.getAttribute("data-ev");
+        if(k){ gtag("event", k, {src: window.__CTA_SRC || "direct", app: window.__CTA_APP}); return; }
+      }
+      el = el.parentNode;
+    }
+  }, true);
 })();
 </script>
 
@@ -347,6 +358,76 @@
   }
   .care .item{margin-bottom:0;box-shadow:none}
 
+  /* ── 세트 A · 5종 ── */
+  .setsrc{margin-top:26px}
+  .setcard{
+    background:var(--card);border:1px solid var(--line-2);border-radius:18px;
+    padding:16px 16px 15px;box-shadow:var(--shadow-soft);
+  }
+  .setcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:3px}
+  .setcard-top .nm{font-size:15.5px;font-weight:750;line-height:1.4;letter-spacing:-.01em}
+  .setcard-top .bd{flex:none;font-size:11px;font-weight:700;color:var(--ember);
+    background:var(--ember-soft);border-radius:7px;padding:3px 8px;white-space:nowrap}
+  .setcard .lead{font-size:13px;color:var(--ink-2);line-height:1.62;margin:0 0 11px}
+  .setlist{list-style:none;margin:0 0 12px;padding:0}
+  .setlist li{border-top:1px solid var(--line)}
+  .setlist li:first-child{border-top:0}
+  .setlist a{
+    display:flex;align-items:center;gap:9px;
+    padding:9px 0;text-decoration:none;color:var(--ink);
+    font-size:13.5px;line-height:1.45;
+  }
+  .setlist a .no2{flex:none;width:17px;font-size:11.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .setlist a .snm{flex:1;min-width:0}
+  .setlist a .spr{flex:none;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .setlist a svg{width:13px;height:13px;flex:none;color:var(--ink-3)}
+  .setlist a:hover .snm{text-decoration:underline;text-underline-offset:2px}
+  .settot{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    border-top:1px dashed var(--line-2);padding-top:11px;
+  }
+  .settot .k{font-size:12.5px;color:var(--ink-2)}
+  .settot .v{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .setnote{font-size:11.5px;line-height:1.55;color:var(--ink-3);margin:8px 0 0}
+
+  /* ── 골드박스 · 검색 위젯 ── */
+  .kw{margin-top:26px}
+  .kw-h{
+    display:flex;align-items:center;gap:8px;margin:0 0 4px;
+    font-family:Jua,pretendard,sans-serif;font-size:17.5px;
+  }
+  .kw-h svg{width:18px;height:18px;flex:none}
+  .gold{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-height:56px;margin:0 0 14px;padding:13px 16px;
+    border-radius:14px;text-decoration:none;
+    background:var(--pine);color:#F6F2E8;border:1px solid transparent;
+  }
+  @media (prefers-color-scheme: dark){ .gold{color:#11160F} }
+  .gold .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .gold .t b{font-size:15px;font-weight:750;letter-spacing:-.01em}
+  .gold .t span{font-size:11.8px;opacity:.82;line-height:1.4}
+  .gold svg{width:16px;height:16px;flex:none}
+  .kwsearch{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:13px 13px 12px}
+  .kwsearch p.se-h{margin:0 0 9px;font-size:12.8px;color:var(--ink-2);line-height:1.55}
+  /* 쿠팡 파트너스 검색 링크(/re/AFFSRP?pageKey=...)를 그대로 쓰는 네이티브 검색폼.
+     공식 검색 위젯 iframe은 고해상도 모바일(DPR 2~3)에서 내부 레이아웃이 반토막나 잘려 보여서 폼으로 대체했습니다. */
+  .seform{display:flex;align-items:stretch;gap:6px}
+  .seform input{
+    flex:1;min-width:0;height:44px;border-radius:11px;
+    border:1px solid var(--line-2);background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:14px;padding:0 12px;
+  }
+  .seform input::placeholder{color:var(--ink-3)}
+  .seform button{
+    flex:none;width:48px;height:44px;border-radius:11px;cursor:pointer;
+    border:1px solid transparent;background:var(--pine);color:#F6F2E8;
+    display:flex;align-items:center;justify-content:center;
+  }
+  @media (prefers-color-scheme: dark){ .seform button{color:#11160F} }
+  .seform button svg{width:18px;height:18px}
+  .kwfine{font-size:11.3px;color:var(--ink-3);line-height:1.55;margin:9px 0 0}
+
   /* ── 마무리 ── */
   .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
   .sharebox{
@@ -427,6 +508,29 @@
   var AFF_SHOEDRY = "https://link.coupang.com/a/jp9HEzlRvg";  // 소싱 제로 신발 건조기 소형
   var AFF_MINIHTR = "https://link.coupang.com/a/jpVoVWEXu0";
   var AFF_FREEZE  = "https://link.coupang.com/a/jpVqbDDOPQ";
+  var AFF_CURTAIN = "https://link.coupang.com/a/jrqey8rMQe";  // 사라하우스 암막커튼
+  var AFF_BUBBLE  = AFF_INSUL;
+  var AFF_WIND    = "https://link.coupang.com/a/jp9ONH1TvU";  // 코멧 우레탄 문풍지 3M 10개
+  var AFF_MOLD    = "https://link.coupang.com/a/jp9M6GEfeK";  // 스웰데이 곰팡이제거제 3개
+  var GOLDBOX_URL = "https://link.coupang.com/a/jsSY4jBEv6";  // 쿠팡 파트너스 공식 골드박스 간편링크
+  /* 공식 검색 위젯 발급본(2026-12-14): Logo01 crS9P2(75px), Favicon01 crS986(36px).
+     iframe은 DPR 2~3 모바일에서 내부 레이아웃이 반토막나 잘려 보여서, 위젯이 실제로 여는
+     /re/AFFSRP?pageKey= 검색 링크를 폼으로 직접 씁니다(lptag=AF2753763 유지). */
+
+  /* 세트 A · 한파·결로 5종 (2026-12-14 링크 유효성 확인) */
+  var SET_A = {
+    key: "A",
+    nm: "한파·결로 5종 세트",
+    lead: "문틈으로 들어오는 바람, 창틀에 맺히는 물, 커튼 뒤로 새는 냉기, 옷장 습기, 줄눈 곰팡이. 겨울에 한 번에 터지는 자리 다섯 곳을 재료 하나씩으로 막습니다.",
+    total: 104670,
+    items: [
+      {k:"wind",    nm:"코멧 국내생산 우레탄 문풍지 3M", sp:"10개입", pr:11650,  url:AFF_WIND},
+      {k:"bubble",  nm:"탐사 3중 단열뽁뽁이 에어캡",     sp:"2개",   pr:18770,  url:AFF_BUBBLE},
+      {k:"curtain", nm:"사라하우스 암막커튼",            sp:"창 크기 선택", pr:35900, url:AFF_CURTAIN},
+      {k:"dehum",   nm:"물먹는하마 습기제거제 옷장용",   sp:"300g×16개", pr:23500, url:AFF_DEHUM},
+      {k:"mold",    nm:"스웰데이 곰팡이제거제 고농축 젤", sp:"250ml×3개", pr:14850, url:AFF_MOLD}
+    ]
+  };
 
   /* 2026-12-12 20:00 전면 교체: 10만 원 넘는 제습기·욕실온풍기·신발건조기를 빼고
      1~3만 원대 로켓배송 저관여템(제습제·단열뽁뽁이·소형 신발건조기)으로 바꿨습니다. */
@@ -629,6 +733,8 @@
     office:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.9A1.9 1.9 0 0 1 10.9 4h2.2A1.9 1.9 0 0 1 15 5.9v1.6"/><path d="M3 12.6h18"/></svg>',
     outdoor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.4" cy="6.6" r="2"/><path d="M2 20.5h20"/><path d="M4.5 20.5 11 9.5l6.5 11"/></svg>',
     leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 5 8.5 5 15a5 5 0 0 0 5 5c6.5 0 10-5 10-15Z"/><path d="M9 20c0-5 3-8 8-10"/></svg>',
+    snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7"/><path d="M9.4 4.6 12 6.9l2.6-2.3M9.4 19.4 12 17.1l2.6 2.3M4.4 10.9 7.5 9.9 8 6.7M19.6 13.1l-3.1 1-.5 3.2M4.4 13.1l3.1 1 .5 3.2M19.6 10.9l-3.1-1-.5-3.2"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg>',
     share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>',
     back2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v4h4"/></svg>',
     out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>'
@@ -722,6 +828,47 @@
     '</article>';
   }
 
+  function man(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function setBlock(){
+    var rows = SET_A.items.map(function(it, i){
+      return '<li><a href="'+it.url+'" target="_blank" rel="noopener sponsored" data-intent="setA_'+it.k+'" data-partner="coupang">'+
+        '<span class="no2">'+(i+1)+'</span>'+
+        '<span class="snm">'+esc(it.nm)+' <span style="color:var(--ink-3)">· '+esc(it.sp)+'</span></span>'+
+        '<span class="spr">'+man(it.pr)+'원</span>'+IC.out+'</a></li>';
+    }).join('');
+    return '<div class="setsrc">'+
+      '<h2 class="solve-h">'+IC.snow+' 한파·결로 5종 세트</h2>'+
+      '<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'+
+      '<div class="setcard">'+
+        '<div class="setcard-top"><span class="nm">겨울에 물이 맺히고 바람이 새는 자리 다섯 곳</span><span class="bd">5종 세트</span></div>'+
+        '<p class="lead">'+esc(SET_A.lead)+'</p>'+
+        '<ul class="setlist">'+rows+'</ul>'+
+        '<div class="settot"><span class="k">5종 합계</span><span class="v">'+man(SET_A.total)+'원</span></div>'+
+        '<p class="setnote">한 번에 다 사지 않아도 됩니다. 지금 막히는 자리 하나부터. 가격은 2026년 12월 쿠팡 판매가 기준이고 쿠폰·특가·재고에 따라 달라집니다.</p>'+
+      '</div>'+
+    '</div>';
+  }
+
+  function kwBlock(){
+    return '<div class="kw">'+
+      '<h2 class="kw-h">'+IC.leaf+' 오늘의 특가 · 찾는 물건'+
+      '</h2>'+
+      '<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'+
+      '<a class="gold" href="'+GOLDBOX_URL+'" target="_blank" rel="noopener sponsored" data-intent="goldbox" data-ev="goldbox_click" data-partner="coupang">'+
+        '<span class="t"><b>쿠팡 골드박스 보기</b><span>쿠팡이 오늘 고른 특가 목록</span></span>'+IC.out+'</a>'+
+      '<div class="kwsearch">'+
+        '<p class="se-h"><b>쿠팡에서 검색</b> — 여기 없는 물건은 검색어를 넣고 쿠팡에서 바로 찾으세요.</p>'+
+        '<form class="seform" action="https://link.coupang.com/re/AFFSRP" method="get" target="_blank" rel="noopener sponsored" data-partner="coupang" data-ev="coupang_search">'+
+          '<input type="hidden" name="lptag" value="AF2753763">'+
+          '<input type="search" name="pageKey" placeholder="예: 문풍지, 제습제" aria-label="쿠팡에서 검색할 상품" required enterkeyhint="search">'+
+          '<button type="submit" aria-label="쿠팡에서 검색">'+IC.search+'</button>'+
+        '</form>'+
+      '</div>'+
+      '<p class="kwfine">골드박스와 검색은 쿠팡 파트너스 링크로 연결됩니다. 이 페이지를 거쳐 쿠팡에서 구매하시면 일정액의 수수료를 제공받고, 결제 금액은 달라지지 않습니다.</p>'+
+    '</div>';
+  }
+
   function result(){
     var d = D[state.d], p = PLACE[state.p], w = WORRY[state.w];
     var pair = pick(state.d, state.p);
@@ -766,6 +913,9 @@
         '</div>'+
       '</div>'+
 
+      setBlock()+
+      kwBlock()+
+
       '<div class="acts">'+
         '<button class="btn primary" type="button" id="shareBtn" data-intent="share">'+IC.share+' 결과 공유</button>'+
         '<button class="btn" type="button" id="againBtn">'+IC.back2+' 다시 진단</button>'+
@@ -781,7 +931,10 @@
     if(state.step === 1) app.innerHTML = q1();
     else if(state.step === 2) app.innerHTML = q2();
     else if(state.step === 3) app.innerHTML = q3();
-    else app.innerHTML = result();
+    else {
+      app.innerHTML = result();
+      try{ gtag("event", "set_view", {src:window.__CTA_SRC||"direct", app:"winter-check", set:"A", result:state.d}); }catch(e){}
+    }
     window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
     bind();
   }
