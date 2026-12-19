@@ -30,37 +30,55 @@
   gtag("js", new Date());
   gtag("config", "G-S65TFCQT4G", {page_title: document.title, page_location: location.href});
   gtag("set", {user_properties: {entry_src: window.__CTA_SRC}});
-  /* CTA 클릭 계측 — data-intent 를 가진 요소(버튼·링크)를 잡아 cta_click 전송 */
+
+  function isCp(href){ return /^https?:\/\/link\.coupang\.com\//.test(href || ""); }
+  function subIdOf(href){
+    try{ return new URL(href, location.href).searchParams.get("subId") || ""; }catch(e){ return ""; }
+  }
+  /* 클릭 계측
+     · data-ev(골드박스 등)가 붙은 요소는 그 이벤트만 보냅니다(cta_click 중복 발화 제거).
+     · 그 밖의 data-intent 요소는 cta_click(partner·sub_id 포함)을 보냅니다.
+     · 쿠팡 링크 클릭은 전용 coupang_click(partner·sub_id·src·intent)으로도 함께 보냅니다.
+     · 검색폼(/re/AFFSRP)은 submit 리스너에서 coupang_search + coupang_click을 보냅니다. */
   document.addEventListener("click", function(ev){
     var el = ev.target;
-    while(el && el !== document){
-      if(el.getAttribute){
-        var intent = el.getAttribute("data-intent");
-        if(intent){
-          var label = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
-          gtag("event", "cta_click", {
-            src: window.__CTA_SRC || "direct",
-            intent: intent,
-            app: window.__CTA_APP,
-            focus: "none",
-            cta_text: label
-          });
-          return;
+    if(el && el.nodeType !== 1) el = el.parentNode;
+    while(el && el !== document && el.nodeType === 1){
+      if(el.tagName === "FORM"){ return; }
+      var evName = el.getAttribute("data-ev");
+      var intent = el.getAttribute("data-intent");
+      var partner = el.getAttribute("data-partner") || "";
+      var a = (el.tagName === "A" && el.getAttribute("href")) ? el : null;
+      var href = a ? a.getAttribute("href") : "";
+      var cp = a ? (partner === "coupang" || isCp(href)) : false;
+      if(evName || intent || cp){
+        var sid = a ? subIdOf(a.href) : "";
+        var label = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        var base = {src: window.__CTA_SRC || "direct", intent: intent || evName || "coupang_link", app: window.__CTA_APP, focus: window.__CTA_FOCUS || "none", partner: cp ? "coupang" : partner, sub_id: sid};
+        if(window.__KIT_SET) base.set = window.__KIT_SET;
+        if(evName){
+          gtag("event", evName, base);
+        } else {
+          base.cta_text = label;
+          gtag("event", "cta_click", base);
         }
+        if(cp){
+          gtag("event", "coupang_click", {src: base.src, app: base.app, focus: base.focus, intent: base.intent, partner: "coupang", sub_id: sid, cta_text: label});
+        }
+        return;
       }
       el = el.parentNode;
     }
   }, true);
-  /* 보조 이벤트 계측 — data-ev 에 적힌 이름으로 전송 (goldbox_click 등) */
-  document.addEventListener("click", function(ev){
-    var el = ev.target;
-    while(el && el !== document){
-      if(el.getAttribute){
-        var k = el.getAttribute("data-ev");
-        if(k){ gtag("event", k, {src: window.__CTA_SRC || "direct", app: window.__CTA_APP}); return; }
-      }
-      el = el.parentNode;
-    }
+  document.addEventListener("submit", function(ev){
+    var f = ev.target;
+    if(!f || f.tagName !== "FORM") return;
+    if(!isCp(f.getAttribute("action") || "")) return;
+    var si = f.querySelector('input[name="subId"]');
+    var sid = si ? si.value : "";
+    var base = {src: window.__CTA_SRC || "direct", app: window.__CTA_APP, focus: window.__CTA_FOCUS || "none", partner: "coupang", sub_id: sid};
+    gtag("event", "coupang_search", base);
+    gtag("event", "coupang_click", {src: base.src, app: base.app, focus: base.focus, intent: "coupang_search", partner: "coupang", sub_id: sid, cta_text: "쿠팡에서 검색"});
   }, true);
 })();
 </script>
@@ -470,6 +488,26 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* ── 첫 화면 1순위 카드 · 고정 하단 CTA ── */
+  .top-pick{margin:0 0 18px}
+  .top-pick .disclosure{margin:8px 0 12px}
+  .res{padding-bottom:84px}
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:flex;align-items:center;gap:9px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card);border-top:1px solid var(--line-2);
+    box-shadow:0 -12px 28px -20px rgba(70,45,20,.55);
+    text-decoration:none;color:var(--ink);
+  }
+  .sticky-cta .sc-lb{flex:none;font-size:11px;font-weight:700;border-radius:7px;padding:3px 7px;background:var(--ember);color:#FFF8F1}
+  @media (prefers-color-scheme: dark){ .sticky-cta .sc-lb{color:#191410} }
+  .sticky-cta .sc-tx{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky-cta b{flex:none;font-size:13px;font-weight:800;color:var(--ember);white-space:nowrap}
+  @media (min-width:760px){
+    .sticky-cta{max-width:760px;margin:0 auto;border:1px solid var(--line-2);border-bottom:0;border-radius:16px 16px 0 0}
+  }
+
   .fadein{animation:fade .32s ease both}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){
@@ -500,19 +538,19 @@
      · 소비전력은 제조사 표시값, 요금은 kWh로만 비교합니다.
      · 제휴 링크는 워크스페이스에 검증 저장된 정식 URL만 씁니다.
      ─────────────────────────────────────────────── */
-  var AFF_DEHUM   = "https://link.coupang.com/a/jp9C6zp3OC";  // 물먹는하마 습기제거제 300g×16
-  var AFF_INSUL   = "https://link.coupang.com/a/jp9FO6BJ3A";  // 탐사 3중 단열뽁뽁이 2개
-  var AFF_SEATPAD = "https://link.coupang.com/a/jpVjgYLKou";
-  var AFF_HEATPAD = "https://link.coupang.com/a/jpVlhLsBEW";
-  var AFF_HANDWRM = "https://link.coupang.com/a/jpVmz4eO8y";
-  var AFF_SHOEDRY = "https://link.coupang.com/a/jp9HEzlRvg";  // 소싱 제로 신발 건조기 소형
-  var AFF_MINIHTR = "https://link.coupang.com/a/jpVoVWEXu0";
-  var AFF_FREEZE  = "https://link.coupang.com/a/jpVqbDDOPQ";
-  var AFF_CURTAIN = "https://link.coupang.com/a/jrqey8rMQe";  // 사라하우스 암막커튼
+  var AFF_DEHUM   = "https://link.coupang.com/a/jp9C6zp3OC?subId=wc";  // 물먹는하마 습기제거제 300g×16
+  var AFF_INSUL   = "https://link.coupang.com/a/jp9FO6BJ3A?subId=wc";  // 탐사 3중 단열뽁뽁이 2개
+  var AFF_SEATPAD = "https://link.coupang.com/a/jpVjgYLKou?subId=wc";
+  var AFF_HEATPAD = "https://link.coupang.com/a/jpVlhLsBEW?subId=wc";
+  var AFF_HANDWRM = "https://link.coupang.com/a/jpVmz4eO8y?subId=wc";
+  var AFF_SHOEDRY = "https://link.coupang.com/a/jp9HEzlRvg?subId=wc";  // 소싱 제로 신발 건조기 소형
+  var AFF_MINIHTR = "https://link.coupang.com/a/jpVoVWEXu0?subId=wc";
+  var AFF_FREEZE  = "https://link.coupang.com/a/jpVqbDDOPQ?subId=wc";
+  var AFF_CURTAIN = "https://link.coupang.com/a/jrqey8rMQe?subId=wc";  // 사라하우스 암막커튼
   var AFF_BUBBLE  = AFF_INSUL;
-  var AFF_WIND    = "https://link.coupang.com/a/jp9ONH1TvU";  // 코멧 우레탄 문풍지 3M 10개
-  var AFF_MOLD    = "https://link.coupang.com/a/jp9M6GEfeK";  // 스웰데이 곰팡이제거제 3개
-  var GOLDBOX_URL = "https://link.coupang.com/a/jsSY4jBEv6";  // 쿠팡 파트너스 공식 골드박스 간편링크
+  var AFF_WIND    = "https://link.coupang.com/a/jp9ONH1TvU?subId=wc";  // 코멧 우레탄 문풍지 3M 10개
+  var AFF_MOLD    = "https://link.coupang.com/a/jp9M6GEfeK?subId=wc";  // 스웰데이 곰팡이제거제 3개
+  var GOLDBOX_URL = "https://link.coupang.com/a/jsSY4jBEv6?subId=goldbox-wc";  // 쿠팡 파트너스 공식 골드박스 간편링크
   /* 공식 검색 위젯 발급본(2026-12-14): Logo01 crS9P2(75px), Favicon01 crS986(36px).
      iframe은 DPR 2~3 모바일에서 내부 레이아웃이 반토막나 잘려 보여서, 위젯이 실제로 여는
      /re/AFFSRP?pageKey= 검색 링크를 폼으로 직접 씁니다(lptag=AF2753763 유지). */
@@ -522,13 +560,12 @@
     key: "A",
     nm: "한파·결로 5종 세트",
     lead: "문틈으로 들어오는 바람, 창틀에 맺히는 물, 커튼 뒤로 새는 냉기, 옷장 습기, 줄눈 곰팡이. 겨울에 한 번에 터지는 자리 다섯 곳을 재료 하나씩으로 막습니다.",
-    total: 104670,
     items: [
-      {k:"wind",    nm:"코멧 국내생산 우레탄 문풍지 3M", sp:"10개입", pr:11650,  url:AFF_WIND},
-      {k:"bubble",  nm:"탐사 3중 단열뽁뽁이 에어캡",     sp:"2개",   pr:18770,  url:AFF_BUBBLE},
-      {k:"curtain", nm:"사라하우스 암막커튼",            sp:"창 크기 선택", pr:35900, url:AFF_CURTAIN},
-      {k:"dehum",   nm:"물먹는하마 습기제거제 옷장용",   sp:"300g×16개", pr:23500, url:AFF_DEHUM},
-      {k:"mold",    nm:"스웰데이 곰팡이제거제 고농축 젤", sp:"250ml×3개", pr:14850, url:AFF_MOLD}
+      {k:"wind",    nm:"코멧 국내생산 우레탄 문풍지 3M", sp:"10개입",  url:AFF_WIND},
+      {k:"bubble",  nm:"탐사 3중 단열뽁뽁이 에어캡",     sp:"2개",  url:AFF_BUBBLE},
+      {k:"curtain", nm:"사라하우스 암막커튼",            sp:"창 크기 선택", url:AFF_CURTAIN},
+      {k:"dehum",   nm:"물먹는하마 습기제거제 옷장용",   sp:"300g×16개", url:AFF_DEHUM},
+      {k:"mold",    nm:"스웰데이 곰팡이제거제 고농축 젤", sp:"250ml×3개", url:AFF_MOLD}
     ]
   };
 
@@ -537,7 +574,6 @@
   var P = {
     dehum:{
       nm:"물먹는하마 습기제거제 옷장용 300g × 16개",
-      pr:"23,500원 · 정가 33,800원",
       chips:["300g×16개","옷장·신발장","로켓배송"],
       url:AFF_DEHUM, cta:"쿠팡에서 보기",
       generic:"제습기를 들이는 대신 옷장·신발장·창틀에 넣어두는 쪽입니다. 물이 차면 버리면 되고, 전기도 쓰지 않습니다.",
@@ -549,7 +585,6 @@
     },
     insul:{
       nm:"탐사 국내생산 3중 단열뽁뽁이 에어캡 (2개)",
-      pr:"18,770원 · 정가 21,800원",
       chips:["3중 단열","창문 결로","로켓배송"],
       url:AFF_INSUL, cta:"쿠팡에서 보기",
       generic:"창문 유리에 붙여두면 안쪽에 물이 맺히는 자리부터 줄어듭니다. 난방을 올리기 전에 막는 쪽입니다.",
@@ -560,7 +595,6 @@
     },
     seatpad:{
       nm:"아이리버 엉뜨 USB 온열 방석",
-      pr:"31,410원 · 정가 39,800원",
       chips:["USB 10W","270×270mm","샌드베이지"],
       url:AFF_SEATPAD, cta:"쿠팡에서 보기",
       generic:"앉아 있는 시간이 긴 곳이라면, 발밑보다 먼저 엉덩이를 데우는 쪽이 체감이 큽니다.",
@@ -572,7 +606,6 @@
     },
     heatpad:{
       nm:"제스파 전기 온열 찜질기",
-      pr:"35,400원 · 정가 76,000원",
       chips:["국내제조","20분 타이머","허리·배"],
       url:AFF_HEATPAD, cta:"쿠팡에서 보기",
       generic:"하루 20분씩 짧게 쓰는 쪽이 켜둔 채 지내는 것보다 부담이 적습니다.",
@@ -584,7 +617,6 @@
     },
     handwarmer:{
       nm:"핫뜨하트 오로라 듀얼 손난로",
-      pr:"31,800원 · 정가 59,900원",
       chips:["듀얼 발열","보조배터리 충전","단계 조절"],
       url:AFF_HANDWRM, cta:"쿠팡에서 보기",
       generic:"야외에 오래 있다면, 손에 쥐고 있는 시간이 긴 쪽이 결국 손난로입니다.",
@@ -595,7 +627,6 @@
     },
     shoedry:{
       nm:"소싱 제로 신발 건조기 (DSHJ-S-1904)",
-      pr:"23,220원 · 정가 35,900원",
       chips:["265g","애쉬","로켓배송"],
       url:AFF_SHOEDRY, cta:"쿠팡에서 보기",
       generic:"신발 한 켤레에 하나씩 넣어두는 소형 건조기입니다. 큰 건조기를 두는 대신 신발 안쪽만 말립니다.",
@@ -606,7 +637,6 @@
     },
     miniheater:{
       nm:"듀플렉스 PTC 미니 온풍기",
-      pr:"29,800원 · 정가 126,000원",
       chips:["PTC 1,500W","미니 사이즈","30분"],
       url:AFF_MINIHTR, cta:"쿠팡에서 보기",
       generic:"짧게 켜고 끄는 용도라면 1,500W라도 30분이면 0.75 kWh입니다.",
@@ -618,7 +648,6 @@
     },
     freezecable:{
       nm:"국산 동파방지 열선 20m",
-      pr:"53,500원 · 정가 67,900원",
       chips:["센서 자동전원","KC 인증","20m"],
       url:AFF_FREEZE, cta:"쿠팡에서 보기",
       generic:"노출 배관과 계량기함처럼 새벽에 가장 먼저 언 자리에 감습니다. 온도가 내려가면 센서가 알아서 켭니다.",
@@ -820,7 +849,6 @@
     return '<article class="item'+(main?' main':'')+'">'+
       '<div class="item-top"><span class="rank">'+lbl+'</span>'+
         '<span class="nm">'+esc(it.nm)+'</span></div>'+
-      '<p class="pr">'+esc(it.pr)+'</p>'+
       '<p class="why">'+esc(why)+'</p>'+
       '<div class="chips">'+it.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div>'+
       '<a class="cta" href="'+it.url+'" target="_blank" rel="noopener sponsored" data-intent="product_'+key+'" data-partner="coupang">'+esc(it.cta)+' '+IC.out+'</a>'+
@@ -834,8 +862,7 @@
     var rows = SET_A.items.map(function(it, i){
       return '<li><a href="'+it.url+'" target="_blank" rel="noopener sponsored" data-intent="setA_'+it.k+'" data-partner="coupang">'+
         '<span class="no2">'+(i+1)+'</span>'+
-        '<span class="snm">'+esc(it.nm)+' <span style="color:var(--ink-3)">· '+esc(it.sp)+'</span></span>'+
-        '<span class="spr">'+man(it.pr)+'원</span>'+IC.out+'</a></li>';
+        '<span class="snm">'+esc(it.nm)+' <span style="color:var(--ink-3)">· '+esc(it.sp)+'</span></span>'+IC.out+'</a></li>';
     }).join('');
     return '<div class="setsrc">'+
       '<h2 class="solve-h">'+IC.snow+' 한파·결로 5종 세트</h2>'+
@@ -844,8 +871,7 @@
         '<div class="setcard-top"><span class="nm">겨울에 물이 맺히고 바람이 새는 자리 다섯 곳</span><span class="bd">5종 세트</span></div>'+
         '<p class="lead">'+esc(SET_A.lead)+'</p>'+
         '<ul class="setlist">'+rows+'</ul>'+
-        '<div class="settot"><span class="k">5종 합계</span><span class="v">'+man(SET_A.total)+'원</span></div>'+
-        '<p class="setnote">한 번에 다 사지 않아도 됩니다. 지금 막히는 자리 하나부터. 가격은 2026년 12월 쿠팡 판매가 기준이고 쿠폰·특가·재고에 따라 달라집니다.</p>'+
+        '<p class="setnote">한 번에 다 사지 않아도 됩니다. 지금 막히는 자리 하나부터. 상품 가격과 할인은 쿠팡 상품 페이지에서 확인하세요.</p>'+
       '</div>'+
     '</div>';
   }
@@ -861,6 +887,7 @@
         '<p class="se-h"><b>쿠팡에서 검색</b> — 여기 없는 물건은 검색어를 넣고 쿠팡에서 바로 찾으세요.</p>'+
         '<form class="seform" action="https://link.coupang.com/re/AFFSRP" method="get" target="_blank" rel="noopener sponsored" data-partner="coupang" data-ev="coupang_search">'+
           '<input type="hidden" name="lptag" value="AF2753763">'+
+          '<input type="hidden" name="subId" value="search-wc">'+
           '<input type="search" name="pageKey" placeholder="예: 문풍지, 제습제" aria-label="쿠팡에서 검색할 상품" required enterkeyhint="search">'+
           '<button type="submit" aria-label="쿠팡에서 검색">'+IC.search+'</button>'+
         '</form>'+
@@ -882,11 +909,25 @@
       (d.saved ? '<p class="fine">소비전력은 제조사 표시값 기준입니다. 히터는 온도 조절로 실제 덜 돌아갑니다.</p>' : '')+
     '</div>';
 
-    return '<section class="fadein">'+
+    var top = P[pair[0]];
+    var sticky =
+      '<a class="sticky-cta" href="'+top.url+'" target="_blank" rel="noopener sponsored" data-intent="sticky_1" data-partner="coupang">'+
+        '<span class="sc-lb">1순위</span>'+
+        '<span class="sc-tx">'+esc(top.nm)+'</span>'+
+        '<b>쿠팡에서 보기 →</b>'+
+      '</a>';
+
+    return '<section class="fadein res">'+
       '<div class="res-head">'+
         '<span class="kicker">진단 완료</span>'+
         '<h1>'+esc(d.head)+'</h1>'+
         '<p>'+esc(p.line)+'</p>'+
+      '</div>'+
+
+      '<div class="top-pick">'+
+        '<h2 class="solve-h">'+IC.leaf+' 지금 가장 먼저 볼 것</h2>'+
+        '<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'+
+        itemHTML(pair[0], 1, state.d, state.p)+
       '</div>'+
 
       '<div class="rx">'+
@@ -923,8 +964,9 @@
       '<div class="sharebox" id="shareBox" hidden><p>아래 내용을 길게 눌러 복사해 보내셔도 됩니다.</p><textarea id="shareText" readonly></textarea></div>'+
 
       '<p class="foot"><b>홀리템 모먼츠</b> · 겨울 살림 진단<br>'+
-      '이 진단은 생활 습관을 정리한 참고 자료입니다. 소비전력은 제조사 표시값, 요금은 누진 단계에 따라 달라지므로 금액 대신 kWh로 비교했습니다. 제품 가격은 2026년 12월 12일 쿠팡 판매가 기준이며, 쿠폰·특가·재고에 따라 달라질 수 있습니다. 이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>'+
-    '</section>';
+      '이 진단은 생활 습관을 정리한 참고 자료입니다. 소비전력은 제조사 표시값, 요금은 누진 단계에 따라 달라지므로 금액 대신 kWh로 비교했습니다. 상품 가격과 할인은 쿠팡에서 정하며 수시로 달라질 수 있으니 상품 페이지에서 확인하세요. 이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>'+
+    '</section>'+
+      sticky;
   }
 
   function render(){
@@ -978,12 +1020,12 @@
       "· 처방: "+(d.saved || "말리는 시간 30분")+(d.savedTail ? " ("+d.savedTail+")" : "")+"\n"+
       "· 1순위: "+P[pair[0]].nm+"\n"+
       "· 2순위: "+P[pair[1]].nm+"\n"+
-      "진단: https://holyyomi.github.io/winter-check/";
+      "진단: https://holyyomi.github.io/winter-check/?src=share-wc";
   }
 
   function doShare(){
     var text = resultText();
-    var url = "https://holyyomi.github.io/winter-check/";
+    var url = "https://holyyomi.github.io/winter-check/?src=share-wc";
     if(navigator.share){
       navigator.share({title:"내 겨울 난방비·집콕 불편 10초 자가진단", text:text, url:url})
         .catch(function(){ copy(text); showTextBox(text); });

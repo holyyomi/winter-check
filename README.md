@@ -21,3 +21,11 @@
 - `?src=` 또는 `?utm_source=`로 들어오면 `sessionStorage.cta_src`에 저장해 세션 동안 유지합니다(기본 `direct`).
 - CTA 클릭은 `cta_click` 이벤트로 전송합니다: `src`, `intent`, `app`, `focus`, `cta_text`.
 - intent 값: `product_dehum`·`product_insul`·`product_seatpad`·`product_heatpad`·`product_handwarmer`·`product_shoedry`·`product_miniheater`·`product_freezecable`·`share`.
+
+
+## 2026-12-19 · 1탭 직링크·첫 화면 CTA·subId 추적
+
+- **가격 표기 제거(12/19 사용자 원칙)**: 해결템·세트 A 카드에서 원 단위 가격과 '최저가·1등·역대최저' 표현을 모두 뺐습니다. 가격·할인은 쿠팡 상품 페이지에서 확인하도록 안내 문구만 남겼습니다.
+- **결과 첫 화면**: `res-head` 아래에 1순위 추천 카드(`.top-pick`, 공식 대가성 문구 포함)와 고정 하단 CTA바(`.sticky-cta`, `data-intent="sticky_1"`)를 배치했습니다.
+- **subId**: 모든 상품 링크 `?subId=wc` · 골드박스 `?subId=goldbox-wc` · 검색폼 hidden `subId=search-wc`.
+- **GA4**: `cta_click`에 `partner`·`sub_id`를 싣고, `data-ev`가 붙은 요소는 `cta_click`을 함께 보내지 않습니다(중복 발화 제거). 쿠팡 링크 클릭은 전용 `coupang_click`(`partner`·`sub_id`·`src`·`intent`)으로도 보냅니다. 검색폼은 submit에서 `coupang_search` + `coupang_click`을 보냅니다.
