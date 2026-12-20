@@ -29,3 +29,8 @@
 - **결과 첫 화면**: `res-head` 아래에 1순위 추천 카드(`.top-pick`, 공식 대가성 문구 포함)와 고정 하단 CTA바(`.sticky-cta`, `data-intent="sticky_1"`)를 배치했습니다.
 - **subId**: 모든 상품 링크 `?subId=wc` · 골드박스 `?subId=goldbox-wc` · 검색폼 hidden `subId=search-wc`.
 - **GA4**: `cta_click`에 `partner`·`sub_id`를 싣고, `data-ev`가 붙은 요소는 `cta_click`을 함께 보내지 않습니다(중복 발화 제거). 쿠팡 링크 클릭은 전용 `coupang_click`(`partner`·`sub_id`·`src`·`intent`)으로도 보냅니다. 검색폼은 submit에서 `coupang_search` + `coupang_click`을 보냅니다.
+
+## 2026-12-20 · 검색 스니펫·질문 화면 1탭 직링크
+
+- **검색 스니펫**: `<title>`을 `겨울 난방비·결로 10초 자가진단, 전기요금 줄이는 순서`로, description을 상황 예시+혜택형으로 교체. canonical(`https://holyyomi.github.io/winter-check/`)·og:url 추가.
+- **질문 화면 1탭 직링크**: Q1~Q3 하단에 `.qpick` 카드(dehum·insul·seatpad, `data-intent="qpick_*"`, `data-partner="coupang"`, subId=wc, 공식 대가성 문구 포함) 추가. 클릭 시 `cta_click` + `coupang_click`.

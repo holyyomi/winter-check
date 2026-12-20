@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="o1Z9KLa__V076ZPPwPuMMGLlXCPHLdJXH5BtSFXc22Q" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>겨울 집콕 10초 자가진단</title>
-<meta name="description" content="가장 시린 순간 세 가지만 고르면, 이번 겨울 전기요금을 줄이는 순서와 상황에 맞는 해결템을 바로 알려드립니다.">
-<meta property="og:title" content="내 겨울 난방비·집콕 불편 10초 자가진단">
+<title>겨울 난방비·결로 10초 자가진단, 전기요금 줄이는 순서</title>
+<meta name="description" content="비 오는 날 젖은 신발, 앉으면 시린 엉덩이, 출퇴근 손끝 냉기까지. 가장 시린 순간 3문항만 고르면 이번 겨울 전기요금을 줄이는 순서와 상황에 맞는 해결템을 바로 보여 드립니다.">
+<link rel="canonical" href="https://holyyomi.github.io/winter-check/">
+<meta property="og:title" content="내 겨울 난방비·결로 10초 자가진단">
 <meta property="og:description" content="3문항, 10초. 가장 시린 순간으로 보는 이번 겨울 전기요금 절약 순서.">
+<meta property="og:url" content="https://holyyomi.github.io/winter-check/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FBF6EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">
@@ -227,6 +229,18 @@
     display:inline-flex;align-items:center;gap:6px;
   }
   .back:hover{color:var(--ink)}
+
+  /* 질문 화면 1탭 직링크 */
+  .qpick-wrap{margin:16px 0 0}
+  .qpick{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);
+    border:1px solid var(--line-2);text-decoration:none;color:var(--ink);box-shadow:var(--shadow-soft)}
+  .qpick:active{background:var(--paper-2)}
+  .qpick .qp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .qpick .qp-k{font-size:10.8px;font-weight:800;color:var(--ember);letter-spacing:.04em}
+  .qpick .qp-n{font-size:13.4px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+  .qpick .qp-n small{font-size:11.2px;font-weight:600;color:var(--ink-3)}
+  .qpick .qp-go{flex:none;font-size:12px;font-weight:800;color:var(--ember);white-space:nowrap}
+  .qpad{margin:6px 0 0;font-size:10.8px;color:var(--ink-3);line-height:1.55}
 
   /* ── 결과 ── */
   .res-head{margin-bottom:18px}
@@ -776,6 +790,20 @@
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
+  /* 질문 화면용 1탭 직링크 카드(쿠팡 파트너스 · 공식 대가성 문구 포함) */
+  function qPick(key, label){
+    var it = P[key];
+    if(!it) return "";
+    return '<div class="qpick-wrap">'+
+      '<a class="qpick" href="'+it.url+'" target="_blank" rel="noopener sponsored" data-intent="qpick_'+esc(key)+'" data-partner="coupang">'+
+        '<span class="qp-tx"><span class="qp-k">'+esc(label)+'</span>'+
+        '<span class="qp-n">'+esc(it.nm)+' <small>'+esc(it.chips[1] || it.chips[0])+'</small></span></span>'+
+        '<span class="qp-go">쿠팡에서 보기 →</span>'+
+      '</a>'+
+      '<p class="qpad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'+
+    '</div>';
+  }
+
   function progress(){
     var n = state.step > 3 ? 3 : state.step;
     var label = state.step > 3 ? "진단 완료" : "10초 진단";
@@ -801,7 +829,7 @@
           '<span class="ic">'+IC[o[0]]+'</span>'+
           '<span class="tx"><span class="lb">'+o[1]+'</span><span class="sm">'+o[2]+'</span></span>'+
         '</button>';
-      }).join('')+'</div></section>';
+      }).join('')+'</div>'+qPick("dehum", "겨울 집 습기 1순위")+'</section>';
   }
 
   function q2(){
@@ -815,7 +843,7 @@
           '<span class="ic">'+IC[k]+'</span>'+
           '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
         '</button>';
-      }).join('')+'</div>'+
+      }).join('')+'</div>'+qPick("insul", "창문 결로부터")+
       '<button class="back" type="button" data-back="1">← 이전 질문</button></section>';
   }
 
@@ -829,7 +857,7 @@
         return '<button class="opt" type="button" data-k="'+k+'" aria-pressed="'+(state.w===k)+'">'+
           '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
         '</button>';
-      }).join('')+'</div>'+
+      }).join('')+'</div>'+qPick("seatpad", "히터 대신 10W 방석")+
       '<button class="back" type="button" data-back="2">← 이전 질문</button></section>';
   }
 
