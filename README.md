@@ -34,3 +34,12 @@
 
 - **검색 스니펫**: `<title>`을 `겨울 난방비·결로 10초 자가진단, 전기요금 줄이는 순서`로, description을 상황 예시+혜택형으로 교체. canonical(`https://holyyomi.github.io/winter-check/`)·og:url 추가.
 - **질문 화면 1탭 직링크**: Q1~Q3 하단에 `.qpick` 카드(dehum·insul·seatpad, `data-intent="qpick_*"`, `data-partner="coupang"`, subId=wc, 공식 대가성 문구 포함) 추가. 클릭 시 `cta_click` + `coupang_click`.
+
+## 2026-12-27 · `pet-winter-check.html` 특수동물 겨울 안전·히터 계산기 (펫살림노트 퍼널)
+
+- 라이브: https://holyyomi.github.io/winter-check/pet-winter-check.html (기존 `index.html`은 무수정)
+- 동물 탭 4종: 햄스터(방 온도 → 18~21℃ 권장, 10℃ 이하 위험) · 관상어(어종·용량 → 0.7~1.3W/L 히터 와트 계산, 20L 25W·40L 50W·60L 75W·100W) · 앵무새(성조 20~25℃ / 새끼·노령·병든 새 26~32℃, 10℃ 아래 위험) · 파충류(UVB 5.0/10.0·23~30cm·9~12개월 교체 예비 안내)
+- 결과: 오늘 밤 안전 등급(안전/주의/위험) + 먼저 할 일 3줄 + 체크리스트 + 응급 박스(병원 먼저) + `결과 복사` 버튼(해시 딥링크 `#hamster`·`#fish`·`#bird`·`#reptile`)
+- 제휴: 쿠팡 파트너스 **`sseolpickpet` 채널 발급 단축 링크 8개**(펫살림노트 11~13호와 동일 링크, `lptag=AF2753763`·`subid=sseolpickpet`), 전부 `target="_blank" rel="sponsored nofollow noopener"`, 원 단위 가격 0, 대가성 문구는 페이지 상단 1곳 확정형.
+- GA4: 기존 `G-S65TFCQT4G` / `window.__CTA_APP = "pet-winter-check"`, `cta_click`·`coupang_click`(animal·intent 포함)·`share_copy`.
+- **12/28 공개 후 할 일**: 각 탭의 `a.read-item` `data-article` 값(11호 `…/entry/햄스터-가짜-동면-구분`, 12호 `…/entry/겨울-어항-히터-25w-온도`, 13호 `…/entry/앵무새-겨울-보온등-코팅`)을 `href`로 옮긴다. 공개 전에는 404를 피하려 펫살림노트 홈(`https://sseolpick.tistory.com`)으로 연결해 두었음.
