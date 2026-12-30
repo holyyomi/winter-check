@@ -417,24 +417,30 @@
   .prods.two{ grid-template-columns:repeat(2, minmax(0,1fr)); }
   .prod{
     display:flex; flex-direction:column; background:#FFFFFF; border:1px solid var(--line); border-radius:16px;
-    padding:10px 10px 12px; min-width:0; box-shadow:var(--shadow-soft);
+    padding:0; min-width:0; overflow:hidden; box-shadow:var(--shadow-soft);
     transition:border-color .16s ease, box-shadow .16s ease;
   }
   .prod:hover{ border-color:var(--line-strong); box-shadow:var(--shadow-card); }
   .prod-media{
-    position:relative; aspect-ratio:16 / 10; display:grid; place-items:center; overflow:hidden;
-    background:var(--inset); border:1px solid var(--line-soft); border-radius:12px; margin-bottom:12px; color:#7381A0;
+    position:relative; aspect-ratio:16 / 10; overflow:hidden;
+    background:#F4F6F8; border-bottom:1px solid #EBEEF2; margin:0;
   }
-  .prod-media svg.art{ width:84px; height:84px; }
+  .prod-img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .prod:hover .prod-img, .prod:focus-within .prod-img{ transform:scale(1.045); }
   .prod-tag{
-    position:absolute; top:8px; left:8px; display:inline-flex; align-items:center; height:22px; padding:0 8px;
-    background:#FFFFFF; border:1px solid var(--line); border-radius:6px; font-size:11px; font-weight:700; color:var(--ink-2); letter-spacing:.01em; white-space:nowrap;
+    position:absolute; top:10px; left:10px; z-index:2; display:inline-flex; align-items:center; height:24px; padding:0 10px;
+    background:rgba(255,255,255,.84); -webkit-backdrop-filter:blur(8px) saturate(1.2); backdrop-filter:blur(8px) saturate(1.2);
+    border:1px solid rgba(15,23,42,.06); border-radius:999px; font-size:11.5px; font-weight:700; color:var(--ink-2); letter-spacing:.01em; white-space:nowrap;
+    box-shadow:0 1px 4px rgba(15,23,42,.08);
   }
-  .prod-body{ display:flex; flex-direction:column; gap:3px; padding:0 4px; flex:1 1 auto; }
+  .prod-body{ display:flex; flex-direction:column; gap:3px; padding:14px 14px 0; flex:1 1 auto; }
   .prod-name{ margin:0; font-size:14px; font-weight:800; line-height:1.45; overflow-wrap:anywhere; color:var(--ink); }
   .prod-opt{ margin:0; font-size:12px; font-weight:700; color:var(--ink-3); line-height:1.45; }
   .prod-desc{ margin:5px 0 0; font-size:13px; line-height:1.58; color:var(--ink-2); flex:1 1 auto; }
-  .prod-foot{ margin-top:12px; padding:12px 4px 0; border-top:1px solid var(--line-soft); }
+  .prod-foot{ margin:12px 14px 0; padding:12px 0 14px; border-top:1px solid var(--line-soft); }
   .prod-cta{
     display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:42px;
     background:var(--charcoal); color:#FFFFFF; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.3;
@@ -499,6 +505,7 @@
   }
   .foot-links a:hover{ background:var(--inset); border-color:#9AA7B8; }
   .foot .copy{ margin:10px 0 0; font-size:12.5px; font-weight:500; letter-spacing:.02em; color:var(--ink-3); }
+  .foot .img-note{ font-size:12px; line-height:1.55; color:var(--ink-3); }
 
   #toast{
     position:fixed; left:50%; bottom:22px; transform:translate(-50%, 14px); z-index:70;
@@ -518,8 +525,6 @@
     .grid2{ grid-template-columns:minmax(0,1fr); }
     .facts{ grid-template-columns:minmax(0,1fr); }
     .prods, .prods.two{ grid-template-columns:minmax(0,1fr); }
-    .prod-media{ aspect-ratio:16 / 7; }
-    .prod-media svg.art{ width:68px; height:68px; }
   }
   @media (max-width: 720px){
     .checklist{ grid-template-columns:1fr; }
@@ -722,7 +727,7 @@
         <article class="prod">
           <div class="prod-media" aria-hidden="true">
             <span class="prod-tag">세라믹 은신처</span>
-            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 34c0-9.4 6.7-17 15-17s15 7.6 15 17H9Z"/><path d="M18.5 34v-5.5a5.5 5.5 0 0 1 11 0V34"/><path d="M5 37.5h38"/><path d="M14.5 20.2c1.5-2.2 3.6-3.9 6-4.7"/></svg>
+            <img class="prod-img" src="assets/products/01-hamster-hideout.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
           </div>
           <div class="prod-body">
             <p class="prod-name">랜보어 햄스터 그루터기 세라믹 은신처 대</p>
@@ -734,7 +739,7 @@
         <article class="prod">
           <div class="prod-media" aria-hidden="true">
             <span class="prod-tag">세라믹 히팅램프</span>
-            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5h10v6H19z"/><path d="M19 11c-7 2.5-11 8-11 18h32c0-10-4-15.5-11-18"/><path d="M18.5 29a5.5 5.5 0 0 0 11 0"/><path d="M24 38v3M15 37l-1.8 2.6M33 37l1.8 2.6"/></svg>
+            <img class="prod-img" src="assets/products/02-hamster-heat-lamp.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
           </div>
           <div class="prod-body">
             <p class="prod-name">노모이펫 파충류 세라믹 히팅램프 플랫 25W ND-01</p>
@@ -746,7 +751,7 @@
         <article class="prod">
           <div class="prod-media" aria-hidden="true">
             <span class="prod-tag">아스펜 베딩</span>
-            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17c5.5-4 11.5-4 17 0s11.5 4 17 0"/><path d="M7 25c5.5-4 11.5-4 17 0s11.5 4 17 0"/><path d="M7 33c5.5-4 11.5-4 17 0s11.5 4 17 0"/><path d="M11 40h26"/><path d="M15 10.5l2-2.5M33 10.5l-1.8-2.5M24 9V6"/></svg>
+            <img class="prod-img" src="assets/products/03-hamster-aspen-bedding.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
           </div>
           <div class="prod-body">
             <p class="prod-name">밀라모어 소프트 아스펜 베딩</p>
@@ -874,7 +879,7 @@
         <article class="prod">
           <div class="prod-media" aria-hidden="true">
             <span class="prod-tag">스마트 히터</span>
-            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="8" width="12" height="29" rx="6"/><circle cx="24" cy="15.5" r="2.4"/><path d="M18 24h12M18 30h12"/><circle cx="13.5" cy="20" r="1.3"/><circle cx="35" cy="17" r="1.1"/><circle cx="34.5" cy="26" r="1.5"/><path d="M8 41c3.2-2.2 6.4-2.2 9.6 0s6.4 2.2 9.6 0 6.4-2.2 9.6 0" opacity=".75"/></svg>
+            <img class="prod-img" src="assets/products/04-fish-heater-smart.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
           </div>
           <div class="prod-body">
             <p class="prod-name">페이토 온도조절 가능한 안깨지는 스마트 미니 어항 히터 25W PK-SL H Series</p>
@@ -886,7 +891,7 @@
         <article class="prod">
           <div class="prod-media" aria-hidden="true">
             <span class="prod-tag">고정형 히터</span>
-            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="10" width="8" height="27" rx="4"/><path d="M20 20h8M20 28h8"/><rect x="14" y="13" width="20" height="21" rx="5" stroke-dasharray="3 3.5"/><path d="M17 41.5h14"/></svg>
+            <img class="prod-img" src="assets/products/05-fish-heater-fixed.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
           </div>
           <div class="prod-body">
             <p class="prod-name">모비딕 방수 미니 고정 히터 KH-25W + 안전캡 세트</p>
@@ -898,7 +903,7 @@
         <article class="prod">
           <div class="prod-media" aria-hidden="true">
             <span class="prod-tag">디지털 온도계</span>
-            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="8" width="26" height="32" rx="6"/><rect x="16" y="14" width="16" height="10" rx="2"/><path d="M19 19h10"/><circle cx="22" cy="31.5" r="3"/><path d="M27.5 31.5h4.5"/></svg>
+            <img class="prod-img" src="assets/products/06-fish-thermometer.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
           </div>
           <div class="prod-body">
             <p class="prod-name">아쿠아비 수족관 디지털 부착형 온도계 TPM-10</p>
@@ -1020,7 +1025,7 @@
         <article class="prod">
           <div class="prod-media" aria-hidden="true">
             <span class="prod-tag">세라믹 히팅 램프</span>
-            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5h10v6H19z"/><path d="M19 11c-7 2.5-11 8-11 18h32c0-10-4-15.5-11-18"/><path d="M18.5 29a5.5 5.5 0 0 0 11 0"/><path d="M24 38v3M15 37l-1.8 2.6M33 37l1.8 2.6"/></svg>
+            <img class="prod-img" src="assets/products/07-bird-ceramic-lamp.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
           </div>
           <div class="prod-body">
             <p class="prod-name">스파크주 세라믹 히팅 램프 50W</p>
@@ -1032,7 +1037,7 @@
         <article class="prod">
           <div class="prod-media" aria-hidden="true">
             <span class="prod-tag">디지털 온습도계</span>
-            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="28" height="30" rx="6"/><path d="M24 15c2.8 3.6 4.4 6 4.4 8.2a4.4 4.4 0 0 1-8.8 0c0-2.2 1.6-4.6 4.4-8.2Z"/><path d="M16 33h16"/><circle cx="33.5" cy="15.5" r="1.2"/></svg>
+            <img class="prod-img" src="assets/products/08-bird-thermo-hygrometer.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
           </div>
           <div class="prod-body">
             <p class="prod-name">[1+1] 테라돔 테라리움 파충류 부착식 디지털 온습도계</p>
@@ -1140,6 +1145,7 @@
         <p style="margin:0"><b>펫살림노트 · 특수동물 겨울 안전 도구</b></p>
       </div>
       <p>이 페이지는 일반 정보 제공용이며 수의학적 진단·치료를 대신하지 않습니다. 응급 증상이 있으면 특수동물 진료가 가능한 동물병원에 먼저 연락하세요.</p>
+      <p class="img-note">제품 이미지는 이해를 돕기 위한 대표 이미지입니다.</p>
       <div class="foot-links">
         <a href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
         <a href="pet-links.html?src=winter-check">링크 허브로 돌아가기</a>
