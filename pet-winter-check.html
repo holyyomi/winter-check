@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>특수동물 겨울 안전·히터 계산기, 햄스터·어항·앵무새 오늘 밤 등급</title>
-<meta name="description" content="로그인 없이 3초, 방·물 온도와 어항 용량만 넣으면 햄스터·관상어·앵무새 오늘 밤 안전 등급과 적정 히터 출력을 알려드립니다.">
+<title>반려동물 겨울 안전 계산기, 강아지 산책 온도·고양이 음수량·특수동물 히터</title>
+<meta name="description" content="로그인 없이 3초, 기온·실내 온습도·체중만 넣으면 강아지 한파 산책 등급, 고양이 하루 음수량, 햄스터·관상어·앵무새 오늘 밤 안전 등급과 적정 히터 출력을 알려드립니다.">
 <link rel="canonical" href="https://holyyomi.github.io/winter-check/pet-winter-check.html">
-<meta property="og:title" content="특수동물 겨울 안전·히터 계산기 (햄스터·어항·앵무새)">
-<meta property="og:description" content="방·물 온도만 넣으면 오늘 밤 안전 등급과 적정 히터 출력을 바로. 펫살림노트 특수동물 겨울 안전 도구.">
+<meta property="og:title" content="반려동물 겨울 안전 계산기 (강아지·고양이·특수동물)">
+<meta property="og:description" content="기온·실내 온습도·체중만 넣으면 강아지 산책 가능 온도, 고양이 음수량과 실내 온습도, 특수동물 안전 등급과 적정 히터 출력을 바로. 펫살림노트 반려동물 겨울 안전 도구.">
 <meta property="og:url" content="https://holyyomi.github.io/winter-check/pet-winter-check.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="펫살림노트">
@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="assets/petsalimnote-logo-lux-c.png">
 <link rel="apple-touch-icon" href="assets/petsalimnote-logo-lux-c.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"특수동물 겨울 안전·히터 계산기","url":"https://holyyomi.github.io/winter-check/pet-winter-check.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"description":"방·물 온도와 어항 물 용량을 넣으면 햄스터·관상어·앵무새의 오늘 밤 안전 등급과 적정 히터 출력을 알려 주는 무료 계산기.","publisher":{"@type":"Organization","name":"펫살림노트"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"반려동물 겨울 안전·케어 계산기","url":"https://holyyomi.github.io/winter-check/pet-winter-check.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"description":"기온·실내 온습도·체중·물 온도와 어항 물 용량을 넣으면 강아지 산책 등급, 고양이 음수량, 특수동물의 오늘 밤 안전 등급과 적정 히터 출력을 알려 주는 무료 계산기.","publisher":{"@type":"Organization","name":"펫살림노트"}}
 </script>
 
 <!-- GA4 계측 · 측정 ID G-S65TFCQT4G (winter-check·living-check와 같은 속성 HolyTem Insight / holyyomi 웹앱 스트림) -->
@@ -141,6 +141,8 @@
   .ht-fish{ background:#EEF5FF; border-color:#BFD7FE; color:#1D4ED8; }
   .ht-bird{ background:#F4F1FF; border-color:#D5CAFB; color:#5B21B6; }
   .ht-reptile{ background:#F1F4F8; border-color:#CFD8E3; color:#334155; }
+  .ht-dog{ background:#EDF6F0; border-color:#B9DFC7; color:#166534; }
+  .ht-cat{ background:#FEF1F2; border-color:#F9C6CC; color:#9F1239; }
 
   .hero-side{ background:var(--inset); border:1px solid var(--line-soft); border-radius:16px; padding:16px; min-width:0; }
   .hs-title{ display:flex; align-items:center; gap:7px; margin:0 0 11px; font-size:12.5px; font-weight:800; letter-spacing:.02em; color:var(--ink-2); }
@@ -153,6 +155,8 @@
   .hs-ico.fish{ background:#EEF5FF; border-color:#BFD7FE; color:#1D4ED8; }
   .hs-ico.bird{ background:#F4F1FF; border-color:#D5CAFB; color:#5B21B6; }
   .hs-ico.reptile{ background:#F1F4F8; border-color:#CFD8E3; color:#334155; }
+  .hs-ico.dog{ background:#EDF6F0; border-color:#B9DFC7; color:#166534; }
+  .hs-ico.cat{ background:#FEF1F2; border-color:#F9C6CC; color:#9F1239; }
   .hs-txt{ display:flex; flex-direction:column; line-height:1.35; min-width:0; }
   .hs-name{ font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
   .hs-val{ font-size:12.5px; font-weight:600; color:var(--ink-2); }
@@ -168,15 +172,15 @@
   /* ══════════ 탭 (세그먼트 컨트롤) ══════════ */
   .tabs{
     position:sticky; top:calc(var(--topbar-h) + 10px); z-index:50;
-    display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px;
+    display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:4px;
     margin:0 0 16px; padding:5px;
     background:#ECEFF3; border:1px solid var(--line); border-radius:14px;
     box-shadow:inset 0 1px 2px rgba(15,23,42,.05);
   }
   .tab{
     appearance:none; -webkit-appearance:none; border:1px solid transparent; background:transparent;
-    border-radius:10px; padding:8px 6px; cursor:pointer; min-width:0;
-    display:flex; flex-direction:row; align-items:center; justify-content:center; gap:8px; line-height:1.2;
+    border-radius:10px; padding:8px 4px; cursor:pointer; min-width:0;
+    display:flex; flex-direction:row; align-items:center; justify-content:center; gap:6px; line-height:1.2;
     color:var(--ink-2); transition:background-color .15s ease, color .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
   .tab-ico{ width:18px; height:18px; flex:0 0 auto; display:grid; place-items:center; color:var(--ink-3); }
@@ -217,6 +221,7 @@
   }
   .step-title{ margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink); line-height:1.35; }
   .step-note{ margin-left:auto; font-size:12px; font-weight:600; color:var(--ink-3); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .step-note.val{ font-size:15px; font-weight:800; color:var(--ink); }
   .input-card .step + .step{ margin-top:16px; padding-top:16px; border-top:1px solid var(--line-soft); }
 
   /* ── 입력: 온도 ── */
@@ -258,6 +263,10 @@
   #hamT{ --z1:31.25%; --z2:56.25%; --z3:65.63%; --z4:78.13%; }
   #fishT{ --z1:33.33%; --z2:50%; --z3:75%; --z4:83.33%; }
   #birdT{ --z1:27.78%; --z2:55.56%; --z3:69.44%; --z4:83.33%; }
+  #dogT{ --z1:42.5%; --z2:62.5%; --z3:100%; --z4:100%; }
+  #catT{ --z1:33.33%; --z2:55.56%; --z3:77.78%; --z4:94.44%; }
+  #catH{ --z1:27.27%; --z2:45.45%; --z3:81.82%; --z4:90.91%; }
+  #catW{ --track:linear-gradient(90deg,#CBD3DD 0,#CBD3DD 100%); }
 
   .range-scale{ display:flex; justify-content:space-between; gap:8px; margin-top:1px; font-size:12px; font-weight:600; color:var(--ink-3); font-variant-numeric:tabular-nums; }
   .zone-legend{ list-style:none; display:flex; flex-wrap:wrap; gap:5px 12px; margin:8px 0 0; padding:0; font-size:12px; font-weight:600; color:var(--ink-2); }
@@ -282,6 +291,7 @@
 
   /* ── 입력: 구분 선택(라디오 카드) ── */
   .seg-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .seg.span2{ grid-column:1 / -1; }
   .seg{
     position:relative; appearance:none; -webkit-appearance:none; border:1.5px solid var(--line-strong);
     background:#FFFFFF; color:var(--ink); border-radius:14px; padding:11px 12px; cursor:pointer;
@@ -356,6 +366,7 @@
   .watt-box{ margin:0 0 14px; padding:12px 14px; background:var(--inset); border:1px solid var(--line-soft); border-radius:12px; }
   .watt-big{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0; }
   .watt-big b{ font-size:42px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.05; font-variant-numeric:tabular-nums; }
+  #catWater{ font-size:34px; letter-spacing:-.02em; }
   .watt-big span{ font-size:12.5px; font-weight:700; color:var(--ink-2); line-height:1.5; }
   .note-line{ margin:9px 0 0; font-size:12.5px; line-height:1.55; color:var(--warn-ink); background:#FFF4EB; border:1px solid var(--warn-bd); border-radius:10px; padding:8px 10px; font-weight:600; }
   .std-line{ margin:0 0 12px; font-size:12.5px; line-height:1.5; color:var(--ink-3); font-weight:600; }
@@ -520,6 +531,9 @@
     .hero-card{ grid-template-columns:minmax(0,1fr); gap:18px; padding:24px 22px; }
     .hs-list{ grid-template-columns:1fr 1fr; }
     .hs-list li{ padding:8px 10px; }
+    .tab{ gap:5px; padding:8px 3px; }
+    .tab .tn{ font-size:14px; }
+    .tab .ts{ font-size:11px; }
   }
   @media (max-width: 860px){
     .grid2{ grid-template-columns:minmax(0,1fr); }
@@ -528,11 +542,12 @@
   }
   @media (max-width: 720px){
     .checklist{ grid-template-columns:1fr; }
-    .tab{ flex-direction:column; gap:1px; padding:6px 3px 5px; }
-    .tab-ico{ width:16px; height:16px; }
-    .tab-ico svg{ width:16px; height:16px; }
-    .tab-txt{ align-items:center; }
-    .tab .ts{ line-height:1.25; }
+    .tabs{ grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px; padding:4px; border-radius:13px; }
+    .tab{ gap:5px; padding:6px 4px; justify-content:center; }
+    .tab-ico{ width:15px; height:15px; }
+    .tab-ico svg{ width:15px; height:15px; }
+    .tab .tn{ font-size:13.5px; }
+    .tab .ts{ font-size:10.5px; line-height:1.25; }
   }
   @media (max-width: 560px){
     :root{ --topbar-h:56px; }
@@ -589,8 +604,9 @@
   @media (max-width: 359px){
     .wrap{ padding:0 12px; }
     .brand-name{ display:none; }
-    .tab .tn{ font-size:13.5px; }
-    .tab .ts{ font-size:10.5px; }
+    .tab{ gap:4px; padding:6px 2px; }
+    .tab .tn{ font-size:12.5px; }
+    .tab .ts{ font-size:10px; }
   }
   @media (prefers-reduced-motion: reduce){
     *{ transition:none !important; scroll-behavior:auto !important; }
@@ -605,9 +621,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
       <span>링크 허브</span>
     </a>
-    <div class="brand" aria-label="펫살림노트 · 특수동물 겨울 도구">
+    <div class="brand" aria-label="펫살림노트 · 반려동물 겨울 도구">
       <img class="brand-logo" src="assets/petsalimnote-logo-lux-c.png" alt="" width="28" height="28">
-      <span class="brand-txt"><span class="brand-name">펫살림노트</span><span class="brand-tag">특수동물 겨울 도구</span></span>
+      <span class="brand-txt"><span class="brand-name">펫살림노트</span><span class="brand-tag">반려동물 겨울 도구</span></span>
     </div>
   </div>
 </header>
@@ -616,10 +632,12 @@
 
   <section class="hero-card" aria-labelledby="pageTitle">
     <div class="hero-copy">
-      <p class="hero-eyebrow"><i aria-hidden="true"></i>오늘 밤 안전 등급 · 적정 히터 출력</p>
-      <h1 id="pageTitle">특수동물 겨울 <br>안전·히터 계산기</h1>
-      <p class="lede">동물을 고르고 <strong>지금 방·물 온도</strong>와 <strong>어항 물 용량</strong>만 넣어 보세요. 오늘 밤 <strong>안전 등급</strong>과 적정 히터 출력, 먼저 할 일을 바로 알려드립니다. 로그인 없이, 입력한 숫자는 이 기기 안에서만 계산됩니다.</p>
+      <p class="hero-eyebrow"><i aria-hidden="true"></i>오늘 밤 안전 등급 · 산책 가능 온도 · 음수량</p>
+      <h1 id="pageTitle">반려동물 겨울 <br>안전·케어 계산기</h1>
+      <p class="lede">동물을 고르고 <strong>기온·실내 온습도·체중</strong>만 넣어 보세요. 강아지 <strong>한파 산책 등급</strong>, 고양이 <strong>하루 음수량</strong>, 특수동물 <strong>오늘 밤 안전 등급</strong>과 적정 히터 출력을 바로 알려드립니다. 로그인 없이, 입력한 숫자는 이 기기 안에서만 계산됩니다.</p>
       <ul class="hero-tags" aria-label="지원 동물">
+        <li class="ht-dog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5"/><path d="M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309"/><path d="M8 14v.5"/><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/></svg><span>강아지 · 산책 온도</span></li>
+        <li class="ht-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17z"/></svg><span>고양이 · 음수량</span></li>
         <li class="ht-hamster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.6" r="6.4"/><circle cx="6.4" cy="8.9" r="2.2"/><circle cx="17.6" cy="8.9" r="2.2"/><circle cx="9.8" cy="12.8" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.8" r=".9" fill="currentColor" stroke="none"/><path d="M12 14.8v1.5"/><path d="M10.6 17.7c.4.5.9.7 1.4.7s1-.2 1.4-.7"/></svg><span>햄스터 · 소동물</span></li>
         <li class="ht-fish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 12c2-3.3 4.6-5 7.8-5 2.7 0 4.9 1.7 6.5 5-1.6 3.3-3.8 5-6.5 5-3.2 0-5.8-1.7-7.8-5Z"/><path d="M6.2 12 2.6 8.8v6.4L6.2 12Z"/><circle cx="16.2" cy="11" r=".85" fill="currentColor" stroke="none"/></svg><span>관상어 · 어항</span></li>
         <li class="ht-bird"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="7.4" r="2.7"/><path d="M17.6 7.1 20.8 8l-3 1.4"/><path d="M12.9 9.9c-2.5.4-4.3 2-5 4.3-.5 1.6-1.7 2.8-3.5 3.5 1.9.6 3.6.3 5-.6"/><path d="M12.9 9.9c2 .3 3.2 1.9 3.4 4.5.1 1.5-.4 2.8-1.4 3.8-1 1-2.5 1.3-4.2.9"/><path d="M9.4 14.2 4.6 18.6"/><path d="M10.9 18.9v2.3M10.9 21.2l-1.4 1.2M10.9 21.2l1.4 1.2"/></svg><span>앵무새 · 조류</span></li>
@@ -627,8 +645,10 @@
       </ul>
     </div>
     <aside class="hero-side" aria-label="동물별 핵심 기준 요약">
-      <p class="hs-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>한눈에 보는 4종 기준</p>
+      <p class="hs-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>한눈에 보는 6종 기준</p>
       <ul class="hs-list">
+        <li><span class="hs-ico dog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5"/><path d="M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309"/><path d="M8 14v.5"/><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/></svg></span><span class="hs-txt"><span class="hs-name">강아지</span><span class="hs-val">체급·피모별 산책 기온</span></span></li>
+        <li><span class="hs-ico cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17z"/></svg></span><span class="hs-txt"><span class="hs-name">고양이</span><span class="hs-val">음수량 50~60ml/kg</span></span></li>
         <li><span class="hs-ico ham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.6" r="6.4"/><circle cx="6.4" cy="8.9" r="2.2"/><circle cx="17.6" cy="8.9" r="2.2"/><circle cx="9.8" cy="12.8" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.8" r=".9" fill="currentColor" stroke="none"/><path d="M12 14.8v1.5"/><path d="M10.6 17.7c.4.5.9.7 1.4.7s1-.2 1.4-.7"/></svg></span><span class="hs-txt"><span class="hs-name">햄스터</span><span class="hs-val">권장 18~21℃</span></span></li>
         <li><span class="hs-ico fish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 12c2-3.3 4.6-5 7.8-5 2.7 0 4.9 1.7 6.5 5-1.6 3.3-3.8 5-6.5 5-3.2 0-5.8-1.7-7.8-5Z"/><path d="M6.2 12 2.6 8.8v6.4L6.2 12Z"/><circle cx="16.2" cy="11" r=".85" fill="currentColor" stroke="none"/></svg></span><span class="hs-txt"><span class="hs-name">관상어</span><span class="hs-val">히터 0.7~1.3W/L</span></span></li>
         <li><span class="hs-ico bird"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="7.4" r="2.7"/><path d="M17.6 7.1 20.8 8l-3 1.4"/><path d="M12.9 9.9c-2.5.4-4.3 2-5 4.3-.5 1.6-1.7 2.8-3.5 3.5 1.9.6 3.6.3 5-.6"/><path d="M12.9 9.9c2 .3 3.2 1.9 3.4 4.5.1 1.5-.4 2.8-1.4 3.8-1 1-2.5 1.3-4.2.9"/><path d="M9.4 14.2 4.6 18.6"/><path d="M10.9 18.9v2.3M10.9 21.2l-1.4 1.2M10.9 21.2l1.4 1.2"/></svg></span><span class="hs-txt"><span class="hs-name">앵무새</span><span class="hs-val">성조 20~25℃</span></span></li>
@@ -640,14 +660,333 @@
   <p class="disclosure" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg><span>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></p>
 
   <div class="tabs" role="tablist" aria-label="동물 선택">
-    <button type="button" class="tab on" role="tab" id="tab-hamster" aria-selected="true" aria-controls="panel-hamster" data-animal="hamster" tabindex="0"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.6" r="6.4"/><circle cx="6.4" cy="8.9" r="2.2"/><circle cx="17.6" cy="8.9" r="2.2"/><circle cx="9.8" cy="12.8" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.8" r=".9" fill="currentColor" stroke="none"/><path d="M12 14.8v1.5"/><path d="M10.6 17.7c.4.5.9.7 1.4.7s1-.2 1.4-.7"/></svg></span><span class="tab-txt"><span class="tn">햄스터</span><span class="ts">소동물</span></span></button>
+    <button type="button" class="tab on" role="tab" id="tab-dog" aria-selected="true" aria-controls="panel-dog" data-animal="dog" tabindex="0"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5"/><path d="M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309"/><path d="M8 14v.5"/><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/></svg></span><span class="tab-txt"><span class="tn">강아지</span><span class="ts">한파 산책</span></span></button>
+    <button type="button" class="tab" role="tab" id="tab-cat" aria-selected="false" aria-controls="panel-cat" data-animal="cat" tabindex="-1"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17z"/></svg></span><span class="tab-txt"><span class="tn">고양이</span><span class="ts">음수량</span></span></button>
+    <button type="button" class="tab" role="tab" id="tab-hamster" aria-selected="false" aria-controls="panel-hamster" data-animal="hamster" tabindex="-1"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.6" r="6.4"/><circle cx="6.4" cy="8.9" r="2.2"/><circle cx="17.6" cy="8.9" r="2.2"/><circle cx="9.8" cy="12.8" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.8" r=".9" fill="currentColor" stroke="none"/><path d="M12 14.8v1.5"/><path d="M10.6 17.7c.4.5.9.7 1.4.7s1-.2 1.4-.7"/></svg></span><span class="tab-txt"><span class="tn">햄스터</span><span class="ts">소동물</span></span></button>
     <button type="button" class="tab" role="tab" id="tab-fish" aria-selected="false" aria-controls="panel-fish" data-animal="fish" tabindex="-1"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 12c2-3.3 4.6-5 7.8-5 2.7 0 4.9 1.7 6.5 5-1.6 3.3-3.8 5-6.5 5-3.2 0-5.8-1.7-7.8-5Z"/><path d="M6.2 12 2.6 8.8v6.4L6.2 12Z"/><circle cx="16.2" cy="11" r=".85" fill="currentColor" stroke="none"/></svg></span><span class="tab-txt"><span class="tn">관상어</span><span class="ts">어항</span></span></button>
     <button type="button" class="tab" role="tab" id="tab-bird" aria-selected="false" aria-controls="panel-bird" data-animal="bird" tabindex="-1"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="7.4" r="2.7"/><path d="M17.6 7.1 20.8 8l-3 1.4"/><path d="M12.9 9.9c-2.5.4-4.3 2-5 4.3-.5 1.6-1.7 2.8-3.5 3.5 1.9.6 3.6.3 5-.6"/><path d="M12.9 9.9c2 .3 3.2 1.9 3.4 4.5.1 1.5-.4 2.8-1.4 3.8-1 1-2.5 1.3-4.2.9"/><path d="M9.4 14.2 4.6 18.6"/><path d="M10.9 18.9v2.3M10.9 21.2l-1.4 1.2M10.9 21.2l1.4 1.2"/></svg></span><span class="tab-txt"><span class="tn">앵무새</span><span class="ts">조류</span></span></button>
     <button type="button" class="tab" role="tab" id="tab-reptile" aria-selected="false" aria-controls="panel-reptile" data-animal="reptile" tabindex="-1"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 2.4c1.5 0 2.7 1.2 2.7 2.8v1.3c1.7.4 3 1.8 3.3 3.8l2.4-1.3c.4-.2.9 0 1 .5l.2 1.6c.1.5-.3.9-.8.9l-2.7.2v1.4l2.7.2c.5 0 .9.4.8.9l-.2 1.6c-.1.5-.6.7-1 .5l-2.4-1.3c-.4 2.1-1.8 3.6-3.6 4.1.2 1.9 1.1 3.2 2.8 4.1.5.2.3 1-.3.9-1.9-.2-3.3-1.1-4.1-2.7h-1.6c-.8 1.6-2.2 2.5-4.1 2.7-.6.1-.8-.7-.3-.9 1.7-.9 2.6-2.2 2.8-4.1-1.8-.5-3.2-2-3.6-4.1L4.6 17.6c-.4.2-.9 0-1-.5l-.2-1.6c-.1-.5.3-.9.8-.9l2.7-.2v-1.4l-2.7-.2c-.5 0-.9-.4-.8-.9l.2-1.6c.1-.5.6-.7 1-.5l2.4 1.3c.3-2 1.6-3.4 3.3-3.8V5.2c0-1.6 1.2-2.8 2.7-2.8Z"/><circle cx="13.5" cy="5.7" r=".7" fill="currentColor" stroke="none"/></svg></span><span class="tab-txt"><span class="tn">파충류</span><span class="ts">UVB 체크</span></span></button>
   </div>
 
+  <!-- ══════════ 강아지 (한파 산책) ══════════ -->
+  <section class="panel" id="panel-dog" role="tabpanel" aria-labelledby="tab-dog">
+    <div class="panel-head">
+      <h2>강아지 · 한파 산책 안전 체크</h2>
+      <p>체급과 피모, 지금 기온만 고르면 돼요. <b>영하 7℃</b> 부근부터 소형견·단모견은 주의, <b>영하 18℃</b> 아래는 대형견도 위험 구간이에요.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card input-card">
+        <div class="step">
+          <div class="step-head"><span class="step-badge">01</span><h3 class="step-title">체급</h3></div>
+          <div class="seg-wrap" role="group" aria-label="강아지 체급 선택">
+            <button type="button" class="seg on" data-dogsize="tiny" aria-pressed="true"><b>초소형</b><small>치와와·말티즈 · 4kg 미만</small></button>
+            <button type="button" class="seg" data-dogsize="small" aria-pressed="false"><b>소형</b><small>푸들·시츄 · 4~10kg</small></button>
+            <button type="button" class="seg" data-dogsize="medium" aria-pressed="false"><b>중형</b><small>진돗개·보더콜리 · 10~25kg</small></button>
+            <button type="button" class="seg" data-dogsize="large" aria-pressed="false"><b>대형</b><small>리트리버·셰퍼드 · 25kg 이상</small></button>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">02</span><h3 class="step-title">피모</h3></div>
+          <div class="seg-wrap" role="group" aria-label="강아지 피모 선택">
+            <button type="button" class="seg on" data-dogcoat="short" aria-pressed="true"><b>단모</b><small>짧고 얇은 한 겹 털</small></button>
+            <button type="button" class="seg" data-dogcoat="long" aria-pressed="false"><b>중장모</b><small>속털 있는 두꺼운 털</small></button>
+            <button type="button" class="seg span2" data-dogcoat="vuln" aria-pressed="false"><b>추위 취약</b><small>노령·어린 강아지 · 단두종 · 저체중 · 지병</small></button>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">03</span><h3 class="step-title">지금 바깥 기온</h3><span class="step-note">-20~20℃</span></div>
+          <div class="temp-row">
+            <output class="temp-big" id="dogOut" for="dogT">-3℃</output>
+            <div class="range-wrap">
+              <input type="range" id="dogT" min="-20" max="20" step="1" value="-3" aria-label="강아지 산책 바깥 기온(섭씨)">
+              <div class="range-scale"><span>-20℃</span><span>0℃</span><span>20℃</span></div>
+            </div>
+          </div>
+          <ul class="zone-legend" aria-label="기온 구간 색 안내">
+            <li><i class="z-safe" aria-hidden="true"></i><span id="dogLgSafe">안전 5℃ 이상</span></li>
+            <li><i class="z-warn" aria-hidden="true"></i><span id="dogLgWarn">주의 -3~5℃</span></li>
+            <li><i class="z-danger" aria-hidden="true"></i><span id="dogLgDanger">위험 -3℃ 미만</span></li>
+          </ul>
+          <div class="presets" aria-label="자주 쓰는 기온">
+            <button type="button" class="preset" data-target="dogT" data-val="-15">-15℃</button>
+            <button type="button" class="preset" data-target="dogT" data-val="-10">-10℃</button>
+            <button type="button" class="preset" data-target="dogT" data-val="-5">-5℃</button>
+            <button type="button" class="preset" data-target="dogT" data-val="0">0℃</button>
+            <button type="button" class="preset" data-target="dogT" data-val="5">5℃</button>
+            <button type="button" class="preset" data-target="dogT" data-val="10">10℃</button>
+          </div>
+          <p class="input-hint">기온은 <b>뉴스 날씨의 현재 기온</b> 기준이에요. 바람이 세게 부는 날은 체감 온도가 3~5℃ 더 낮게 느껴져요.</p>
+        </div>
+      </div>
+
+      <div class="card result-card st-warn" aria-live="polite">
+        <p class="res-k">오늘 산책 안전 등급</p>
+        <div class="grade g-warn" id="dogGrade"><span class="g-dot" aria-hidden="true"></span><span class="g-lb">주의</span></div>
+        <p class="res-verdict" id="dogVerdict">기온 -3℃ · 초소형 단모 권장 5℃보다 낮음</p>
+        <p class="res-tag" id="dogTag"></p>
+        <div class="keyfact"><span class="kf-main"><span class="kf-k">권장 산책</span><span class="kf-v" id="dogWalk">10~15분</span></span><span class="kf-sub" id="dogWalkSub">짧게 2~3번 나눠서 · 기온 -3℃</span></div>
+        <div class="tips-box">
+          <p class="tips-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.2h5.4L10.8 21l7.7-10.2h-5.4L13 3Z"/></svg>지금 먼저 할 일</p>
+          <ol class="tips" id="dogTips"></ol>
+        </div>
+        <button type="button" class="copy-btn" id="dogCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.8A2.3 2.3 0 0 0 13.2 4.5H6.8A2.3 2.3 0 0 0 4.5 6.8v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></svg>결과 복사</button>
+      </div>
+    </div>
+
+    <div class="danger-box" role="note">
+      <div class="danger-inner">
+        <p class="danger-h"><span class="danger-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 3.6 19h16.8L12 4.2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>응급 신호가 보이면, 계산보다 병원 먼저</p>
+        <p>몸을 심하게 떨거나 걷지 않으려 하고, 잇몸이 창백하거나 발바닥·귀 끝이 하얗게 변하면 <b>실내로 데려와 마른 담요로 감싸고 동물병원에 먼저 연락</b>하세요. 뜨거운 물·핫팩·드라이어로 갑자기 데우지 말고, 미지근한 수건으로 닦아 주세요.</p>
+      </div>
+    </div>
+
+    <div class="card check-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.2 12.2 2.6 2.6 5-5.2"/></svg></span>
+        <h3 class="card-h">한파 산책 체크리스트</h3>
+        <span class="card-sub">6가지</span>
+      </div>
+      <ul class="checklist" id="dogCheck">
+        <li><label><input type="checkbox"><span>패딩·방한 조끼가 <b>목·가슴·배</b>까지 덮고, 다리·목을 조이지 않는지 확인</span></label></li>
+        <li><label><input type="checkbox"><span>산책 전 <b>발바닥 밤</b>을 얇게 발라 염화칼슘·제설제 자극을 막기</span></label></li>
+        <li><label><input type="checkbox"><span>해 진 뒤 기온이 급격히 떨어져요. 저녁 산책은 <b>5~10분 짧게</b></span></label></li>
+        <li><label><input type="checkbox"><span>눈·빙판길은 <b>신발</b>이나 짧은 목줄로 천천히, 미끄러지지 않게</span></label></li>
+        <li><label><input type="checkbox"><span>산책 후 미지근한 물로 발바닥 사이·배를 닦고 <b>완전히 말리기</b></span></label></li>
+        <li><label><input type="checkbox"><span>실내 잠자리는 바닥 냉기에서 띄우고 담요·방석을 넉넉히</span></label></li>
+      </ul>
+    </div>
+
+    <div class="card prods-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></span>
+        <h3 class="card-h">함께 준비하면 좋은 용품</h3>
+        <span class="card-sub">추천 3</span>
+      </div>
+      <div class="prods">
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">발바닥 밤</span>
+            <img class="prod-img" src="assets/products/09-dog-paw-balm.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="prod-body">
+            <p class="prod-name">자유펫 레드허니밤 강아지 발바닥 보습제 발밤, 14g, 1개</p>
+            <p class="prod-opt">14g · 1개</p>
+            <p class="prod-desc">건조하고 갈라진 발바닥에 발라 주는 보습 밤. 산책 전후로 얇게 발라 염화칼슘·찬 바람 자극을 줄여요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jTU7eOKxC8" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_dog_paw_balm">발바닥 밤 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">방한 패딩</span>
+            <img class="prod-img" src="assets/products/10-dog-winter-vest.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="prod-body">
+            <p class="prod-name">바사바사 강아지 발열 패딩 조끼, 블랙</p>
+            <p class="prod-opt">블랙 · 견종·체중에 맞춰 사이즈 선택</p>
+            <p class="prod-desc">바람을 막는 누빔 패딩 조끼. 한파 산책 때 몸통을 덮어 체온을 지켜요. 목·가슴·배가 덮이는지 확인하고 입히세요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jTU9GCJWAm" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_dog_winter_vest">방한 패딩 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">산책 후 세정</span>
+            <img class="prod-img" src="assets/products/11-dog-paw-cleanser.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="prod-body">
+            <p class="prod-name">탐사 반려동물 노워시 풋 버블 클렌저, 150ml, 2개</p>
+            <p class="prod-opt">150ml × 2개</p>
+            <p class="prod-desc">물 없이 거품으로 발바닥을 닦는 클렌저. 염화칼슘이 묻은 날 산책 후 발을 간편하게 닦을 수 있어요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jTVbzx3xv2" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_dog_paw_cleanser">풋 버블 클렌저 보기 →</a></div>
+        </article>
+      </div>
+      <p class="safety-line">패딩·신발은 실내에서 <b>5분 먼저 입혀</b> 적응시키고, 발바닥 밤은 산책 후 닦고 발라 주세요. 염화칼슘이 많은 날은 산책 전에 얇게 발라 주면 좋아요.</p>
+    </div>
+
+    <div class="card read-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A2.5 2.5 0 0 1 5 20.5Z"/></svg></span>
+        <h3 class="card-h">더 자세히 읽기 · 펫살림노트</h3>
+      </div>
+      <a class="read-item" href="https://petsalimnote.blogspot.com/2026/12/dog-winter-coat-sizing.html" target="_blank" rel="noopener" data-article="https://petsalimnote.blogspot.com/2026/12/dog-winter-coat-sizing.html">
+        <b>강아지 겨울 방한복, 사이즈표만 보고 골랐다가 생기는 일</b>
+        <span>펫살림노트에서 읽기 →</span>
+      </a>
+      <a class="read-item" href="https://sseolpick.tistory.com/entry/강아지-한파-산책-확인할-것" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/강아지-한파-산책-확인할-것">
+        <b>강아지 한파 산책, 영하 13℃ 아침 문 열기 전에 확인할 것</b>
+        <span>펫살림노트에서 읽기 →</span>
+      </a>
+      <a class="home-btn" href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
+    </div>
+  </section>
+
+  <!-- ══════════ 고양이 (겨울 실내·음수량) ══════════ -->
+  <section class="panel" id="panel-cat" role="tabpanel" aria-labelledby="tab-cat" hidden>
+    <div class="panel-head">
+      <h2>고양이 · 겨울 실내 온습도와 하루 음수량</h2>
+      <p>체중·실내 온도·습도만 넣어 보세요. 겨울 권장은 <b>20~24℃ · 습도 40~60%</b>, 하루 수분은 <b>체중 1kg당 50~60ml</b>예요.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card input-card">
+        <div class="step">
+          <div class="step-head"><span class="step-badge">01</span><h3 class="step-title">체중</h3><span class="step-note val" id="catWOut">4.5kg</span></div>
+          <input type="range" id="catW" min="2" max="9" step="0.5" value="4.5" aria-label="고양이 체중(킬로그램)">
+          <div class="range-scale"><span>2kg</span><span>평균 4~5kg</span><span>9kg</span></div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">02</span><h3 class="step-title">지금 실내 온도</h3><span class="step-note val" id="catTOut">22℃</span></div>
+          <input type="range" id="catT" min="10" max="28" step="1" value="22" aria-label="고양이 방 실내 온도(섭씨)">
+          <div class="range-scale"><span>10℃</span><span>20~24℃ 권장</span><span>28℃</span></div>
+          <ul class="zone-legend" aria-label="온도 구간 색 안내">
+            <li><i class="z-safe" aria-hidden="true"></i>안전 20~24℃</li>
+            <li><i class="z-warn" aria-hidden="true"></i>주의 16~20℃ · 24~27℃</li>
+            <li><i class="z-danger" aria-hidden="true"></i>위험 16℃ 미만 · 27℃ 초과</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">03</span><h3 class="step-title">지금 실내 습도</h3><span class="step-note val" id="catHOut">45%</span></div>
+          <input type="range" id="catH" min="15" max="70" step="1" value="45" aria-label="고양이 방 실내 습도(퍼센트)">
+          <div class="range-scale"><span>15%</span><span>40~60% 권장</span><span>70%</span></div>
+          <ul class="zone-legend" aria-label="습도 구간 색 안내">
+            <li><i class="z-safe" aria-hidden="true"></i>안전 40~60%</li>
+            <li><i class="z-warn" aria-hidden="true"></i>주의 30~40% · 60~65%</li>
+            <li><i class="z-danger" aria-hidden="true"></i>위험 30% 미만 · 65% 초과</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">04</span><h3 class="step-title">하루 급여 방식</h3></div>
+          <div class="seg-wrap" role="group" aria-label="하루 습식 급여 여부">
+            <button type="button" class="seg on" data-catwet="dry" aria-pressed="true"><b>건식만</b><small>사료만 먹여요</small></button>
+            <button type="button" class="seg" data-catwet="wet" aria-pressed="false"><b>습식 1회 이상</b><small>캔·파우치·화식 포함</small></button>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">05</span><h3 class="step-title">지금 하루 마시는 양</h3><span class="step-note">선택 · 0~400mL</span></div>
+          <div class="num-row">
+            <label for="catCur">물그릇 음수량</label>
+            <span class="num-field"><input type="number" id="catCur" min="0" max="400" step="10" value="120" inputmode="numeric" aria-label="고양이가 하루에 마시는 물 양(밀리리터)"> <span>mL</span></span>
+          </div>
+          <p class="input-hint">모르면 그대로 두세요. 평균 <b>120mL</b> 기준으로 목표와의 차이(부족분)를 알려드려요.</p>
+        </div>
+      </div>
+
+      <div class="card result-card st-safe" aria-live="polite">
+        <p class="res-k">권장 일일 음수량</p>
+        <div class="watt-box">
+          <p class="watt-big"><b id="catWater">225~270mL</b><span id="catWaterSub">하루 물그릇 목표 · 체중 4.5kg × 50~60ml</span></p>
+          <p class="note-line" id="catWaterNote" hidden></p>
+          <p class="std-line" id="catWaterOk" hidden></p>
+        </div>
+        <p class="res-k">오늘 밤 안전 등급</p>
+        <div class="grade g-safe" id="catGrade"><span class="g-dot" aria-hidden="true"></span><span class="g-lb">안전</span></div>
+        <p class="res-verdict" id="catVerdict">실내 22℃ · 습도 45% · 겨울 권장 20~24℃ / 40~60% 안</p>
+        <p class="res-tag" id="catTag"></p>
+        <div class="tips-box">
+          <p class="tips-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.2h5.4L10.8 21l7.7-10.2h-5.4L13 3Z"/></svg>지금 먼저 할 일</p>
+          <ol class="tips" id="catTips"></ol>
+        </div>
+        <p class="std-line">권장: 실내 20~24℃ · 습도 40~60% · 하루 수분 50~60ml/kg</p>
+        <button type="button" class="copy-btn" id="catCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.8A2.3 2.3 0 0 0 13.2 4.5H6.8A2.3 2.3 0 0 0 4.5 6.8v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></svg>결과 복사</button>
+      </div>
+    </div>
+
+    <div class="danger-box" role="note">
+      <div class="danger-inner">
+        <p class="danger-h"><span class="danger-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 3.6 19h16.8L12 4.2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>응급 신호가 보이면, 계산보다 병원 먼저</p>
+        <p>하루 넘게 물을 거의 안 마시거나 24시간 이상 밥을 거의 안 먹으면(고양이 지방간 위험) 지켜보지 말고 <b>동물병원에 먼저 연락</b>하세요. 소변이 갑자기 많아지거나 물을 과하게 마시는 것도 신장·당뇨 신호예요. 추위로 몸을 웅크린 채 떨거나 귀·발바닥이 차가우면 담요로 감싸 미지근한 곳에서 체온을 올려 주세요.</p>
+      </div>
+    </div>
+
+    <div class="card check-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.2 12.2 2.6 2.6 5-5.2"/></svg></span>
+        <h3 class="card-h">겨울 실내 체크리스트</h3>
+        <span class="card-sub">6가지</span>
+      </div>
+      <ul class="checklist" id="catCheck">
+        <li><label><input type="checkbox"><span>물그릇은 음식·화장실과 떨어진 조용한 자리에 <b>두 곳 이상</b></span></label></li>
+        <li><label><input type="checkbox"><span>스테인리스·도자기 그릇으로 바꾸고 <b>하루 한 번 새 물</b>로 갈기</span></label></li>
+        <li><label><input type="checkbox"><span>급수기는 필터·펌프를 <b>2주에 한 번</b> 분해 세척</span></label></li>
+        <li><label><input type="checkbox"><span>실내 <b>20~24℃ · 습도 40~60%</b>를 온습도계로 확인</span></label></li>
+        <li><label><input type="checkbox"><span>전기장판·히터는 아이가 <b>직접 닿지 않게</b>, 담요 한 겹 덮거나 2~3시간마다 끄기(저온 화상)</span></label></li>
+        <li><label><input type="checkbox"><span>환기할 때는 다른 방에 두고 <b>5~10분만</b>, 찬 바람 직접 노출 금지</span></label></li>
+      </ul>
+    </div>
+
+    <div class="card prods-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></span>
+        <h3 class="card-h">함께 준비하면 좋은 용품</h3>
+        <span class="card-sub">추천 3</span>
+      </div>
+      <div class="prods">
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">스테인리스 급수기</span>
+            <img class="prod-img" src="assets/products/12-cat-fountain.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="prod-body">
+            <p class="prod-name">oneisall 강아지 자동급수기 고양이 정수기 스테인리스 2L 수위창 쉬운세척 식기세척기호환, 1개, Sliver</p>
+            <p class="prod-opt">Sliver · 2L · 1개</p>
+            <p class="prod-desc">스테인리스 급수면에 물이 흐르는 2L 자동 급수기. 흐르는 물을 좋아하는 고양이의 음수량을 늘려 줘요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jTVdsDAG72" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_cat_fountain">스테인리스 급수기 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">온습도계</span>
+            <img class="prod-img" src="assets/products/13-cat-hygrometer.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="prod-body">
+            <p class="prod-name">아이리버 디지털 미니 온습도계 ITH-100, 1개, 화이트</p>
+            <p class="prod-opt">화이트 · 1개</p>
+            <p class="prod-desc">겨울 실내 20~24℃·습도 40~60%를 눈으로 확인하는 미니 온습도계. 숨숨집 근처에 두고 보세요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jTVfhTfZJY" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_cat_hygro">온습도계 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">겨울 숨숨집</span>
+            <img class="prod-img" src="assets/products/14-cat-hideout.webp" width="1024" height="640" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="prod-body">
+            <p class="prod-name">펫츠몬 고양이 포근한 극세사 숨숨집, 그린, 1개</p>
+            <p class="prod-opt">그린 · 1개</p>
+            <p class="prod-desc">극세사 원단 동굴형 숨숨집. 바닥 냉기를 피해 고양이가 몸을 녹일 따뜻한 자리가 돼요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jTVg85cD36" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_cat_hideout">겨울 숨숨집 보기 →</a></div>
+        </article>
+      </div>
+      <p class="safety-line">물그릇은 <b>음식·화장실과 떨어진 자리</b>에 두 곳 이상 놓아 주세요. 급수기는 필터·펌프를 2주에 한 번 분해 세척하고, 전기장판은 담요를 한 겹 덮어 <b>저온 화상</b>을 막아 주세요.</p>
+    </div>
+
+    <div class="card read-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A2.5 2.5 0 0 1 5 20.5Z"/></svg></span>
+        <h3 class="card-h">더 자세히 읽기 · 펫살림노트</h3>
+      </div>
+      <a class="read-item" href="https://sseolpick.tistory.com/entry/고양이-겨울-물-섭취" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/고양이-겨울-물-섭취">
+        <b>고양이 겨울 물 섭취, 물그릇만 두면 부족한 이유</b>
+        <span>펫살림노트에서 읽기 →</span>
+      </a>
+      <a class="read-item" href="https://sseolpick.tistory.com/entry/고양이-전기장판-저온-화상" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/고양이-전기장판-저온-화상">
+        <b>겨울 전기장판 켜 둔 집, 고양이 저온 화상 먼저 보는 것</b>
+        <span>펫살림노트에서 읽기 →</span>
+      </a>
+      <a class="home-btn" href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
+    </div>
+  </section>
+
   <!-- ══════════ 1. 햄스터 ══════════ -->
-  <section class="panel" id="panel-hamster" role="tabpanel" aria-labelledby="tab-hamster">
+  <section class="panel" id="panel-hamster" role="tabpanel" aria-labelledby="tab-hamster" hidden>
     <div class="panel-head">
       <h2>햄스터 · 소동물 겨울 안전 체크</h2>
       <p>방 온도 하나면 충분해요. 권장 <b>18~21℃</b>, <b>20℃ 아래</b>는 더 자주 확인, <b>10℃ 이하</b>는 가짜 동면(토퍼) 위험 구간이에요.</p>
@@ -1127,6 +1466,8 @@
   <section class="refs" aria-label="계산 기준과 출처">
     <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 5.8v5.7c0 4.3 3.1 7.4 7.5 8.7 4.4-1.3 7.5-4.4 7.5-8.7V5.8L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg>계산 기준과 출처</h2>
     <ul>
+      <li><b>강아지</b>: Tufts Animal Care &amp; Conditions(TACC) 체감 한파 지수와 AVMA 겨울 안전 권고(영하 7℃ 부근부터 소형견·단모견 주의, 영하 18℃ 아래 전 견종 위험)를 체급·피모별로 보정했어요. 산책 시간은 등급별 권장치입니다.</li>
+      <li><b>고양이</b>: 하루 수분 50~60ml/kg(건식 수분 10% 미만·습식 80~85%, Cornell Feline Health Center·WSAVA 자료), 겨울 실내 20~24℃·습도 40~60%, 전기장판 저온 화상 주의(ASPCA·AAFP).</li>
       <li><b>햄스터</b>: 권장 18~21℃(PDSA·Woodgreen), 20℃ 아래 주의, 10℃ 이하 가짜 동면(토퍼) 위험(PetMD·MSD). 22~24℃는 권장 상한 초과, 25℃ 이상은 고온 위험으로 분류했어요.</li>
       <li><b>관상어</b>: 구피 22~28℃·베타 24~26℃(RSPCA). 히터 출력은 물 1L당 0.7~1.3W 기준으로 계산하고, 표준 제품 출력(25·50·75·100·150·200·300W) 중 범위에 맞는 값을 골라요.</li>
       <li><b>앵무새</b>: 성조 20~25℃, 새끼·노령·병든 새 26~32℃, 10℃ 아래 위험(RSPCA). 12시간 밝음·12시간 어둠과 PTFE 가스 경고는 VCA·AAV·Cornell 자료를 따랐어요.</li>
@@ -1142,7 +1483,7 @@
     <div class="foot">
       <div class="foot-head">
         <img class="foot-logo" src="assets/petsalimnote-logo-lux-c.png" alt="" width="26" height="26">
-        <p style="margin:0"><b>펫살림노트 · 특수동물 겨울 안전 도구</b></p>
+        <p style="margin:0"><b>펫살림노트 · 반려동물 겨울 안전 도구</b></p>
       </div>
       <p>이 페이지는 일반 정보 제공용이며 수의학적 진단·치료를 대신하지 않습니다. 응급 증상이 있으면 특수동물 진료가 가능한 동물병원에 먼저 연락하세요.</p>
       <p class="img-note">제품 이미지는 이해를 돕기 위한 대표 이미지입니다.</p>
@@ -1172,7 +1513,7 @@
   /* ── 탭 ── */
   var tabs = $$('.tab');
   var panels = $$('.panel');
-  var currentAnimal = 'hamster';
+  var currentAnimal = 'dog';
   window.__ANIMAL = currentAnimal;
 
   function showTab(name, moveFocus){
@@ -1201,7 +1542,7 @@
     });
   });
   var initial = (location.hash || '').replace('#', '');
-  showTab(['hamster', 'fish', 'bird', 'reptile'].indexOf(initial) >= 0 ? initial : 'hamster');
+  showTab(['dog', 'cat', 'hamster', 'fish', 'bird', 'reptile'].indexOf(initial) >= 0 ? initial : 'dog');
 
   /* ── 프리셋 버튼 ── */
   $$('.preset').forEach(function(b){
@@ -1583,6 +1924,240 @@
   });
   birdT.addEventListener('input', renderBird);
 
+  /* ── 4. 강아지 ── */
+  var dogSize = 'tiny', dogCoat = 'short';
+  var DOGSIZE = {
+    tiny:   { name: '초소형', safe: 5,  danger: -3 },
+    small:  { name: '소형',   safe: 3,  danger: -6 },
+    medium: { name: '중형',   safe: 0,  danger: -10 },
+    large:  { name: '대형',   safe: -2, danger: -14 }
+  };
+  var DOGCOAT = {
+    short: { name: '단모', adj: 0 },
+    long:  { name: '중장모', adj: -3 },
+    vuln:  { name: '추위 취약', adj: 4 }
+  };
+  var dogT = $('#dogT');
+  var dogLast = null;
+
+  function dogState(size, coat, t){
+    var s = DOGSIZE[size], c = DOGCOAT[coat];
+    var safe = s.safe + c.adj, danger = s.danger + c.adj;
+    var g, verdict, tag, tips, walk, walkSub;
+    if(t < danger){
+      g = 'danger';
+      verdict = '기온 ' + t + '℃ · ' + s.name + ' ' + c.name + ' 위험 구간(' + danger + '℃ 미만)';
+      tag = '발바닥 동상·저체온 위험이 큰 구간이에요. 산책은 최소로 줄이고 실내 놀이로 바꾸세요.';
+      tips = [
+        '산책은 5분 이내로 줄여 배변만 해결하고 바로 들어오세요. 실내에서 공놀이·노즈워크로 운동량을 채워 주세요.',
+        '패딩·방한 조끼와 신발로 몸통과 발바닥을 덮고, 산책 전 발바닥 밤을 얇게 발라 염화칼슘·소금을 막아 주세요.',
+        '심하게 떨거나 다리를 절뚝이면 즉시 귀가해 미지근한 수건으로 발바닥·배를 닦고 마른 담요로 감싸 주세요.'
+      ];
+      walk = '5분 이내'; walkSub = '배변만 해결하고 바로 귀가 · 기온 ' + t + '℃';
+    } else if(t < safe){
+      g = 'warn';
+      verdict = '기온 ' + t + '℃ · ' + s.name + ' ' + c.name + ' 권장 ' + safe + '℃보다 낮음';
+      tag = '짧게 다녀와도 괜찮지만 보온이 필요해요. 패딩·발바닥 보호를 챙기세요.';
+      tips = [
+        '산책은 10~15분 이내로 짧게, 같은 코스를 두세 번 나눠 다녀오세요.',
+        '단모·초소형·추위 취약견은 패딩이나 방한 조끼를 입히고, 신발이나 발바닥 밤으로 발을 보호하세요.',
+        '산책 후 미지근한 물로 발바닥 사이와 배를 닦고, 젖은 털은 완전히 말려 주세요.'
+      ];
+      walk = '10~15분'; walkSub = '짧게 2~3번 나눠서 · 기온 ' + t + '℃';
+    } else {
+      g = 'safe';
+      verdict = '기온 ' + t + '℃ · ' + s.name + ' ' + c.name + ' 산책 가능';
+      tag = '평소처럼 산책해도 괜찮아요. 해 진 뒤 기온이 더 떨어지는지만 보세요.';
+      tips = [
+        '평소 코스로 20~30분 산책해도 괜찮아요. 해 진 뒤에는 기온이 빠르게 떨어지니 시간을 조금 줄이세요.',
+        '산책 후 발바닥 밤으로 보습하고, 발가락 사이가 젖었으면 잘 말려 주세요.',
+        '추위에 떨거나 발을 들어 올리면 즉시 귀가해 체온을 확인하세요.'
+      ];
+      walk = '20~30분'; walkSub = '평소 코스 그대로 · 기온 ' + t + '℃';
+    }
+    return { g: g, verdict: verdict, tag: tag, tips: tips, walk: walk, walkSub: walkSub, t: t, safe: safe, danger: danger };
+  }
+
+  function renderDog(){
+    var t = Math.round(Number(dogT.value));
+    if(!isFinite(t)) t = -3;
+    if(t < -20) t = -20;
+    if(t > 20) t = 20;
+    $('#dogOut').textContent = t + '℃';
+    var s = dogState(dogSize, dogCoat, t);
+    dogLast = s;
+    var dz = function(v){ return ((v + 20) / 40 * 100).toFixed(2) + '%'; };
+    dogT.style.setProperty('--z1', dz(s.danger));
+    dogT.style.setProperty('--z2', dz(s.safe));
+    dogT.style.setProperty('--z3', '100%');
+    dogT.style.setProperty('--z4', '100%');
+    $('#dogLgSafe').textContent = '안전 ' + s.safe + '℃ 이상';
+    $('#dogLgWarn').textContent = '주의 ' + s.danger + '~' + s.safe + '℃';
+    $('#dogLgDanger').textContent = '위험 ' + s.danger + '℃ 미만';
+    paintGrade($('#dogGrade'), s.g);
+    $('#dogVerdict').textContent = s.verdict;
+    $('#dogTag').textContent = s.tag;
+    $('#dogWalk').textContent = s.walk;
+    $('#dogWalkSub').textContent = s.walkSub;
+    fillTips($('#dogTips'), s.tips);
+    markPresets('dogT', t);
+  }
+  $$('.seg[data-dogsize]').forEach(function(b){
+    b.addEventListener('click', function(){
+      dogSize = b.getAttribute('data-dogsize');
+      $$('.seg[data-dogsize]').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderDog();
+    });
+  });
+  $$('.seg[data-dogcoat]').forEach(function(b){
+    b.addEventListener('click', function(){
+      dogCoat = b.getAttribute('data-dogcoat');
+      $$('.seg[data-dogcoat]').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderDog();
+    });
+  });
+  dogT.addEventListener('input', renderDog);
+
+  /* ── 5. 고양이 ── */
+  var catWet = 'dry';
+  var catW = $('#catW'), catT = $('#catT'), catH = $('#catH'), catCur = $('#catCur');
+  var catLast = null;
+  function catTempGrade(t){ if(t < 16 || t > 27) return 'danger'; if(t < 20 || t > 24) return 'warn'; return 'safe'; }
+  function catHumGrade(h){ if(h < 30 || h > 65) return 'danger'; if(h < 40 || h > 60) return 'warn'; return 'safe'; }
+  function gRank(g){ return g === 'danger' ? 2 : g === 'warn' ? 1 : 0; }
+
+  function catState(weight, t, h, wet, cur){
+    var wf = Math.round(weight * 10) / 10;
+    var totalLow = Math.round(wf * 50), totalHigh = Math.round(wf * 60);
+    var ratio = wet === 'wet' ? 0.5 : 1;
+    var drinkLow = Math.round(totalLow * ratio), drinkHigh = Math.round(totalHigh * ratio);
+    var tG = catTempGrade(t), hG = catHumGrade(h);
+    var g = gRank(tG) >= gRank(hG) ? tG : hG;
+    var tBad = tG !== 'safe', hBad = hG !== 'safe';
+    var problems = [];
+    if(tG === 'danger') problems.push(t < 16 ? '실내 ' + t + '℃ · 16℃ 아래로 너무 추움' : '실내 ' + t + '℃ · 27℃ 넘어 너무 더움');
+    else if(tG === 'warn') problems.push(t < 20 ? '실내 ' + t + '℃ · 권장 20~24℃보다 낮음' : '실내 ' + t + '℃ · 권장 24℃보다 높음');
+    if(hG === 'danger') problems.push(h < 30 ? '습도 ' + h + '% · 30% 미만으로 너무 건조' : '습도 ' + h + '% · 65% 넘어 너무 습함');
+    else if(hG === 'warn') problems.push(h < 40 ? '습도 ' + h + '% · 권장 40~60%보다 건조' : '습도 ' + h + '% · 권장 60%보다 습함');
+    var verdict = problems.length ? problems.join(' · ') : '실내 ' + t + '℃ · 습도 ' + h + '% · 겨울 권장 20~24℃ / 40~60% 안';
+    var tags = [];
+    if(tG === 'danger') tags.push(t < 20 ? '방이 너무 차가워요. 난방을 올리고 숨숨집·담요로 따뜻한 자리를 만들어 주세요.' : '방이 너무 더워요. 직사광선·난방기 앞을 피하고 물그릇을 채워 주세요.');
+    else if(tG === 'warn') tags.push(t < 20 ? '조금 서늘해요. 숨숨집·담요를 두고 창가·바닥의 냉기를 피하세요.' : '조금 따뜻해요. 난방기 앞·직사광선을 피하고 환기해 주세요.');
+    if(hG === 'danger') tags.push(h < 40 ? '30% 미만으로 너무 건조해요. 가습기·젖은 수건으로 40~60%에 맞추세요.' : '65% 넘게 습해요. 환기하고 창틀 결로·곰팡이를 닦아 주세요.');
+    else if(hG === 'warn') tags.push(h < 40 ? '공기가 건조해요. 가습기·젖은 수건으로 40~60%에 맞추세요.' : '조금 습해요. 하루 1~2번 환기해 40~60%로 맞추세요.');
+    var tag = tags.length ? tags.join(' ') : '온·습도가 겨울 권장 안이에요. 물그릇 목표만 챙기면 돼요.';
+
+    var waterTip;
+    if(wet === 'wet'){
+      waterTip = '하루 수분 목표는 ' + wf + 'kg × 50~60ml = ' + totalLow + '~' + totalHigh + 'ml예요. 습식에서 절반가량을 먹으니 물그릇으로 ' + drinkLow + '~' + drinkHigh + 'ml를 남기면 돼요.';
+    } else {
+      waterTip = '하루 수분 목표는 ' + wf + 'kg × 50~60ml = ' + totalLow + '~' + totalHigh + 'ml예요. 건식만 먹으면 거의 물그릇으로 채워야 해요.';
+    }
+    var env = [];
+    if(t < 20){
+      env.push(tG === 'danger' ? '실내를 20~24℃로 올리고, 숨숨집에 극세사 담요를 넣어 따뜻한 자리를 만들어 주세요.' : '실내를 20~24℃로 조금 올리고, 숨숨집·담요로 몸을 녹일 자리를 만들어 주세요.');
+      env.push('전기장판·히터는 아이가 직접 닿지 않게 두고, 담요를 한 겹 덮거나 2~3시간마다 꺼서 저온 화상을 막으세요.');
+    }
+    if(t > 24){
+      env.push('직사광선·난방기 앞을 피하고, 환기로 24℃ 아래로 낮춰 주세요.');
+      env.push('물그릇을 채우고, 시원한 타일·바닥에 누울 자리를 만들어 주세요.');
+    }
+    if(h < 40){
+      env.push('가습기·젖은 수건·물그릇 두 곳으로 습도를 40~60%에 맞추세요.');
+      env.push('코·눈이 건조해 하거나 정전기가 튀면 습도가 부족한 신호예요.');
+    }
+    if(h > 60){
+      env.push('하루 1~2번 환기하고 창틀·벽면 결로·곰팡이를 닦아 주세요.');
+      env.push('65%를 넘으면 호흡기·피부에 부담이 되니 빨래·요리 습기를 줄이세요.');
+    }
+    var tips;
+    if(g === 'safe'){
+      tips = [
+        waterTip,
+        '온·습도가 겨울 권장 안이에요. 하루 한 번 환기해도 20~24℃·40~60%가 유지되는지 온습도계로 보세요.',
+        '물그릇은 화장실·밥그릇과 떨어진 자리에 두고, 하루 한 번 새 물로 갈아 주세요.'
+      ];
+    } else if(tBad && hBad){
+      tips = [waterTip, env[0], env[2]];
+    } else {
+      tips = [waterTip, env[0], env[1]];
+    }
+    return { g: g, verdict: verdict, tag: tag, tips: tips, wf: wf, totalLow: totalLow, totalHigh: totalHigh, drinkLow: drinkLow, drinkHigh: drinkHigh, cur: cur, t: t, h: h, wet: wet };
+  }
+
+  function renderCat(){
+    var w = Number(catW.value);
+    if(!isFinite(w)) w = 4.5;
+    if(w < 2) w = 2;
+    if(w > 9) w = 9;
+    var t = Math.round(Number(catT.value) || 0);
+    if(t < 10) t = 10;
+    if(t > 28) t = 28;
+    var h = Math.round(Number(catH.value) || 0);
+    if(h < 15) h = 15;
+    if(h > 70) h = 70;
+    var curRaw = catCur.value === '' ? NaN : Number(catCur.value);
+    var cur = isFinite(curRaw) ? Math.round(curRaw) : 120;
+    if(cur < 0) cur = 0;
+    if(cur > 400) cur = 400;
+    var s = catState(w, t, h, catWet, cur);
+    catLast = s;
+    $('#catWOut').textContent = s.wf + 'kg';
+    $('#catTOut').textContent = t + '℃';
+    $('#catHOut').textContent = h + '%';
+    $('#catWater').textContent = s.drinkLow + '~' + s.drinkHigh + 'mL';
+    $('#catWaterSub').textContent = '하루 물그릇 목표 · 체중 ' + s.wf + 'kg × 50~60ml = ' + s.totalLow + '~' + s.totalHigh + 'mL' + (catWet === 'wet' ? '의 50~60% (습식 수분 제외)' : '');
+    var note = $('#catWaterNote'), ok = $('#catWaterOk');
+    if(cur < s.drinkLow){
+      var dl = s.drinkLow - cur, dh = s.drinkHigh - cur;
+      note.textContent = '지금 하루 ' + cur + 'mL면 목표 ' + s.drinkLow + '~' + s.drinkHigh + 'mL보다 약 ' + (dl === dh ? dl : dl + '~' + dh) + 'mL 부족해요. 급수기·넓은 그릇·물그릇 두 곳으로 늘려 보세요.';
+      note.hidden = false; ok.hidden = true;
+    } else {
+      ok.textContent = cur >= s.drinkHigh
+        ? '지금 하루 ' + cur + 'mL면 목표 ' + s.drinkLow + '~' + s.drinkHigh + 'mL보다 충분해요. 갑자기 물 양이 크게 늘거나 줄면 동물병원에 상담하세요.'
+        : '지금 하루 ' + cur + 'mL면 목표 ' + s.drinkLow + '~' + s.drinkHigh + 'mL 범위 안이에요. 조금 더 마실 수 있게 물그릇을 한 곳 더 놓아 보세요.';
+      ok.hidden = false; note.hidden = true;
+    }
+    paintGrade($('#catGrade'), s.g);
+    $('#catVerdict').textContent = s.verdict;
+    $('#catTag').textContent = s.tag;
+    fillTips($('#catTips'), s.tips);
+  }
+  $$('.seg[data-catwet]').forEach(function(b){
+    b.addEventListener('click', function(){
+      catWet = b.getAttribute('data-catwet');
+      $$('.seg[data-catwet]').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderCat();
+    });
+  });
+  catW.addEventListener('input', renderCat);
+  catT.addEventListener('input', renderCat);
+  catH.addEventListener('input', renderCat);
+  catCur.addEventListener('input', function(){
+    if(catCur.value === '') return;
+    renderCat();
+  });
+  catCur.addEventListener('change', function(){
+    if(String(catCur.value).trim() === ''){ catCur.value = 120; renderCat(); return; }
+    var n = Math.round(Number(catCur.value));
+    if(!isFinite(n) || n < 0) n = 0;
+    if(n > 400) n = 400;
+    catCur.value = n;
+    renderCat();
+  });
+
   /* ── 결과 복사 ── */
   var toast = $('#toast');
   var toastTimer = null;
@@ -1655,7 +2230,36 @@
     copyOut(text, 'bird');
   });
 
+  $('#dogCopy').addEventListener('click', function(){
+    var s = dogLast || dogState(dogSize, dogCoat, Number(dogT.value));
+    var text = '[펫살림노트] 반려동물 겨울 안전 체크 · 강아지 (' + DOGSIZE[dogSize].name + ' · ' + DOGCOAT[dogCoat].name + ')\n' +
+      '· 현재 기온: ' + s.t + '℃ (권장 ' + s.safe + '℃ 이상)\n' +
+      '· 오늘 산책 등급: ' + (s.g === 'safe' ? SAFE : s.g === 'warn' ? WARN : DANGER) + '\n' +
+      '· 권장 산책: ' + s.walk + ' (' + s.walkSub + ')\n' +
+      '· ' + s.verdict.replace(' · ', ' | ') + '\n' +
+      '· 지금 먼저 할 일\n' + s.tips.map(function(x, i){ return '  ' + (i + 1) + '. ' + x; }).join('\n') + '\n' +
+      '· 체크: 패딩·배 덮임 확인 / 발바닥 밤·신발 / 산책 후 발 닦고 말리기\n' +
+      '계산기: ' + PAGE_URL + '?src=share#dog';
+    copyOut(text, 'dog');
+  });
+
+  $('#catCopy').addEventListener('click', function(){
+    var s = catLast || catState(Number(catW.value) || 4.5, Number(catT.value), Number(catH.value), catWet, Number(catCur.value));
+    var text = '[펫살림노트] 반려동물 겨울 안전 체크 · 고양이\n' +
+      '· 체중: ' + s.wf + 'kg (' + (catWet === 'wet' ? '습식 1회 이상' : '건식만') + ')\n' +
+      '· 권장 일일 음수량: ' + s.totalLow + '~' + s.totalHigh + 'mL (물그릇 목표 ' + s.drinkLow + '~' + s.drinkHigh + 'mL)\n' +
+      '· 실내 온도: ' + s.t + '℃ · 습도: ' + s.h + '%\n' +
+      '· 오늘 밤 안전 등급: ' + (s.g === 'safe' ? SAFE : s.g === 'warn' ? WARN : DANGER) + '\n' +
+      '· ' + s.verdict + '\n' +
+      '· 지금 먼저 할 일\n' + s.tips.map(function(x, i){ return '  ' + (i + 1) + '. ' + x; }).join('\n') + '\n' +
+      '· 체크: 실내 20~24℃ / 습도 40~60% / 물그릇 두 곳 · 하루 한 번 새 물\n' +
+      '계산기: ' + PAGE_URL + '?src=share#cat';
+    copyOut(text, 'cat');
+  });
+
   /* ── 초기 렌더 ── */
+  renderDog();
+  renderCat();
   renderHam();
   renderFish();
   renderBird();

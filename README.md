@@ -43,3 +43,12 @@
 - 제휴: 쿠팡 파트너스 **`sseolpickpet` 채널 발급 단축 링크 8개**(펫살림노트 11~13호와 동일 링크, `lptag=AF2753763`·`subid=sseolpickpet`), 전부 `target="_blank" rel="sponsored nofollow noopener"`, 원 단위 가격 0, 대가성 문구는 페이지 상단 1곳 확정형.
 - GA4: 기존 `G-S65TFCQT4G` / `window.__CTA_APP = "pet-winter-check"`, `cta_click`·`coupang_click`(animal·intent 포함)·`share_copy`.
 - **12/28 공개 후 할 일**: 각 탭의 `a.read-item` `data-article` 값(11호 `…/entry/햄스터-가짜-동면-구분`, 12호 `…/entry/겨울-어항-히터-25w-온도`, 13호 `…/entry/앵무새-겨울-보온등-코팅`)을 `href`로 옮긴다. 공개 전에는 404를 피하려 펫살림노트 홈(`https://sseolpick.tistory.com`)으로 연결해 두었음.
+
+## 2026-12-30 · `pet-winter-check.html` 6종 확장(강아지·고양이) + `pet-links.html` v3 통일
+
+- **탭 6종**: `강아지 · 고양이 · 햄스터 · 관상어 · 앵무새 · 파충류` (기본 탭 `dog`, 해시 `#dog`·`#cat`·`#hamster`·`#fish`·`#bird`·`#reptile`). 모바일 720px 이하에서는 3열×2행 그리드, 1440px에서는 6열 1행.
+- **강아지 탭**: 체급(초소형·소형·중형·대형) × 피모(단모·중장모·추위 취약) × 기온(-20~20℃) → Tufts TACC·AVMA 기준을 체급·피모별로 보정한 안전/주의/위험 등급, 등급별 권장 산책 시간, 발바닥·체온 체크 팁 3개, 결과 복사.
+- **고양이 탭**: 체중(2~9kg) × 실내 온도(10~28℃) × 습도(15~70%) × 급여 방식(건식만·습식 1회 이상) × 지금 하루 음수량(0~400mL, 기본 120) → 하루 수분 50~60ml/kg 기준 물그릇 목표와 부족분 안내, 겨울 실내 권장 20~24℃ / 40~60% 등급, 팁 3개, 결과 복사.
+- **신규 제휴 6종(`sseolpickpet`, `curl -sI` 302 검증)**: 강아지 — 자유펫 레드허니밤 `215888823`(jTU7eOKxC8) · 바사바사 발열 패딩 조끼 `7756492836`(jTU9GCJWAm) · 탐사 노워시 풋 버블 클렌저 `6346404020`(jTVbzx3xv2) / 고양이 — oneisall 스테인리스 급수기 `8880019852`(jTVdsDAG72) · 아이리버 ITH-100 `9642046260`(jTVfhTfZJY) · 펫츠몬 극세사 숨숨집 `7885601149`(jTVg85cD36). 기존 4종의 쿠팡 8링크·티스토리 13곳·이미지 8장·로직은 무수정.
+- **이미지**: `assets/products/09-dog-paw-balm.webp` ~ `14-cat-hideout.webp` 6장 추가(1024×640, v4와 같은 쿨그레이 스튜디오 실사). 총 14장.
+- **`pet-links.html` v3**: `#F2F4F6` 캔버스 + `#FFFFFF`(`1px #E2E6EC` + 미세 그림자) 카드 + `#F7F8FA` 인셋 박스 3단 레이어. 피처 카드 `6종 동물 겨울 케어 계산기`로 최신화, 기존 앵커 13개·로고 C·GA4 `hub_click` 유지.
