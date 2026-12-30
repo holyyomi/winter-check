@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>펫살림노트 링크 허브 · 겨울 케어 가이드와 4종 동물 적정 온도 계산기</title>
 <meta name="description" content="펫살림노트의 최신 겨울 케어 가이드와 4종 동물 겨울 적정 온도 계산기, 티스토리·블로그스팟·핀터레스트·인스타그램·스레드를 한 페이지에서 바로 이동합니다.">
 <link rel="canonical" href="https://holyyomi.github.io/winter-check/pet-links.html">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="펫살림노트">
 <meta property="og:image" content="https://holyyomi.github.io/winter-check/assets/petsalimnote-logo-lux-c.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0D221F">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/petsalimnote-logo-lux-c.png">
 <link rel="apple-touch-icon" href="assets/petsalimnote-logo-lux-c.png">
 <script type="application/ld+json">
@@ -63,217 +63,194 @@
 
 <style>
   :root{
-    --emerald:#0D221F;
-    --emerald-2:#12312B;
-    --emerald-3:#173D36;
-    --emerald-4:#1A443C;
-    --gold:#C8B07B;
-    --gold-2:#E2D2A8;
-    --gold-3:#D9C48F;
-    --ink:#F4F1E9;
-    --ink-2:#C3D3CC;
-    --ink-3:#AFC4BC;
-    --line:rgba(200,176,123,.20);
-    --line-2:rgba(200,176,123,.52);
+    --bg:#FFFFFF;
+    --bg-pc:#F5F6F7;
+    --card:#FFFFFF;
+    --tint:#FAFAFA;
+    --ink:#111827;
+    --ink-2:#4B5563;
+    --ink-3:#6B7280;
+    --line:#E5E7EB;
+    --line-2:#D1D5DB;
+    --point:#18181B;
+    --point-2:#27272A;
   }
   *, *::before, *::after{ box-sizing:border-box; }
-  html{ background:var(--emerald); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  html{ background:var(--bg); -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
   body{
-    margin:0; min-height:100vh; color:var(--ink);
+    margin:0; min-height:100vh; color:var(--ink); background:var(--bg);
     font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-size:16px; line-height:1.55; word-break:keep-all;
     -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-    background:
-      radial-gradient(820px 440px at 50% -120px, rgba(200,176,123,.17), transparent 66%),
-      radial-gradient(680px 520px at 106% 44%, rgba(200,176,123,.06), transparent 70%),
-      radial-gradient(620px 520px at -14% 86%, rgba(26,68,60,.85), transparent 72%),
-      var(--emerald);
     overflow-x:hidden;
   }
-  body::before{
-    content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.055;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  a{ color:inherit; -webkit-tap-highlight-color:rgba(200,176,123,.18); }
-  a:focus-visible{ outline:2px solid var(--gold-2); outline-offset:3px; border-radius:14px; }
+  a{ color:inherit; -webkit-tap-highlight-color:rgba(17,24,39,.08); }
+  a:focus-visible{ outline:2px solid var(--point); outline-offset:3px; border-radius:12px; }
   h1, h2{ margin:0; }
 
   .hub{
-    position:relative; z-index:1;
-    width:100%; max-width:600px; margin:0 auto;
-    padding: 26px 20px calc(30px + env(safe-area-inset-bottom));
+    width:100%; max-width:620px; margin:0 auto;
+    padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
   }
 
-  /* ── 브랜드 헤더 ── */
-  .brand{ display:flex; flex-direction:column; align-items:center; text-align:center; padding: 10px 0 24px; }
+  /* ── 마스트헤드 ── */
+  .masthead{ display:flex; flex-direction:column; align-items:center; text-align:center; padding: 4px 0 22px; }
   .avatar{
-    width:92px; height:92px; border-radius:50%; padding:3px;
-    background:linear-gradient(145deg, #E9DAB4 0%, #C8B07B 48%, #8E7A50 100%);
-    box-shadow:0 18px 38px -16px rgba(0,0,0,.8), 0 0 0 1px rgba(200,176,123,.14), 0 0 34px -8px rgba(200,176,123,.28);
+    width:84px; height:84px; border-radius:50%; overflow:hidden; flex:none;
+    border:1px solid var(--line); background:#F4F4F5;
   }
-  .avatar img{ display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; background:var(--emerald); }
-  .brand h1{ margin:14px 0 7px; font-size:27px; line-height:1.2; font-weight:900; letter-spacing:-.01em; color:#FBF8F0; }
-  .tagline{ margin:0; font-size:15px; line-height:1.55; font-weight:600; color:var(--ink-2); letter-spacing:.005em; }
-  .brand-rule{ display:flex; align-items:center; gap:8px; margin-top:16px; }
-  .brand-rule::before, .brand-rule::after{ content:""; width:38px; height:1px; background:linear-gradient(90deg, transparent, rgba(200,176,123,.6)); }
-  .brand-rule::after{ transform:scaleX(-1); }
-  .brand-rule i{ display:block; width:5px; height:5px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px rgba(200,176,123,.7); }
+  .avatar img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .masthead h1{ margin:14px 0 4px; font-size:25px; line-height:1.25; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+  .tagline{ margin:0; font-size:15px; line-height:1.55; font-weight:500; color:var(--ink-2); }
 
   /* ── 핵심 도구 (피처 카드) ── */
-  .tool{ margin:0 0 28px; }
+  .tool{ margin:0 0 26px; }
   .tool-card{
-    position:relative; display:block; overflow:hidden;
-    padding:18px 18px 18px; border-radius:24px; text-decoration:none; color:inherit;
-    background:
-      radial-gradient(360px 190px at 100% 0%, rgba(200,176,123,.22), transparent 72%),
-      linear-gradient(155deg, #1B463E 0%, #12332D 48%, #0F2A25 100%);
-    border:1px solid var(--line-2);
-    box-shadow:0 30px 60px -34px rgba(0,0,0,.9), 0 0 0 1px rgba(13,34,31,.55), inset 0 1px 0 rgba(255,255,255,.07);
-    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    display:grid; grid-template-columns:minmax(0,1fr) 44px;
+    grid-template-areas:"label ico" "main main" "cta cta";
+    column-gap:12px; row-gap:14px; align-items:center;
+    padding:18px; border-radius:18px; text-decoration:none; color:inherit;
+    background:var(--tint); border:1px solid var(--line);
+    transition:border-color .16s ease, background-color .16s ease;
   }
-  .tool-card::after{
-    content:""; position:absolute; top:0; left:26px; right:26px; height:1px;
-    background:linear-gradient(90deg, transparent, rgba(233,218,180,.95), transparent);
-    pointer-events:none;
+  .tool-card:hover{ border-color:var(--line-2); background:#F7F7F8; }
+  .tool-card:active{ background:#F3F4F6; }
+  .tool-label{
+    grid-area:label; justify-self:start;
+    display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:6px;
+    background:#FFFFFF; border:1px solid var(--line);
+    font-size:13px; font-weight:600; letter-spacing:.01em; color:var(--ink-2); white-space:nowrap;
   }
-  .tool-card:hover{
-    transform:translateY(-2px); border-color:rgba(233,218,180,.85);
-    box-shadow:0 36px 66px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(200,176,123,.28), 0 0 42px -18px rgba(200,176,123,.5);
-  }
-  .tool-card:active{ transform:translateY(0) scale(.995); }
-  .tool-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
-  .tool-badge{
-    display:inline-flex; align-items:center; gap:7px;
-    padding:6px 12px; border-radius:999px;
-    font-size:13px; font-weight:800; letter-spacing:.01em; color:var(--gold-2);
-    background:rgba(200,176,123,.14); border:1px solid rgba(200,176,123,.42);
-    white-space:nowrap;
-  }
-  .tool-badge b{ display:block; width:6px; height:6px; border-radius:50%; background:var(--gold-2); box-shadow:0 0 0 3px rgba(200,176,123,.22); }
   .tool-ico{
-    flex:none; width:48px; height:48px; border-radius:14px; display:grid; place-items:center;
-    color:var(--gold-2); background:rgba(200,176,123,.12); border:1px solid rgba(200,176,123,.36);
+    grid-area:ico; width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+    color:var(--point); background:#FFFFFF; border:1px solid var(--line);
   }
-  .tool-ico svg{ width:26px; height:26px; }
-  .tool-card h2{
-    margin:0 0 7px; font-size:clamp(21px, 5.6vw, 24px); line-height:1.28; font-weight:900;
-    letter-spacing:-.02em; color:#FBF8F0;
+  .tool-ico svg{ width:24px; height:24px; }
+  .tool-main{ grid-area:main; min-width:0; }
+  .tool-main h2{
+    margin:0 0 8px; font-size:clamp(21px, 5.6vw, 23px); line-height:1.3; font-weight:800;
+    letter-spacing:-.02em; color:var(--ink);
   }
-  .tool-sub{ margin:0 0 16px; font-size:15px; line-height:1.6; color:var(--ink-2); }
-  .tool-sub strong{ color:#F1EBDD; font-weight:800; }
+  .tool-sub{ margin:0; font-size:15px; line-height:1.62; color:var(--ink-2); }
+  .tool-sub strong{ color:var(--ink); font-weight:700; }
   .tool-cta{
-    display:flex; align-items:center; justify-content:center; gap:9px;
-    height:54px; border-radius:15px;
-    background:linear-gradient(135deg, #E9DAB4 0%, #C8B07B 55%, #B79D63 100%);
-    color:#0D221F; font-size:17px; font-weight:900; letter-spacing:-.01em;
-    box-shadow:0 14px 26px -14px rgba(200,176,123,.7), inset 0 1px 0 rgba(255,255,255,.4);
-    transition:filter .18s ease;
+    grid-area:cta; display:flex; align-items:center; justify-content:center; gap:8px;
+    height:52px; border-radius:12px; background:var(--point); color:#FFFFFF;
+    font-size:16.5px; font-weight:700; letter-spacing:-.01em;
+    transition:background-color .16s ease;
   }
-  .tool-cta svg{ width:19px; height:19px; transition:transform .18s ease; }
-  .tool-card:hover .tool-cta{ filter:brightness(1.05); }
-  .tool-card:hover .tool-cta svg{ transform:translateX(4px); }
+  .tool-cta svg{ width:18px; height:18px; transition:transform .16s ease; }
+  .tool-card:hover .tool-cta{ background:var(--point-2); }
+  .tool-card:hover .tool-cta svg{ transform:translateX(3px); }
 
   /* ── 그룹 공통 ── */
   .group{ margin:0 0 26px; }
-  .group-head{ display:flex; align-items:center; gap:12px; margin:0 2px 12px; }
-  .group-head h2{ font-size:14.5px; line-height:1.3; font-weight:800; letter-spacing:.03em; color:var(--gold-3); white-space:nowrap; }
-  .group-head::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(200,176,123,.5), rgba(200,176,123,.04)); }
+  .group-head{ display:flex; align-items:center; gap:12px; margin:0 2px 11px; }
+  .group-head h2{ font-size:14px; line-height:1.3; font-weight:700; letter-spacing:.01em; color:var(--ink); white-space:nowrap; }
+  .group-head::after{ content:""; flex:1; height:1px; background:var(--line); }
 
   /* ── 가이드 카드 ── */
   .cards, .channels{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
   .card, .channel{
-    position:relative; display:flex; align-items:center; gap:12px;
-    border-radius:18px; text-decoration:none; color:inherit;
-    background:linear-gradient(150deg, rgba(24,62,54,.78) 0%, rgba(16,43,38,.78) 100%);
-    border:1px solid var(--line);
-    box-shadow:0 12px 26px -22px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.035);
-    transition:border-color .18s ease, transform .18s ease, background .18s ease, box-shadow .18s ease;
+    display:flex; align-items:center; gap:12px;
+    border:1px solid var(--line); border-radius:14px; background:var(--card);
+    text-decoration:none; color:inherit;
+    transition:border-color .16s ease, background-color .16s ease;
   }
-  .card:hover, .channel:hover{
-    border-color:rgba(200,176,123,.62);
-    background:linear-gradient(150deg, #1B463E 0%, #12332D 100%);
-    transform:translateY(-1px);
-    box-shadow:0 18px 32px -22px rgba(0,0,0,.95), 0 0 26px -14px rgba(200,176,123,.4);
-  }
-  .card:active, .channel:active{ transform:translateY(0) scale(.995); }
+  .card:hover, .channel:hover{ border-color:var(--line-2); background:var(--tint); }
+  .card:active, .channel:active{ background:#F3F4F6; }
 
-  .card{ padding:14px 12px 14px 16px; min-height:74px; }
-  .card-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
+  .card{ padding:13px 12px 13px 16px; min-height:76px; }
+  .card-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; }
   .card-tags{ display:flex; flex-wrap:wrap; gap:6px; }
   .tag{
-    display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px;
-    font-size:13px; line-height:1.5; font-weight:800; letter-spacing:.01em; white-space:nowrap;
+    display:inline-flex; align-items:center; padding:1px 8px; border-radius:6px;
+    font-size:13px; line-height:1.6; font-weight:600; letter-spacing:0; white-space:nowrap;
   }
-  .tag-ch{ color:var(--gold-2); background:rgba(200,176,123,.13); border:1px solid rgba(200,176,123,.4); }
-  .tag-an{ color:#D5E4DD; background:rgba(255,255,255,.06); border:1px solid rgba(200,176,123,.16); }
-  .card-title{ font-size:16.5px; line-height:1.45; font-weight:700; letter-spacing:-.01em; color:#F7F4EB; }
+  .tag-ch{ background:#F4F4F5; color:#3F3F46; }
+  .tag-cat{ background:#FFF1E8; color:#9A3412; }
+  .tag-dog{ background:#EAF2FF; color:#1E40AF; }
+  .tag-rabbit{ background:#F1EDFF; color:#5B21B6; }
+  .tag-reptile{ background:#E8F6EE; color:#166534; }
+  .card-title{ font-size:16px; line-height:1.5; font-weight:600; letter-spacing:-.01em; color:var(--ink); }
   .card-arrow{
-    flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
-    color:var(--gold); background:rgba(200,176,123,.08); border:1px solid rgba(200,176,123,.32);
-    transition:background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+    flex:none; width:28px; height:28px; display:grid; place-items:center; color:var(--ink-3);
+    transition:color .16s ease, transform .16s ease;
   }
   .card-arrow svg{ width:16px; height:16px; }
-  .card:hover .card-arrow, .channel:hover .card-arrow{
-    background:var(--gold); color:#0D221F; border-color:var(--gold); transform:translateX(2px);
-  }
+  .card:hover .card-arrow, .channel:hover .card-arrow{ color:var(--ink); transform:translateX(2px); }
 
   /* ── 채널 ── */
-  .channel{ padding:12px 12px 12px 13px; min-height:68px; }
+  .channel{ padding:11px 12px; min-height:66px; }
   .ch-icon{
-    flex:none; width:44px; height:44px; border-radius:13px; display:grid; place-items:center;
-    color:var(--gold-2); background:rgba(200,176,123,.10); border:1px solid rgba(200,176,123,.30);
+    flex:none; width:42px; height:42px; border-radius:11px; display:grid; place-items:center;
+    color:var(--ink); background:#F4F4F5;
   }
-  .ch-icon svg{ width:22px; height:22px; }
+  .ch-icon svg{ width:21px; height:21px; }
   .ch-text{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
-  .ch-name{ font-size:16.5px; line-height:1.4; font-weight:800; letter-spacing:-.01em; color:#F7F4EB; }
-  .ch-name em{ font-style:normal; font-weight:700; color:var(--gold-2); }
-  .ch-sub{ font-size:13.5px; line-height:1.45; font-weight:600; color:var(--ink-3); }
+  .ch-name{ font-size:16px; line-height:1.4; font-weight:700; letter-spacing:-.01em; color:var(--ink); }
+  .ch-name em{ font-style:normal; font-weight:500; color:var(--ink-2); }
+  .ch-sub{ font-size:13px; line-height:1.5; font-weight:500; color:var(--ink-2); }
 
   /* ── 푸터 ── */
-  .foot{ margin-top:6px; padding:22px 2px 4px; border-top:1px solid rgba(200,176,123,.2); text-align:center; }
-  .foot-links{ display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:0 0 16px; }
+  .foot{ margin-top:4px; padding:20px 0 2px; border-top:1px solid var(--line); text-align:center; }
+  .foot-links{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
   .foot-links a{
-    display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:8px 18px; border-radius:999px;
-    font-size:14px; font-weight:800; text-decoration:none; color:var(--gold-2);
-    background:rgba(200,176,123,.09); border:1px solid rgba(200,176,123,.42);
-    transition:background .18s ease, color .18s ease, border-color .18s ease;
+    display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 18px;
+    border-radius:10px; border:1px solid var(--line-2); background:#FFFFFF;
+    font-size:14px; font-weight:600; text-decoration:none; color:var(--ink);
+    transition:background-color .16s ease, border-color .16s ease;
   }
-  .foot-links a:hover{ background:var(--gold); color:#0D221F; border-color:var(--gold); }
-  .foot p{ margin:0 0 7px; font-size:13.5px; line-height:1.65; color:var(--ink-3); font-weight:500; }
-  .foot p.disclosure{ color:var(--ink-3); }
-  .foot .copy{ margin:12px 0 0; font-size:13px; font-weight:700; letter-spacing:.04em; color:#A9C0B8; }
+  .foot-links a:hover{ background:var(--tint); border-color:#9CA3AF; }
+  .foot p{ margin:0 0 6px; font-size:13.5px; line-height:1.65; font-weight:400; color:var(--ink-2); }
+  .foot .copy{ margin:12px 0 0; font-size:13px; font-weight:500; letter-spacing:.02em; color:var(--ink-3); }
 
-  /* ── PC (≥ 980px): 2단 중앙 정렬 ── */
+  /* ── PC (≥ 980px): 흰 시트 + 가로 피처 배너 + 2단 중앙 정렬 ── */
   @media (min-width: 980px){
+    html, body{ background:var(--bg-pc); }
     .hub{
-      max-width:1060px; display:grid; align-items:start;
-      grid-template-columns:minmax(0, .94fr) minmax(0, 1.06fr);
+      max-width:1080px; margin:18px auto; padding:22px 34px 18px;
+      background:#FFFFFF; border:1px solid var(--line); border-radius:22px;
+      display:grid; align-items:start;
+      grid-template-columns:minmax(0, 1.06fr) minmax(0, .94fr);
       grid-template-areas:
-        "brand brand"
-        "tool guides"
-        "channels guides"
+        "head head"
+        "tool tool"
+        "guides channels"
         "foot foot";
-      column-gap:30px; padding:28px 28px 30px;
+      column-gap:34px;
     }
-    .brand{ grid-area:brand; padding:0 0 16px; }
-    .avatar{ width:84px; height:84px; }
-    .brand h1{ font-size:30px; margin:10px 0 5px; }
-    .tagline{ font-size:16px; }
-    .brand-rule{ margin-top:11px; }
-    .tool{ grid-area:tool; margin:0; }
-    .tool-card{ padding:18px 20px; }
-    .tool-card h2{ margin-bottom:6px; }
-    .tool-sub{ margin-bottom:14px; }
+    .masthead{
+      grid-area:head; flex-direction:row; align-items:center; text-align:left; gap:14px;
+      padding:0 0 14px; border-bottom:1px solid var(--line); margin-bottom:14px;
+    }
+    .avatar{ width:62px; height:62px; }
+    .masthead h1{ margin:0 0 1px; font-size:24px; }
+    .tagline{ font-size:15px; }
+    .tool{ grid-area:tool; margin:0 0 18px; }
+    .tool-card{
+      grid-template-columns:44px minmax(0,1fr) 208px;
+      grid-template-areas:"ico label cta" "ico main cta";
+      column-gap:16px; row-gap:4px; padding:16px 18px;
+    }
+    .tool-ico{ align-self:center; }
+    .tool-main h2{ font-size:21px; margin:0 0 4px; }
+    .tool-sub{ font-size:14.5px; line-height:1.55; }
+    .tool-cta{ height:52px; font-size:16px; }
     .guides{ grid-area:guides; margin:0; }
     .group-head{ margin-bottom:10px; }
-    .cards{ gap:8px; }
-    .card{ padding:13px 14px 13px 18px; min-height:72px; }
-    .card-title{ font-size:17px; }
-    .channels-wrap{ grid-area:channels; margin:16px 0 0; }
+    .cards{ gap:7px; }
+    .card{ padding:9px 12px 9px 16px; min-height:0; gap:10px; }
+    .card-body{ gap:5px; }
+    .channels-wrap{ grid-area:channels; margin:0; }
     .channels{ gap:8px; }
-    .channel{ min-height:62px; padding:10px 12px 10px 13px; }
-    .foot{ grid-area:foot; margin-top:24px; }
-    .group-head h2{ font-size:15px; }
+    .channel{ min-height:70px; padding:11px 12px; }
+    .ch-icon{ width:40px; height:40px; }
+    .ch-name{ font-size:15.5px; }
+    .foot{ grid-area:foot; margin-top:16px; padding:14px 0 0; }
+    .foot-links{ margin-bottom:12px; }
+    .foot p{ margin-bottom:4px; }
+    .foot .copy{ margin-top:10px; }
   }
   @media (max-width: 359px){
     .hub{ padding-left:14px; padding-right:14px; }
@@ -289,28 +266,29 @@
 
 <main class="hub">
 
-  <header class="brand">
+  <header class="masthead">
     <div class="avatar">
       <img src="assets/petsalimnote-logo-lux-c.png" width="96" height="96" alt="펫살림노트 로고">
     </div>
-    <h1>펫살림노트</h1>
-    <p class="tagline">강아지·고양이·특수동물 겨울 케어 &amp; 실사용 비교</p>
-    <div class="brand-rule" aria-hidden="true"><i></i></div>
+    <div class="mast-text">
+      <h1>펫살림노트</h1>
+      <p class="tagline">강아지·고양이·특수동물 겨울 케어 &amp; 실사용 비교</p>
+    </div>
   </header>
 
   <!-- ── 핵심 도구 ── -->
   <section class="tool" aria-labelledby="tool-title">
     <a class="tool-card" href="https://holyyomi.github.io/winter-check/pet-winter-check.html" data-sec="tool" data-target="winter-calculator">
-      <div class="tool-top">
-        <span class="tool-badge"><b aria-hidden="true"></b>무료 계산기 · 로그인 없이 3초</span>
-        <span class="tool-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
-        </span>
+      <span class="tool-label">무료 계산기 · 로그인 없이 3초</span>
+      <span class="tool-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+      </span>
+      <div class="tool-main">
+        <h2 id="tool-title">4종 동물 겨울 적정 온도 계산기</h2>
+        <p class="tool-sub">햄스터·관상어·앵무새·파충류, <strong>지금 방·물 온도</strong>만 넣으면 오늘 밤 적정 온도와 히터 출력을 바로 알려드려요.</p>
       </div>
-      <h2 id="tool-title">4종 동물 겨울 적정 온도 계산기</h2>
-      <p class="tool-sub">햄스터·관상어·앵무새·파충류, <strong>지금 방·물 온도</strong>만 넣으면 오늘 밤 적정 온도와 히터 출력을 바로 알려드려요.</p>
       <span class="tool-cta">계산기 열기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </span>
     </a>
   </section>
@@ -322,46 +300,46 @@
       <li>
         <a class="card" href="https://petsalimnote.blogspot.com/2026/12/cat-litter-dust-winter.html" data-sec="guide" data-target="cat-litter-dust-winter">
           <span class="card-body">
-            <span class="card-tags"><span class="tag tag-ch">블로그스팟</span><span class="tag tag-an">고양이</span></span>
+            <span class="card-tags"><span class="tag tag-ch">블로그스팟</span><span class="tag tag-cat">고양이</span></span>
             <span class="card-title">고양이 모래 먼지, 겨울 창가 화장실에서 더 날리는 이유</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
       <li>
         <a class="card" href="https://petsalimnote.blogspot.com/2026/12/dog-winter-coat-sizing.html" data-sec="guide" data-target="dog-winter-coat-sizing">
           <span class="card-body">
-            <span class="card-tags"><span class="tag tag-ch">블로그스팟</span><span class="tag tag-an">강아지</span></span>
+            <span class="card-tags"><span class="tag tag-ch">블로그스팟</span><span class="tag tag-dog">강아지</span></span>
             <span class="card-title">강아지 겨울 방한복, 사이즈표만 보고 골랐다가 생기는 일</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
       <li>
         <a class="card" href="https://sseolpick.tistory.com/entry/%ED%86%A0%EB%81%BC-%EA%B8%B0%EB%8B%88%ED%94%BC%EA%B7%B8-%EA%B2%A8%EC%9A%B8-%EB%B3%B4%EC%98%A8" data-sec="guide" data-target="rabbit-guinea-pig-warmth">
           <span class="card-body">
-            <span class="card-tags"><span class="tag tag-ch">티스토리</span><span class="tag tag-an">토끼·기니피그</span></span>
+            <span class="card-tags"><span class="tag tag-ch">티스토리</span><span class="tag tag-rabbit">토끼·기니피그</span></span>
             <span class="card-title">토끼·기니피그 겨울 실내 보온, 몇 도부터 추울까</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
       <li>
         <a class="card" href="https://sseolpick.tistory.com/entry/%EA%B3%A0%EC%96%91%EC%9D%B4-%EC%A0%84%EA%B8%B0%EC%9E%A5%ED%8C%90-%EC%A0%80%EC%98%A8-%ED%99%94%EC%83%81" data-sec="guide" data-target="cat-heating-pad-burn">
           <span class="card-body">
-            <span class="card-tags"><span class="tag tag-ch">티스토리</span><span class="tag tag-an">고양이</span></span>
+            <span class="card-tags"><span class="tag tag-ch">티스토리</span><span class="tag tag-cat">고양이</span></span>
             <span class="card-title">겨울 전기장판 켜 둔 집, 고양이 저온 화상 먼저 보는 것</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
       <li>
         <a class="card" href="https://sseolpick.tistory.com/entry/%EB%A0%88%EC%98%A4%ED%8C%8C%EB%93%9C%EA%B2%8C%EC%BD%94-%EA%B2%A8%EC%9A%B8-uvb" data-sec="guide" data-target="leopard-gecko-uvb">
           <span class="card-body">
-            <span class="card-tags"><span class="tag tag-ch">티스토리</span><span class="tag tag-an">파충류</span></span>
+            <span class="card-tags"><span class="tag tag-ch">티스토리</span><span class="tag tag-reptile">파충류</span></span>
             <span class="card-title">레오파드게코 겨울 UVB, 5.0과 10.0 중 무엇을 켜야 할까</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
     </ul>
@@ -378,7 +356,7 @@
             <span class="ch-name">티스토리 <em>펫살림노트</em></span>
             <span class="ch-sub">sseolpick.tistory.com</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
       <li>
@@ -388,7 +366,7 @@
             <span class="ch-name">블로그스팟 <em>펫살림노트</em></span>
             <span class="ch-sub">petsalimnote.blogspot.com</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
       <li>
@@ -398,7 +376,7 @@
             <span class="ch-name">핀터레스트</span>
             <span class="ch-sub">@petsalimnote</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
       <li>
@@ -408,7 +386,7 @@
             <span class="ch-name">인스타그램</span>
             <span class="ch-sub">@pet_salimnote</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
       <li>
@@ -418,7 +396,7 @@
             <span class="ch-name">스레드</span>
             <span class="ch-sub">@pet_salimnote</span>
           </span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
       </li>
     </ul>
