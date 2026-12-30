@@ -57,257 +57,535 @@
 
 <style>
   :root{
-    --bg:#FFFFFF;
-    --bg-pc:#F5F6F7;
+    --canvas:#F2F4F6;
     --card:#FFFFFF;
-    --tint:#F9FAFB;
-    --ink:#18181B;
-    --ink-2:#52525B;
-    --ink-3:#6B7280;
-    --line:#E5E7EB;
-    --line-2:#D1D5DB;
-    --point:#18181B;
-    --point-2:#27272A;
-    --safe:#1E40AF; --safe-bg:#EAF2FF; --safe-bd:#BFDBFE;
-    --warn:#9A3412; --warn-bg:#FFF1E8; --warn-bd:#FED7AA;
-    --danger:#991B1B; --danger-bg:#FEF2F2; --danger-bd:#FECACA;
+    --inset:#F7F8FA;
+    --ink:#0F172A;
+    --ink-2:#475569;
+    --ink-3:#5B6779;
+    --line:#E2E6EC;
+    --line-soft:#EBEEF2;
+    --line-strong:#CBD3DD;
+    --charcoal:#18181B;
+    --charcoal-2:#27272A;
+    --shadow-card:0 1px 3px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.04);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --safe:#2563EB; --safe-ink:#1D4ED8; --safe-bg:#EFF6FF; --safe-bd:#BFD7FE;
+    --warn:#EA580C; --warn-ink:#9A3412; --warn-bg:#FFF4EB; --warn-bd:#FDD3B0;
+    --danger:#DC2626; --danger-ink:#B91C1C; --danger-bg:#FEF3F2; --danger-bd:#FBC9C6;
+    --topbar-h:60px;
   }
   *, *::before, *::after{ box-sizing:border-box; }
-  html{ background:var(--bg); scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  html{ background:var(--canvas); scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
   body{
-    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    margin:0; min-height:100vh; background:var(--canvas); color:var(--ink);
     font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-size:16px; line-height:1.6; word-break:keep-all;
     -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
     overflow-x:hidden;
   }
-  .page{ width:100%; background:var(--bg); }
   .wrap{ width:100%; max-width:1080px; margin:0 auto; padding:0 20px; }
   .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
-  a{ color:inherit; -webkit-tap-highlight-color:rgba(24,24,27,.08); }
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--point); outline-offset:2px; border-radius:8px; }
+  [hidden]{ display:none !important; }
+  a{ color:inherit; -webkit-tap-highlight-color:rgba(15,23,42,.08); }
+  a:focus-visible, button:focus-visible, input:focus-visible, .read-item:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; border-radius:8px; }
   button{ font-family:inherit; }
 
-  /* ── Hero ── */
-  .hero{ background:var(--bg); padding:22px 0 20px; border-bottom:1px solid var(--line); }
-  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; margin:0 0 20px; }
+  /* ══════════ 상단 바 (스티키) ══════════ */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:saturate(1.4) blur(10px); backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom:1px solid #E5E8EB;
+  }
+  .topbar-in{ display:flex; align-items:center; justify-content:space-between; gap:10px; height:var(--topbar-h); }
   .back-link{
-    display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 13px 0 10px;
-    border:1px solid var(--line-2); border-radius:999px; background:#FFFFFF;
-    font-size:13px; font-weight:600; letter-spacing:-.005em; color:var(--ink); text-decoration:none;
-    transition:background-color .16s ease, border-color .16s ease;
+    display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 14px 0 10px; flex:0 0 auto;
+    border:1px solid var(--line-strong); border-radius:999px; background:#FFFFFF;
+    font-size:13.5px; font-weight:700; letter-spacing:-.01em; color:var(--ink); text-decoration:none;
+    box-shadow:var(--shadow-soft); transition:background-color .16s ease, border-color .16s ease;
   }
   .back-link svg{ width:15px; height:15px; }
-  .back-link:hover{ background:var(--tint); border-color:#9CA3AF; }
-  .brand{ font-size:13px; font-weight:600; letter-spacing:.01em; color:var(--ink-2); }
-  .hero h1{ margin:0 0 10px; font-size:clamp(27px, 4.2vw, 40px); line-height:1.22; letter-spacing:-.02em; font-weight:800; color:var(--ink); }
-  .lede{ margin:0 0 16px; max-width:760px; font-size:clamp(14.5px, 1.5vw, 17px); line-height:1.65; color:var(--ink-2); }
+  .back-link:hover{ background:var(--inset); border-color:#9AA7B8; }
+  .brand{ display:flex; align-items:center; gap:9px; min-width:0; }
+  .brand-logo{ width:28px; height:28px; border-radius:50%; object-fit:cover; border:1px solid var(--line); box-shadow:var(--shadow-soft); flex:0 0 auto; display:block; }
+  .brand-txt{ display:flex; flex-direction:column; line-height:1.25; min-width:0; }
+  .brand-name{ font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
+  .brand-tag{ font-size:11.5px; font-weight:600; color:var(--ink-3); white-space:nowrap; }
+
+  /* ══════════ 히어로 카드 ══════════ */
+  main{ padding:18px 0 8px; }
+  .hero-card{
+    display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr); gap:28px; align-items:center;
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:30px 32px;
+    box-shadow:var(--shadow-card); margin:0 0 14px;
+  }
+  .hero-copy{ min-width:0; }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; padding:5px 12px 5px 10px;
+    background:var(--inset); border:1px solid var(--line-soft); border-radius:999px;
+    font-size:12.5px; font-weight:700; letter-spacing:.01em; color:var(--ink-2);
+  }
+  .hero-eyebrow i{ width:7px; height:7px; border-radius:50%; background:var(--safe); flex:0 0 auto; }
+  .hero-card h1{ margin:0 0 12px; font-size:clamp(28px, 3.7vw, 42px); line-height:1.16; letter-spacing:-.03em; font-weight:800; color:var(--ink); }
+  .lede{ margin:0 0 18px; max-width:600px; font-size:clamp(14.5px, 1.4vw, 16px); line-height:1.68; color:var(--ink-2); }
   .lede strong{ color:var(--ink); font-weight:700; }
-  .hero-tags{ list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; }
-  .hero-tags li{ font-size:13px; font-weight:600; border-radius:6px; padding:3px 9px; line-height:1.6; white-space:nowrap; }
-  .hero-tags .ht-hamster{ background:#FFF1E8; color:#9A3412; }
-  .hero-tags .ht-fish{ background:#EAF2FF; color:#1E40AF; }
-  .hero-tags .ht-bird{ background:#F1EDFF; color:#5B21B6; }
-  .hero-tags .ht-reptile{ background:#F4F4F5; color:#3F3F46; }
+  .hero-tags{ list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; }
+  .hero-tags li{
+    display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px 0 9px;
+    border:1px solid; border-radius:999px; font-size:13px; font-weight:700; line-height:1; white-space:nowrap;
+  }
+  .hero-tags svg{ width:16px; height:16px; flex:0 0 auto; stroke-width:2; }
+  .hs-ico svg, .tab-ico svg{ stroke-width:2; }
+  .ht-hamster{ background:#FFF4EB; border-color:#FBCFA8; color:#9A3412; }
+  .ht-fish{ background:#EEF5FF; border-color:#BFD7FE; color:#1D4ED8; }
+  .ht-bird{ background:#F4F1FF; border-color:#D5CAFB; color:#5B21B6; }
+  .ht-reptile{ background:#F1F4F8; border-color:#CFD8E3; color:#334155; }
 
-  /* ── 대가성 문구 (1곳) ── */
-  .notice-bar{ background:var(--tint); border-bottom:1px solid var(--line); }
-  .disclosure{ margin:0; padding:9px 0; font-size:13px; line-height:1.5; color:var(--ink-2); font-weight:500; text-align:center; }
+  .hero-side{ background:var(--inset); border:1px solid var(--line-soft); border-radius:16px; padding:16px; min-width:0; }
+  .hs-title{ display:flex; align-items:center; gap:7px; margin:0 0 11px; font-size:12.5px; font-weight:800; letter-spacing:.02em; color:var(--ink-2); }
+  .hs-title svg{ width:15px; height:15px; color:var(--ink-3); }
+  .hs-list{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .hs-list li{ display:flex; align-items:center; gap:10px; background:#FFFFFF; border:1px solid var(--line-soft); border-radius:12px; padding:9px 12px; min-width:0; }
+  .hs-ico{ width:30px; height:30px; border-radius:9px; display:grid; place-items:center; border:1px solid; flex:0 0 auto; }
+  .hs-ico svg{ width:17px; height:17px; }
+  .hs-ico.ham{ background:#FFF4EB; border-color:#FBCFA8; color:#9A3412; }
+  .hs-ico.fish{ background:#EEF5FF; border-color:#BFD7FE; color:#1D4ED8; }
+  .hs-ico.bird{ background:#F4F1FF; border-color:#D5CAFB; color:#5B21B6; }
+  .hs-ico.reptile{ background:#F1F4F8; border-color:#CFD8E3; color:#334155; }
+  .hs-txt{ display:flex; flex-direction:column; line-height:1.35; min-width:0; }
+  .hs-name{ font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+  .hs-val{ font-size:12.5px; font-weight:600; color:var(--ink-2); }
 
-  main{ padding:16px 0 8px; }
+  /* ══════════ 대가성 문구 (1곳) ══════════ */
+  .disclosure{
+    display:flex; align-items:center; justify-content:center; gap:7px; margin:0 0 14px; padding:9px 14px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow-soft);
+    font-size:12.5px; line-height:1.55; font-weight:600; color:var(--ink-2); text-align:center;
+  }
+  .disclosure svg{ width:15px; height:15px; flex:0 0 auto; color:var(--ink-3); }
 
-  /* ── Tabs ── */
+  /* ══════════ 탭 (세그먼트 컨트롤) ══════════ */
   .tabs{
-    position:sticky; top:8px; z-index:30;
+    position:sticky; top:calc(var(--topbar-h) + 10px); z-index:50;
     display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px;
-    margin:0 0 18px; padding:5px;
-    background:#FFFFFF; border:1px solid var(--line); border-radius:14px;
+    margin:0 0 16px; padding:5px;
+    background:#ECEFF3; border:1px solid var(--line); border-radius:14px;
+    box-shadow:inset 0 1px 2px rgba(15,23,42,.05);
   }
   .tab{
     appearance:none; -webkit-appearance:none; border:1px solid transparent; background:transparent;
-    border-radius:10px; padding:8px 4px 7px; cursor:pointer; min-width:0;
-    display:flex; flex-direction:column; align-items:center; gap:1px; line-height:1.2;
-    color:var(--ink-2); transition:background-color .15s ease, color .15s ease;
+    border-radius:10px; padding:8px 6px; cursor:pointer; min-width:0;
+    display:flex; flex-direction:row; align-items:center; justify-content:center; gap:8px; line-height:1.2;
+    color:var(--ink-2); transition:background-color .15s ease, color .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
-  .tab .tn{ font-size:15.5px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; }
-  .tab .ts{ font-size:11.5px; font-weight:500; color:var(--ink-3); white-space:nowrap; }
-  .tab:hover{ background:#F4F4F5; color:var(--ink); }
-  .tab.on{ background:var(--point); color:#FFFFFF; }
-  .tab.on .ts{ color:#D4D4D8; }
-  .tab:focus-visible{ outline:2px solid var(--point); outline-offset:2px; border-radius:10px; }
+  .tab-ico{ width:18px; height:18px; flex:0 0 auto; display:grid; place-items:center; color:var(--ink-3); }
+  .tab-ico svg{ width:18px; height:18px; }
+  .tab-txt{ display:flex; flex-direction:column; align-items:flex-start; min-width:0; }
+  .tab .tn{ font-size:15px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; }
+  .tab .ts{ font-size:11.5px; font-weight:600; color:var(--ink-3); white-space:nowrap; }
+  .tab:hover{ background:rgba(255,255,255,.6); color:var(--ink); }
+  .tab:hover .tab-ico{ color:var(--ink-2); }
+  .tab.on{
+    background:#FFFFFF; border-color:#D8DEE7; color:var(--ink);
+    box-shadow:0 1px 2px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.06);
+  }
+  .tab.on .tn{ font-weight:800; }
+  .tab.on .tab-ico{ color:var(--ink); }
+  .tab.on .ts{ color:var(--ink-2); }
+  .tab:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; border-radius:10px; }
 
-  /* ── Panel ── */
-  .panel{ padding-bottom:6px; }
-  .panel-head{ margin:2px 0 12px; }
-  .panel-head h2{ margin:0 0 4px; font-size:clamp(20px, 2.4vw, 25px); font-weight:800; letter-spacing:-.015em; color:var(--ink); line-height:1.3; }
-  .panel-head p{ margin:0; font-size:14px; color:var(--ink-2); line-height:1.55; }
+  /* ══════════ 패널 · 카드 기본 ══════════ */
+  .panel > * + *{ margin-top:14px; }
+  .panel-head{ margin:2px 2px 0; }
+  .panel-head h2{ margin:0 0 4px; font-size:clamp(20px, 2.4vw, 25px); font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3; }
+  .panel-head p{ margin:0; font-size:14px; color:var(--ink-2); line-height:1.6; }
   .panel-head p b{ color:var(--ink); font-weight:700; }
 
-  .grid2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:start; margin-bottom:14px; }
-  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px 18px; min-width:0; }
-  .card + .card, .grid2 + .card, .card + .danger-box, .danger-box + .card{ margin-top:0; }
-  .stack > * + *{ margin-top:14px; }
-  .step-k{ margin:0 0 10px; font-size:13px; font-weight:700; letter-spacing:.02em; color:var(--ink-2); }
-  .card-h{ margin:0 0 12px; font-size:17px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px;
+    min-width:0; box-shadow:var(--shadow-card);
+  }
+  .grid2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:start; }
 
-  /* ── 입력(온도 슬라이더) ── */
-  .temp-row{ display:flex; align-items:center; gap:14px; }
-  .temp-big{ font-size:40px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1; min-width:112px; font-variant-numeric:tabular-nums; }
+  /* ── 단계 헤더 ── */
+  .step-head{ display:flex; align-items:center; gap:10px; margin:0 0 12px; }
+  .step-badge{
+    display:inline-flex; align-items:center; justify-content:center; height:24px; padding:0 7px; flex:0 0 auto;
+    border-radius:7px; background:var(--charcoal); color:#FFFFFF;
+    font-size:11.5px; font-weight:800; letter-spacing:.05em; font-variant-numeric:tabular-nums;
+  }
+  .step-title{ margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink); line-height:1.35; }
+  .step-note{ margin-left:auto; font-size:12px; font-weight:600; color:var(--ink-3); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .input-card .step + .step{ margin-top:16px; padding-top:16px; border-top:1px solid var(--line-soft); }
+
+  /* ── 입력: 온도 ── */
+  .temp-row{ display:flex; align-items:center; gap:16px; }
+  .temp-big{
+    font-size:52px; font-weight:800; color:var(--ink); letter-spacing:-.045em; line-height:1;
+    min-width:128px; font-variant-numeric:tabular-nums; flex:0 0 auto;
+  }
   .range-wrap{ flex:1 1 auto; min-width:0; }
-  input[type="range"]{ width:100%; height:30px; margin:0; accent-color:var(--point); cursor:pointer; }
-  .range-scale{ display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); font-weight:500; margin-top:-2px; }
-  .presets{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; }
-  .preset{ appearance:none; -webkit-appearance:none; border:1px solid var(--line-2); background:#FFFFFF; color:var(--ink); border-radius:999px; padding:7px 12px; font-size:13px; font-weight:600; cursor:pointer; line-height:1.2; }
-  .preset:hover{ border-color:#9CA3AF; background:var(--tint); }
-  .preset.on{ background:var(--point); border-color:var(--point); color:#FFFFFF; }
-  .preset:focus-visible, .seg:focus-visible, .copy-btn:focus-visible, .prod-cta:focus-visible, .read-item:focus-visible, .home-btn:focus-visible{ outline:2px solid var(--point); outline-offset:2px; }
-  .input-hint{ margin:12px 0 0; font-size:13px; line-height:1.55; color:var(--ink-2); }
-  .input-hint b{ color:var(--ink); }
 
-  /* ── 입력(구분 선택) ── */
-  .seg-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 6px; }
-  .seg{ appearance:none; -webkit-appearance:none; border:1.5px solid var(--line-2); background:#FFFFFF; color:var(--ink); border-radius:12px; padding:9px 10px; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:2px; min-width:0; line-height:1.3; transition:border-color .15s ease, background-color .15s ease; }
-  .seg b{ font-size:14.5px; font-weight:700; }
-  .seg small{ font-size:12.5px; font-weight:500; color:var(--ink-2); }
-  .seg:hover{ border-color:#9CA3AF; }
-  .seg.on{ border-color:var(--point); background:var(--tint); }
-  .seg.on small{ color:var(--ink); }
+  input[type="range"]{
+    --c-danger:#F87171; --c-warn:#FB923C; --c-safe:#60A5FA;
+    --z1:31.25%; --z2:56.25%; --z3:65.63%; --z4:78.13%;
+    --track:linear-gradient(90deg,
+      var(--c-danger) 0 var(--z1),
+      var(--c-warn) var(--z1) var(--z2),
+      var(--c-safe) var(--z2) var(--z3),
+      var(--c-warn) var(--z3) var(--z4),
+      var(--c-danger) var(--z4) 100%);
+    -webkit-appearance:none; appearance:none; display:block;
+    width:100%; height:32px; margin:0; padding:0; background:transparent; cursor:pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track{
+    height:8px; border-radius:999px; background:var(--track);
+    box-shadow:inset 0 0 0 1px rgba(15,23,42,.08);
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:24px; height:24px; margin-top:-8px; border-radius:50%;
+    background:#FFFFFF; border:2.5px solid var(--ink);
+    box-shadow:0 1px 3px rgba(15,23,42,.28), 0 3px 8px rgba(15,23,42,.12);
+  }
+  input[type="range"]::-moz-range-track{ height:8px; border-radius:999px; background:var(--track); }
+  input[type="range"]::-moz-range-thumb{
+    width:19px; height:19px; border-radius:50%; background:#FFFFFF; border:2.5px solid var(--ink);
+    box-shadow:0 1px 3px rgba(15,23,42,.28);
+  }
+  input[type="range"]:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; border-radius:999px; }
+  #hamT{ --z1:31.25%; --z2:56.25%; --z3:65.63%; --z4:78.13%; }
+  #fishT{ --z1:33.33%; --z2:50%; --z3:75%; --z4:83.33%; }
+  #birdT{ --z1:27.78%; --z2:55.56%; --z3:69.44%; --z4:83.33%; }
 
-  .num-row{ display:flex; align-items:center; gap:10px; margin-top:10px; }
-  .num-row label{ font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; }
-  .num-field{ display:flex; align-items:center; gap:6px; }
-  .num-field input{ width:104px; font:inherit; font-size:22px; font-weight:700; color:var(--ink); border:1.5px solid var(--line-2); border-radius:12px; padding:6px 10px; text-align:right; background:#FFFFFF; font-variant-numeric:tabular-nums; }
-  .num-field input:focus{ outline:2px solid var(--point); outline-offset:1px; border-color:var(--point); }
-  .num-field span{ font-size:15px; font-weight:700; color:var(--ink-2); }
-  .sub-label{ margin:14px 0 4px; font-size:13px; font-weight:700; letter-spacing:.02em; color:var(--ink-2); }
+  .range-scale{ display:flex; justify-content:space-between; gap:8px; margin-top:1px; font-size:12px; font-weight:600; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+  .zone-legend{ list-style:none; display:flex; flex-wrap:wrap; gap:5px 12px; margin:8px 0 0; padding:0; font-size:12px; font-weight:600; color:var(--ink-2); }
+  .zone-legend li{ display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+  .zone-legend i{ width:8px; height:8px; border-radius:50%; display:inline-block; flex:0 0 auto; }
+  .zone-legend .z-safe{ background:#3B82F6; }
+  .zone-legend .z-warn{ background:#F97316; }
+  .zone-legend .z-danger{ background:#EF4444; }
 
-  /* ── 결과 ── */
-  .res-k{ margin:0 0 6px; font-size:12.5px; font-weight:700; letter-spacing:.05em; color:var(--ink-3); }
-  .grade{ display:inline-flex; align-items:center; gap:10px; border:1.5px solid; border-radius:12px; padding:7px 16px 7px 14px; margin:0 0 10px; }
-  .grade .g-dot{ width:12px; height:12px; border-radius:50%; background:currentColor; flex:0 0 auto; }
+  .presets{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+  .preset{
+    appearance:none; -webkit-appearance:none; border:1px solid var(--line-strong); background:#FFFFFF; color:var(--ink);
+    border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer; line-height:1.2;
+    box-shadow:var(--shadow-soft); transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  .preset:hover{ background:var(--inset); border-color:#9AA7B8; }
+  .preset.on{ background:var(--charcoal); border-color:var(--charcoal); color:#FFFFFF; box-shadow:0 2px 6px rgba(15,23,42,.22); }
+  .preset:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .input-hint{ margin:12px 0 0; font-size:13px; line-height:1.6; color:var(--ink-2); }
+  .input-hint b{ color:var(--ink); font-weight:700; }
+
+  /* ── 입력: 구분 선택(라디오 카드) ── */
+  .seg-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .seg{
+    position:relative; appearance:none; -webkit-appearance:none; border:1.5px solid var(--line-strong);
+    background:#FFFFFF; color:var(--ink); border-radius:14px; padding:11px 12px; cursor:pointer;
+    text-align:left; min-width:0; line-height:1.35; box-shadow:var(--shadow-soft);
+    transition:border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+  }
+  .seg::before{
+    content:""; position:absolute; left:12px; top:13px; width:16px; height:16px; border-radius:50%;
+    border:1.5px solid #A9B4C3; background:#FFFFFF; transition:background-color .15s ease, border-color .15s ease;
+  }
+  .seg b{ display:block; margin-left:24px; font-size:14.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
+  .seg small{ display:block; margin-left:24px; margin-top:2px; font-size:12.5px; font-weight:600; color:var(--ink-2); }
+  .seg:hover{ border-color:#9AA7B8; background:var(--inset); }
+  .seg.on{ border-color:var(--ink); background:#FFFFFF; box-shadow:0 0 0 1px var(--ink), 0 3px 10px rgba(15,23,42,.08); }
+  .seg.on::before{ background:var(--charcoal); border-color:var(--charcoal); box-shadow:inset 0 0 0 3.5px #FFFFFF; }
+  .seg:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+
+  .num-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .num-row label{ font-size:13px; font-weight:700; color:var(--ink-2); white-space:nowrap; }
+  .num-field{ display:inline-flex; align-items:center; gap:8px; }
+  .num-field input{
+    width:118px; height:52px; font:inherit; font-size:24px; font-weight:800; color:var(--ink);
+    border:1.5px solid var(--line-strong); border-radius:12px; padding:0 12px; text-align:right;
+    background:#FFFFFF; font-variant-numeric:tabular-nums; box-shadow:var(--shadow-soft);
+  }
+  .num-field input:focus{ outline:none; border-color:var(--ink); box-shadow:0 0 0 3px rgba(15,23,42,.10); }
+  .num-field span{ font-size:16px; font-weight:800; color:var(--ink-2); }
+
+  /* ══════════ 결과 카드 ══════════ */
+  .result-card{
+    position:relative; overflow:hidden; padding-top:24px;
+    --accent:#2563EB; --accent-ink:#1D4ED8;
+  }
+  .result-card::before{ content:""; position:absolute; left:0; right:0; top:0; height:4px; background:var(--accent); }
+  .result-card.st-safe{ --accent:#2563EB; --accent-ink:#1D4ED8; }
+  .result-card.st-warn{ --accent:#EA580C; --accent-ink:#9A3412; }
+  .result-card.st-danger{ --accent:#DC2626; --accent-ink:#B91C1C; }
+
+  .res-k{ display:flex; align-items:center; gap:6px; margin:0 0 8px; font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--ink-3); }
+  .grade{
+    display:inline-flex; align-items:center; gap:10px; border:1.5px solid; border-radius:12px;
+    padding:7px 18px 7px 14px; margin:0 0 12px; box-shadow:0 1px 2px rgba(15,23,42,.04);
+  }
+  .grade .g-dot{ width:11px; height:11px; border-radius:50%; background:currentColor; flex:0 0 auto; }
   .grade .g-lb{ font-size:26px; font-weight:800; letter-spacing:.04em; line-height:1.1; }
-  .g-safe{ background:var(--safe-bg); border-color:var(--safe-bd); color:var(--safe); }
-  .g-warn{ background:var(--warn-bg); border-color:var(--warn-bd); color:var(--warn); }
-  .g-danger{ background:var(--danger-bg); border-color:var(--danger-bd); color:var(--danger); }
-  .res-verdict{ margin:0 0 4px; font-size:16px; font-weight:700; line-height:1.45; color:var(--ink); }
-  .res-tag{ margin:0 0 12px; font-size:14px; line-height:1.55; color:var(--ink-2); }
-  .keyfact{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; background:var(--tint); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px; margin:0 0 12px; }
-  .keyfact .kf-v{ font-size:15px; font-weight:800; color:var(--ink); }
-  .keyfact .kf-k{ color:var(--ink-2); font-weight:600; }
-  .tips-h{ margin:0 0 6px; font-size:13px; font-weight:700; letter-spacing:.02em; color:var(--ink-2); }
-  .tips{ margin:0 0 14px; padding-left:1.25em; display:flex; flex-direction:column; gap:7px; font-size:14.5px; line-height:1.55; color:var(--ink); }
-  .tips li::marker{ color:var(--point); font-weight:700; }
-  .watt-big{ display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; margin:0 0 2px; }
-  .watt-big b{ font-size:46px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1; }
-  .watt-big span{ font-size:13px; font-weight:600; color:var(--ink-2); }
-  .std-line{ margin:0 0 12px; font-size:13px; line-height:1.5; color:var(--ink-3); font-weight:500; }
-  .note-line{ margin:0 0 12px; font-size:13px; line-height:1.55; color:#3F3F46; background:#F4F4F5; border:1px solid var(--line); border-radius:10px; padding:8px 11px; font-weight:500; }
-  .copy-btn{ display:inline-flex; align-items:center; gap:8px; appearance:none; -webkit-appearance:none; border:1px solid var(--point); background:#FFFFFF; color:var(--point); font-size:14.5px; font-weight:700; border-radius:10px; padding:10px 16px; cursor:pointer; transition:background-color .15s ease; }
-  .copy-btn:hover{ background:#F4F4F5; }
+  .g-safe{ background:var(--safe-bg); border-color:var(--safe-bd); color:var(--safe-ink); }
+  .g-warn{ background:var(--warn-bg); border-color:var(--warn-bd); color:var(--warn-ink); }
+  .g-danger{ background:var(--danger-bg); border-color:var(--danger-bd); color:var(--danger-ink); }
+  .res-verdict{ margin:0 0 4px; font-size:16.5px; font-weight:800; letter-spacing:-.01em; line-height:1.45; color:var(--ink); }
+  .res-tag{ margin:0 0 14px; font-size:14px; line-height:1.6; color:var(--ink-2); }
+
+  .keyfact{
+    display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin:0 0 14px; padding:10px 13px;
+    background:var(--inset); border:1px solid var(--line-soft); border-radius:12px;
+  }
+  .keyfact .kf-main{ display:inline-flex; align-items:baseline; gap:7px; }
+  .keyfact .kf-k{ font-size:12px; font-weight:700; letter-spacing:.02em; color:var(--ink-3); }
+  .keyfact .kf-v{ font-size:16px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .keyfact .kf-sub{ font-size:12.5px; font-weight:600; color:var(--ink-2); line-height:1.5; }
+
+  .tips-box{ margin:0 0 14px; padding:13px 14px 12px; background:var(--inset); border:1px solid var(--line-soft); border-radius:12px; }
+  .tips-h{ display:flex; align-items:center; gap:6px; margin:0 0 10px; font-size:12px; font-weight:800; letter-spacing:.04em; color:var(--ink-2); }
+  .tips-h svg{ width:14px; height:14px; color:var(--ink-3); }
+  .tips{ list-style:none; counter-reset:tip; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; font-size:14px; line-height:1.6; color:var(--ink); }
+  .tips li{ counter-increment:tip; display:flex; gap:10px; align-items:flex-start; }
+  .tips li::before{
+    content:counter(tip); flex:0 0 auto; width:22px; height:22px; border-radius:50%;
+    background:var(--accent-ink); color:#FFFFFF; font-size:11.5px; font-weight:800;
+    display:grid; place-items:center; margin-top:1px; font-variant-numeric:tabular-nums;
+  }
+
+  .watt-box{ margin:0 0 14px; padding:12px 14px; background:var(--inset); border:1px solid var(--line-soft); border-radius:12px; }
+  .watt-big{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0; }
+  .watt-big b{ font-size:42px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.05; font-variant-numeric:tabular-nums; }
+  .watt-big span{ font-size:12.5px; font-weight:700; color:var(--ink-2); line-height:1.5; }
+  .note-line{ margin:9px 0 0; font-size:12.5px; line-height:1.55; color:var(--warn-ink); background:#FFF4EB; border:1px solid var(--warn-bd); border-radius:10px; padding:8px 10px; font-weight:600; }
+  .std-line{ margin:0 0 12px; font-size:12.5px; line-height:1.5; color:var(--ink-3); font-weight:600; }
+
+  .copy-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    appearance:none; -webkit-appearance:none; border:1px solid var(--ink); background:#FFFFFF; color:var(--ink);
+    font-size:14px; font-weight:800; border-radius:10px; padding:10px 16px; min-height:42px; cursor:pointer;
+    box-shadow:var(--shadow-soft); transition:background-color .15s ease, box-shadow .15s ease;
+  }
+  .copy-btn svg{ width:16px; height:16px; }
+  .copy-btn:hover{ background:var(--inset); }
   .copy-btn:active{ transform:translateY(1px); }
+  .copy-btn:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
 
   /* ── 응급 박스 ── */
-  .danger-box{ background:#FEF2F2; border:1px solid var(--danger-bd); border-left:4px solid #DC2626; border-radius:12px; padding:13px 16px; margin:0 0 14px; }
-  .danger-h{ margin:0 0 5px; font-size:15.5px; font-weight:800; color:var(--danger); letter-spacing:-.01em; }
-  .danger-box p{ margin:0; font-size:14px; line-height:1.62; color:#3F3F46; }
-  .danger-box b{ color:var(--danger); }
+  .danger-box{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:8px; box-shadow:var(--shadow-card); }
+  .danger-inner{ background:var(--inset); border:1px solid var(--line-soft); border-left:4px solid var(--danger); border-radius:11px; padding:13px 16px 14px; }
+  .danger-h{ display:flex; align-items:center; gap:9px; margin:0 0 6px; font-size:15px; font-weight:800; color:var(--danger-ink); letter-spacing:-.01em; }
+  .danger-ico{ width:26px; height:26px; border-radius:8px; background:var(--danger-bg); border:1px solid var(--danger-bd); color:var(--danger); display:grid; place-items:center; flex:0 0 auto; }
+  .danger-ico svg{ width:15px; height:15px; }
+  .danger-inner p{ margin:0; font-size:13.5px; line-height:1.68; color:var(--ink-2); }
+  .danger-inner p.danger-h{ margin:0 0 6px; color:var(--danger-ink); }
+  .danger-inner b{ color:var(--danger-ink); font-weight:800; }
+
+  /* ── 카드 헤더 공통 ── */
+  .card-head{ display:flex; align-items:center; gap:10px; margin:0 0 14px; }
+  .card-ico{ width:32px; height:32px; border-radius:10px; background:var(--inset); border:1px solid var(--line-soft); color:var(--ink-2); display:grid; place-items:center; flex:0 0 auto; }
+  .card-ico svg{ width:17px; height:17px; }
+  .card-h{ margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink); line-height:1.35; }
+  .card-sub{ margin-left:auto; font-size:12px; font-weight:700; color:var(--ink-3); white-space:nowrap; }
 
   /* ── 체크리스트 ── */
-  .checklist{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
-  .checklist label{ display:flex; gap:10px; align-items:flex-start; font-size:14.5px; line-height:1.5; cursor:pointer; padding:9px 11px; border-radius:10px; background:#FFFFFF; border:1px solid var(--line); transition:background-color .15s ease, border-color .15s ease; }
-  .checklist label:hover{ border-color:var(--line-2); }
-  .checklist input{ margin:3px 0 0; width:18px; height:18px; accent-color:var(--point); flex:0 0 auto; cursor:pointer; }
+  .checklist{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .checklist li{ min-width:0; display:flex; }
+  .checklist label{
+    display:flex; gap:10px; align-items:flex-start; width:100%; font-size:14px; line-height:1.55; cursor:pointer;
+    padding:12px 13px; border-radius:12px; background:#FFFFFF; border:1px solid var(--line);
+    transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .checklist label:hover{ border-color:var(--line-strong); box-shadow:var(--shadow-soft); }
+  .checklist input{
+    appearance:none; -webkit-appearance:none; margin:1px 0 0; width:20px; height:20px; flex:0 0 auto; cursor:pointer;
+    border:1.5px solid #A9B4C3; border-radius:6px; background:#FFFFFF;
+    transition:background-color .15s ease, border-color .15s ease;
+  }
+  .checklist input:checked{
+    background-color:var(--charcoal); border-color:var(--charcoal);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+    background-size:13px 13px; background-position:center; background-repeat:no-repeat;
+  }
+  .checklist input:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
   .checklist input:checked + span{ color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:1px; }
-  .checklist label:has(input:checked){ background:var(--tint); border-color:var(--line); }
+  .checklist label:has(input:checked){ background:var(--inset); border-color:var(--line-soft); }
   .checklist b{ color:var(--ink); font-weight:700; }
 
   /* ── 제품 카드 ── */
-  .prods{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .prods{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
   .prods.two{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-  .prod{ display:flex; flex-direction:column; gap:5px; background:var(--tint); border:1px solid var(--line); border-radius:12px; padding:14px; min-width:0; }
-  .prod-name{ margin:0; font-size:14.5px; font-weight:700; line-height:1.45; overflow-wrap:anywhere; color:var(--ink); }
-  .prod-opt{ margin:0; font-size:13px; font-weight:600; color:var(--ink-2); }
-  .prod-desc{ margin:0 0 6px; font-size:13px; line-height:1.55; color:var(--ink-2); flex:1 1 auto; }
-  .prod-cta{ display:block; text-align:center; background:var(--point); color:#FFFFFF; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.35; padding:10px 10px; border-radius:10px; transition:background-color .15s ease; }
-  .prod-cta:hover{ background:var(--point-2); }
-  .safety-line{ margin:12px 0 0; font-size:13px; line-height:1.55; color:var(--ink-2); background:var(--tint); border:1px solid var(--line); border-left:3px solid var(--point); border-radius:8px; padding:9px 12px; }
-  .safety-line b{ color:var(--ink); }
+  .prod{
+    display:flex; flex-direction:column; background:#FFFFFF; border:1px solid var(--line); border-radius:16px;
+    padding:10px 10px 12px; min-width:0; box-shadow:var(--shadow-soft);
+    transition:border-color .16s ease, box-shadow .16s ease;
+  }
+  .prod:hover{ border-color:var(--line-strong); box-shadow:var(--shadow-card); }
+  .prod-media{
+    position:relative; aspect-ratio:16 / 10; display:grid; place-items:center; overflow:hidden;
+    background:var(--inset); border:1px solid var(--line-soft); border-radius:12px; margin-bottom:12px; color:#7381A0;
+  }
+  .prod-media svg.art{ width:84px; height:84px; }
+  .prod-tag{
+    position:absolute; top:8px; left:8px; display:inline-flex; align-items:center; height:22px; padding:0 8px;
+    background:#FFFFFF; border:1px solid var(--line); border-radius:6px; font-size:11px; font-weight:700; color:var(--ink-2); letter-spacing:.01em; white-space:nowrap;
+  }
+  .prod-body{ display:flex; flex-direction:column; gap:3px; padding:0 4px; flex:1 1 auto; }
+  .prod-name{ margin:0; font-size:14px; font-weight:800; line-height:1.45; overflow-wrap:anywhere; color:var(--ink); }
+  .prod-opt{ margin:0; font-size:12px; font-weight:700; color:var(--ink-3); line-height:1.45; }
+  .prod-desc{ margin:5px 0 0; font-size:13px; line-height:1.58; color:var(--ink-2); flex:1 1 auto; }
+  .prod-foot{ margin-top:12px; padding:12px 4px 0; border-top:1px solid var(--line-soft); }
+  .prod-cta{
+    display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:42px;
+    background:var(--charcoal); color:#FFFFFF; text-decoration:none; font-weight:700; font-size:13.5px; line-height:1.3;
+    padding:10px 12px; border-radius:10px; transition:background-color .15s ease;
+  }
+  .prod-cta:hover{ background:var(--charcoal-2); }
+  .safety-line{ margin:14px 0 0; font-size:13px; line-height:1.6; color:var(--ink-2); background:var(--inset); border:1px solid var(--line-soft); border-left:3px solid var(--ink); border-radius:10px; padding:10px 13px; }
+  .safety-line b{ color:var(--ink); font-weight:700; }
 
   /* ── 사실 스트립 ── */
-  .facts{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin:0 0 14px; }
-  .fact{ background:#FFFFFF; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
-  .fact b{ display:block; font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:3px; line-height:1.4; }
-  .fact span{ display:block; font-size:13px; line-height:1.5; color:var(--ink-2); }
+  .facts{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .fact{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 16px; box-shadow:var(--shadow-card); min-width:0; }
+  .fact b{ display:flex; align-items:flex-start; gap:7px; font-size:14px; font-weight:800; color:var(--ink); margin-bottom:5px; line-height:1.45; letter-spacing:-.01em; }
+  .fact b::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--warn); flex:0 0 auto; margin-top:7px; }
+  .fact span{ display:block; font-size:13px; line-height:1.6; color:var(--ink-2); }
 
   /* ── 더 읽기 ── */
-  .read-item{ display:flex; justify-content:space-between; align-items:center; gap:12px; text-decoration:none; background:#FFFFFF; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 8px; transition:border-color .15s ease, background-color .15s ease; }
-  .read-item:hover{ border-color:#9CA3AF; background:var(--tint); }
-  .read-item b{ font-size:14.5px; line-height:1.45; font-weight:700; color:var(--ink); }
-  .read-item span{ font-size:13px; font-weight:600; color:var(--ink-2); white-space:nowrap; }
-  .home-btn{ display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-size:13.5px; font-weight:700; color:var(--ink); border:1px solid var(--line-2); border-radius:10px; padding:8px 14px; background:#FFFFFF; transition:background-color .15s ease, border-color .15s ease; }
-  .home-btn:hover{ background:var(--tint); border-color:#9CA3AF; }
+  .read-item{
+    display:flex; justify-content:space-between; align-items:center; gap:14px; text-decoration:none;
+    background:var(--inset); border:1px solid var(--line-soft); border-radius:12px; padding:14px 16px; margin:0 0 10px;
+    transition:border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+  }
+  .read-item:hover{ border-color:var(--line-strong); background:#FFFFFF; box-shadow:var(--shadow-soft); }
+  .read-item b{ font-size:14.5px; line-height:1.5; font-weight:700; color:var(--ink); }
+  .read-item span{ font-size:12.5px; font-weight:700; color:var(--ink-2); white-space:nowrap; }
+  .home-btn{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-size:13px; font-weight:700; color:var(--ink);
+    border:1px solid var(--line-strong); border-radius:10px; padding:9px 14px; min-height:40px; background:#FFFFFF;
+    box-shadow:var(--shadow-soft); transition:background-color .15s ease, border-color .15s ease;
+  }
+  .home-btn:hover{ background:var(--inset); border-color:#9AA7B8; }
 
   /* ── 표 ── */
-  .tbl-wrap{ overflow-x:auto; margin:0 0 4px; }
-  .tbl{ width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.55; }
-  .tbl th, .tbl td{ padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-  .tbl th{ width:29%; font-weight:700; color:var(--ink); background:var(--tint); }
-  .tbl td{ color:var(--ink); }
-  .tbl tr:last-child th, .tbl tr:last-child td{ border-bottom:0; }
+  .tbl-wrap{ border:1px solid var(--line-soft); border-radius:12px; overflow-x:auto; }
+  .tbl{ width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.6; }
+  .tbl thead th{ background:#F4F6F8; color:var(--ink-2); font-size:12px; font-weight:800; letter-spacing:.04em; text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .tbl tbody th{ width:29%; padding:11px 12px; text-align:left; vertical-align:top; font-weight:800; color:var(--ink); background:#FCFCFD; border-bottom:1px solid var(--line-soft); white-space:nowrap; }
+  .tbl tbody td{ padding:11px 12px; color:var(--ink); vertical-align:top; border-bottom:1px solid var(--line-soft); }
+  .tbl tbody tr:last-child th, .tbl tbody tr:last-child td{ border-bottom:0; }
+  .tbl td b{ font-weight:700; }
 
   /* ── 기준·출처 ── */
-  .refs{ margin:18px 0 0; background:#FFFFFF; border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
-  .refs h2{ margin:0 0 8px; font-size:16px; font-weight:800; color:var(--ink); }
-  .refs p{ margin:0; font-size:13px; line-height:1.7; color:var(--ink-2); }
-  .refs ul{ margin:0; padding-left:1.1em; font-size:13px; line-height:1.7; color:var(--ink-2); }
+  .refs{ margin:16px 0 0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; box-shadow:var(--shadow-card); }
+  .refs h2{ display:flex; align-items:center; gap:9px; margin:0 0 10px; font-size:16px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+  .refs h2 svg{ width:18px; height:18px; color:var(--ink-2); flex:0 0 auto; }
+  .refs ul{ margin:0; padding-left:1.15em; font-size:13px; line-height:1.75; color:var(--ink-2); display:grid; gap:4px; }
   .refs b{ color:var(--ink); font-weight:700; }
+  .refs p{ margin:12px 0 0; padding-top:12px; border-top:1px solid var(--line-soft); font-size:12.5px; line-height:1.65; color:var(--ink-3); }
 
-  .foot{ margin-top:22px; background:#FFFFFF; border-top:1px solid var(--line); padding:20px 0 28px; font-size:13px; line-height:1.7; color:var(--ink-2); }
+  /* ── 푸터 ── */
+  .footwrap{ padding:16px 0 30px; }
+  .foot{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; box-shadow:var(--shadow-card); font-size:13px; line-height:1.7; color:var(--ink-2); }
+  .foot-head{ display:flex; align-items:center; gap:10px; margin:0 0 8px; }
+  .foot-logo{ width:26px; height:26px; border-radius:50%; object-fit:cover; border:1px solid var(--line); display:block; flex:0 0 auto; }
   .foot p{ margin:0 0 6px; }
-  .foot b{ color:var(--ink); font-size:14px; font-weight:700; }
-  .foot-links{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 14px; }
-  .foot-links a{ display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 16px; border-radius:10px; border:1px solid var(--line-2); background:#FFFFFF; font-size:13.5px; font-weight:600; text-decoration:none; color:var(--ink); transition:background-color .15s ease, border-color .15s ease; }
-  .foot-links a:hover{ background:var(--tint); border-color:#9CA3AF; }
-  .foot .copy{ margin:12px 0 0; font-size:13px; font-weight:500; letter-spacing:.02em; color:var(--ink-3); }
+  .foot b{ color:var(--ink); font-size:14px; font-weight:800; }
+  .foot-links{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 12px; }
+  .foot-links a{
+    display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 16px; border-radius:10px;
+    border:1px solid var(--line-strong); background:#FFFFFF; font-size:13.5px; font-weight:700; text-decoration:none; color:var(--ink);
+    box-shadow:var(--shadow-soft); transition:background-color .15s ease, border-color .15s ease;
+  }
+  .foot-links a:hover{ background:var(--inset); border-color:#9AA7B8; }
+  .foot .copy{ margin:10px 0 0; font-size:12.5px; font-weight:500; letter-spacing:.02em; color:var(--ink-3); }
 
-  #toast{ position:fixed; left:50%; bottom:22px; transform:translate(-50%, 14px); background:var(--point); color:#FFFFFF; padding:11px 18px; border-radius:999px; font-size:13.5px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:60; max-width:calc(100vw - 28px); text-align:center; }
+  #toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%, 14px); z-index:70;
+    background:var(--charcoal); color:#FFFFFF; padding:11px 18px; border-radius:999px;
+    font-size:13.5px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 28px); text-align:center; box-shadow:0 6px 20px rgba(15,23,42,.25);
+  }
   #toast.on{ opacity:1; transform:translate(-50%, 0); }
 
-  /* ── PC (≥ 980px): 흰 시트 + 회색 바탕 (pet-links와 동일) ── */
-  @media (min-width: 980px){
-    html, body{ background:var(--bg-pc); }
-    .page{ max-width:1120px; margin:18px auto; background:#FFFFFF; border:1px solid var(--line); border-radius:22px; }
-    .hero{ border-radius:22px 22px 0 0; padding:26px 0 22px; }
-    .topbar{ margin-bottom:22px; }
-    .tabs{ top:12px; }
+  /* ══════════ 반응형 ══════════ */
+  @media (max-width: 900px){
+    .hero-card{ grid-template-columns:minmax(0,1fr); gap:18px; padding:24px 22px; }
+    .hs-list{ grid-template-columns:1fr 1fr; }
+    .hs-list li{ padding:8px 10px; }
   }
-
   @media (max-width: 860px){
     .grid2{ grid-template-columns:minmax(0,1fr); }
     .facts{ grid-template-columns:minmax(0,1fr); }
     .prods, .prods.two{ grid-template-columns:minmax(0,1fr); }
+    .prod-media{ aspect-ratio:16 / 7; }
+    .prod-media svg.art{ width:68px; height:68px; }
   }
   @media (max-width: 720px){
     .checklist{ grid-template-columns:1fr; }
+    .tab{ flex-direction:column; gap:1px; padding:6px 3px 5px; }
+    .tab-ico{ width:16px; height:16px; }
+    .tab-ico svg{ width:16px; height:16px; }
+    .tab-txt{ align-items:center; }
+    .tab .ts{ line-height:1.25; }
   }
   @media (max-width: 560px){
+    :root{ --topbar-h:56px; }
     .wrap{ padding:0 14px; }
-    .hero{ padding:18px 0 18px; }
-    .topbar{ margin-bottom:16px; }
-    .card{ padding:15px 14px; border-radius:14px; }
-    .tabs{ top:6px; gap:3px; padding:4px; border-radius:12px; }
-    .tab{ padding:7px 2px 6px; border-radius:8px; }
-    .tab .tn{ font-size:14px; }
-    .tab .ts{ font-size:11px; }
-    .temp-big{ font-size:34px; min-width:96px; }
-    .res-verdict{ font-size:15px; }
-    .read-item{ flex-direction:column; align-items:flex-start; gap:3px; }
+    main{ padding-top:14px; }
+    .topbar-in{ gap:8px; }
+    .back-link{ height:36px; padding:0 12px 0 9px; font-size:13px; }
+    .brand{ gap:7px; }
+    .brand-logo{ width:26px; height:26px; }
+    .brand-name{ font-size:12px; }
+    .brand-tag{ font-size:11px; }
+    .hero-card{ padding:18px 16px; border-radius:18px; margin-bottom:12px; gap:14px; }
+    .hero-eyebrow{ display:none; }
+    .hero-card h1{ margin-bottom:7px; }
+    .lede{ margin-bottom:12px; font-size:13.5px; line-height:1.6; }
+    .hero-tags{ gap:6px; }
+    .hero-tags li{ height:30px; padding:0 10px 0 7px; font-size:12px; gap:5px; }
+    .hero-tags svg{ width:15px; height:15px; }
+    .hero-side{ padding:10px; border-radius:14px; }
+    .hs-title{ display:none; }
+    .hs-list{ gap:6px; }
+    .hs-list li{ padding:6px 8px; gap:7px; border-radius:10px; }
+    .hs-ico{ width:24px; height:24px; border-radius:7px; }
+    .hs-ico svg{ width:14px; height:14px; }
+    .hs-name{ font-size:12px; }
+    .hs-val{ font-size:11px; }
+    .disclosure{ margin-bottom:12px; padding:8px 12px; font-size:12px; align-items:flex-start; }
+    .disclosure svg{ margin-top:2px; }
+    .tabs{ top:calc(var(--topbar-h) + 6px); margin-bottom:14px; }
+    .card{ padding:16px 15px; border-radius:14px; }
+    .result-card{ padding-top:20px; }
+    .grid2{ gap:12px; }
+    .temp-row{ flex-wrap:wrap; gap:8px 14px; }
+    .temp-big{ font-size:46px; min-width:0; }
+    .range-wrap{ flex:1 1 100%; }
+    .num-field input{ height:50px; font-size:22px; }
+    .seg b{ font-size:13.5px; }
+    .seg small{ font-size:12px; }
+    .res-verdict{ font-size:15.5px; }
     .grade .g-lb{ font-size:24px; }
-    .watt-big b{ font-size:40px; }
-    .disclosure{ padding:8px 0; }
+    .grade{ padding:6px 15px 6px 12px; gap:8px; }
+    .watt-big b{ font-size:38px; }
+    .tips{ font-size:13.5px; }
+    .copy-btn{ width:100%; }
+    .read-item{ flex-direction:column; align-items:flex-start; gap:3px; padding:13px 14px; }
+    .danger-inner{ padding:12px 13px; }
+    .card-head{ gap:9px; margin-bottom:12px; }
+    .card-ico{ width:30px; height:30px; }
+    .card-h{ font-size:15.5px; }
+    .foot{ padding:16px 16px; }
+    .foot-links a{ flex:1 1 auto; }
+    .refs{ padding:16px 16px; }
   }
   @media (max-width: 359px){
     .wrap{ padding:0 12px; }
+    .brand-name{ display:none; }
+    .tab .tn{ font-size:13.5px; }
+    .tab .ts{ font-size:10.5px; }
   }
   @media (prefers-reduced-motion: reduce){
     *{ transition:none !important; scroll-behavior:auto !important; }
@@ -316,41 +594,51 @@
 </head>
 <body>
 
-<div class="page">
-
-<header class="hero">
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back-link" href="pet-links.html?src=winter-check" aria-label="펫살림노트 링크 허브로 돌아가기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-        <span>링크 허브로 돌아가기</span>
-      </a>
-      <span class="brand">펫살림노트 · 특수동물 겨울 안전 도구</span>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="back-link" href="pet-links.html?src=winter-check" aria-label="펫살림노트 링크 허브로 돌아가기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span>링크 허브</span>
+    </a>
+    <div class="brand" aria-label="펫살림노트 · 특수동물 겨울 도구">
+      <img class="brand-logo" src="assets/petsalimnote-logo-lux-c.png" alt="" width="28" height="28">
+      <span class="brand-txt"><span class="brand-name">펫살림노트</span><span class="brand-tag">특수동물 겨울 도구</span></span>
     </div>
-    <h1>특수동물 겨울 안전·히터 계산기</h1>
-    <p class="lede">동물을 고르고 <strong>지금 방·물 온도</strong>와 <strong>어항 물 용량</strong>만 넣어 보세요. 오늘 밤 <strong>안전 등급</strong>과 적정 히터 출력, 먼저 할 일을 바로 알려드립니다. 로그인 없이, 입력한 숫자는 이 기기 안에서만 계산됩니다.</p>
-    <ul class="hero-tags" aria-label="지원 동물">
-      <li class="ht-hamster">햄스터 · 소동물</li>
-      <li class="ht-fish">관상어 · 어항</li>
-      <li class="ht-bird">앵무새 · 조류</li>
-      <li class="ht-reptile">파충류 · UVB 체크</li>
-    </ul>
   </div>
 </header>
 
-<div class="notice-bar">
-  <div class="wrap">
-    <p class="disclosure" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </div>
-</div>
-
 <main class="wrap">
 
+  <section class="hero-card" aria-labelledby="pageTitle">
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><i aria-hidden="true"></i>오늘 밤 안전 등급 · 적정 히터 출력</p>
+      <h1 id="pageTitle">특수동물 겨울 <br>안전·히터 계산기</h1>
+      <p class="lede">동물을 고르고 <strong>지금 방·물 온도</strong>와 <strong>어항 물 용량</strong>만 넣어 보세요. 오늘 밤 <strong>안전 등급</strong>과 적정 히터 출력, 먼저 할 일을 바로 알려드립니다. 로그인 없이, 입력한 숫자는 이 기기 안에서만 계산됩니다.</p>
+      <ul class="hero-tags" aria-label="지원 동물">
+        <li class="ht-hamster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.6" r="6.4"/><circle cx="6.4" cy="8.9" r="2.2"/><circle cx="17.6" cy="8.9" r="2.2"/><circle cx="9.8" cy="12.8" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.8" r=".9" fill="currentColor" stroke="none"/><path d="M12 14.8v1.5"/><path d="M10.6 17.7c.4.5.9.7 1.4.7s1-.2 1.4-.7"/></svg><span>햄스터 · 소동물</span></li>
+        <li class="ht-fish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 12c2-3.3 4.6-5 7.8-5 2.7 0 4.9 1.7 6.5 5-1.6 3.3-3.8 5-6.5 5-3.2 0-5.8-1.7-7.8-5Z"/><path d="M6.2 12 2.6 8.8v6.4L6.2 12Z"/><circle cx="16.2" cy="11" r=".85" fill="currentColor" stroke="none"/></svg><span>관상어 · 어항</span></li>
+        <li class="ht-bird"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="7.4" r="2.7"/><path d="M17.6 7.1 20.8 8l-3 1.4"/><path d="M12.9 9.9c-2.5.4-4.3 2-5 4.3-.5 1.6-1.7 2.8-3.5 3.5 1.9.6 3.6.3 5-.6"/><path d="M12.9 9.9c2 .3 3.2 1.9 3.4 4.5.1 1.5-.4 2.8-1.4 3.8-1 1-2.5 1.3-4.2.9"/><path d="M9.4 14.2 4.6 18.6"/><path d="M10.9 18.9v2.3M10.9 21.2l-1.4 1.2M10.9 21.2l1.4 1.2"/></svg><span>앵무새 · 조류</span></li>
+        <li class="ht-reptile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.4c1.5 0 2.7 1.2 2.7 2.8v1.3c1.7.4 3 1.8 3.3 3.8l2.4-1.3c.4-.2.9 0 1 .5l.2 1.6c.1.5-.3.9-.8.9l-2.7.2v1.4l2.7.2c.5 0 .9.4.8.9l-.2 1.6c-.1.5-.6.7-1 .5l-2.4-1.3c-.4 2.1-1.8 3.6-3.6 4.1.2 1.9 1.1 3.2 2.8 4.1.5.2.3 1-.3.9-1.9-.2-3.3-1.1-4.1-2.7h-1.6c-.8 1.6-2.2 2.5-4.1 2.7-.6.1-.8-.7-.3-.9 1.7-.9 2.6-2.2 2.8-4.1-1.8-.5-3.2-2-3.6-4.1L4.6 17.6c-.4.2-.9 0-1-.5l-.2-1.6c-.1-.5.3-.9.8-.9l2.7-.2v-1.4l-2.7-.2c-.5 0-.9-.4-.8-.9l.2-1.6c.1-.5.6-.7 1-.5l2.4 1.3c.3-2 1.6-3.4 3.3-3.8V5.2c0-1.6 1.2-2.8 2.7-2.8Z"/><circle cx="13.5" cy="5.7" r=".7" fill="currentColor" stroke="none"/></svg><span>파충류 · UVB 체크</span></li>
+      </ul>
+    </div>
+    <aside class="hero-side" aria-label="동물별 핵심 기준 요약">
+      <p class="hs-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>한눈에 보는 4종 기준</p>
+      <ul class="hs-list">
+        <li><span class="hs-ico ham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.6" r="6.4"/><circle cx="6.4" cy="8.9" r="2.2"/><circle cx="17.6" cy="8.9" r="2.2"/><circle cx="9.8" cy="12.8" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.8" r=".9" fill="currentColor" stroke="none"/><path d="M12 14.8v1.5"/><path d="M10.6 17.7c.4.5.9.7 1.4.7s1-.2 1.4-.7"/></svg></span><span class="hs-txt"><span class="hs-name">햄스터</span><span class="hs-val">권장 18~21℃</span></span></li>
+        <li><span class="hs-ico fish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 12c2-3.3 4.6-5 7.8-5 2.7 0 4.9 1.7 6.5 5-1.6 3.3-3.8 5-6.5 5-3.2 0-5.8-1.7-7.8-5Z"/><path d="M6.2 12 2.6 8.8v6.4L6.2 12Z"/><circle cx="16.2" cy="11" r=".85" fill="currentColor" stroke="none"/></svg></span><span class="hs-txt"><span class="hs-name">관상어</span><span class="hs-val">히터 0.7~1.3W/L</span></span></li>
+        <li><span class="hs-ico bird"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="7.4" r="2.7"/><path d="M17.6 7.1 20.8 8l-3 1.4"/><path d="M12.9 9.9c-2.5.4-4.3 2-5 4.3-.5 1.6-1.7 2.8-3.5 3.5 1.9.6 3.6.3 5-.6"/><path d="M12.9 9.9c2 .3 3.2 1.9 3.4 4.5.1 1.5-.4 2.8-1.4 3.8-1 1-2.5 1.3-4.2.9"/><path d="M9.4 14.2 4.6 18.6"/><path d="M10.9 18.9v2.3M10.9 21.2l-1.4 1.2M10.9 21.2l1.4 1.2"/></svg></span><span class="hs-txt"><span class="hs-name">앵무새</span><span class="hs-val">성조 20~25℃</span></span></li>
+        <li><span class="hs-ico reptile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.4c1.5 0 2.7 1.2 2.7 2.8v1.3c1.7.4 3 1.8 3.3 3.8l2.4-1.3c.4-.2.9 0 1 .5l.2 1.6c.1.5-.3.9-.8.9l-2.7.2v1.4l2.7.2c.5 0 .9.4.8.9l-.2 1.6c-.1.5-.6.7-1 .5l-2.4-1.3c-.4 2.1-1.8 3.6-3.6 4.1.2 1.9 1.1 3.2 2.8 4.1.5.2.3 1-.3.9-1.9-.2-3.3-1.1-4.1-2.7h-1.6c-.8 1.6-2.2 2.5-4.1 2.7-.6.1-.8-.7-.3-.9 1.7-.9 2.6-2.2 2.8-4.1-1.8-.5-3.2-2-3.6-4.1L4.6 17.6c-.4.2-.9 0-1-.5l-.2-1.6c-.1-.5.3-.9.8-.9l2.7-.2v-1.4l-2.7-.2c-.5 0-.9-.4-.8-.9l.2-1.6c.1-.5.6-.7 1-.5l2.4 1.3c.3-2 1.6-3.4 3.3-3.8V5.2c0-1.6 1.2-2.8 2.7-2.8Z"/><circle cx="13.5" cy="5.7" r=".7" fill="currentColor" stroke="none"/></svg></span><span class="hs-txt"><span class="hs-name">파충류</span><span class="hs-val">UVB 23~30cm</span></span></li>
+      </ul>
+    </aside>
+  </section>
+
+  <p class="disclosure" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg><span>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></p>
+
   <div class="tabs" role="tablist" aria-label="동물 선택">
-    <button type="button" class="tab on" role="tab" id="tab-hamster" aria-selected="true" aria-controls="panel-hamster" data-animal="hamster" tabindex="0"><span class="tn">햄스터</span><span class="ts">소동물</span></button>
-    <button type="button" class="tab" role="tab" id="tab-fish" aria-selected="false" aria-controls="panel-fish" data-animal="fish" tabindex="-1"><span class="tn">관상어</span><span class="ts">어항</span></button>
-    <button type="button" class="tab" role="tab" id="tab-bird" aria-selected="false" aria-controls="panel-bird" data-animal="bird" tabindex="-1"><span class="tn">앵무새</span><span class="ts">조류</span></button>
-    <button type="button" class="tab" role="tab" id="tab-reptile" aria-selected="false" aria-controls="panel-reptile" data-animal="reptile" tabindex="-1"><span class="tn">파충류</span><span class="ts">UVB 체크</span></button>
+    <button type="button" class="tab on" role="tab" id="tab-hamster" aria-selected="true" aria-controls="panel-hamster" data-animal="hamster" tabindex="0"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.6" r="6.4"/><circle cx="6.4" cy="8.9" r="2.2"/><circle cx="17.6" cy="8.9" r="2.2"/><circle cx="9.8" cy="12.8" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="12.8" r=".9" fill="currentColor" stroke="none"/><path d="M12 14.8v1.5"/><path d="M10.6 17.7c.4.5.9.7 1.4.7s1-.2 1.4-.7"/></svg></span><span class="tab-txt"><span class="tn">햄스터</span><span class="ts">소동물</span></span></button>
+    <button type="button" class="tab" role="tab" id="tab-fish" aria-selected="false" aria-controls="panel-fish" data-animal="fish" tabindex="-1"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 12c2-3.3 4.6-5 7.8-5 2.7 0 4.9 1.7 6.5 5-1.6 3.3-3.8 5-6.5 5-3.2 0-5.8-1.7-7.8-5Z"/><path d="M6.2 12 2.6 8.8v6.4L6.2 12Z"/><circle cx="16.2" cy="11" r=".85" fill="currentColor" stroke="none"/></svg></span><span class="tab-txt"><span class="tn">관상어</span><span class="ts">어항</span></span></button>
+    <button type="button" class="tab" role="tab" id="tab-bird" aria-selected="false" aria-controls="panel-bird" data-animal="bird" tabindex="-1"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="7.4" r="2.7"/><path d="M17.6 7.1 20.8 8l-3 1.4"/><path d="M12.9 9.9c-2.5.4-4.3 2-5 4.3-.5 1.6-1.7 2.8-3.5 3.5 1.9.6 3.6.3 5-.6"/><path d="M12.9 9.9c2 .3 3.2 1.9 3.4 4.5.1 1.5-.4 2.8-1.4 3.8-1 1-2.5 1.3-4.2.9"/><path d="M9.4 14.2 4.6 18.6"/><path d="M10.9 18.9v2.3M10.9 21.2l-1.4 1.2M10.9 21.2l1.4 1.2"/></svg></span><span class="tab-txt"><span class="tn">앵무새</span><span class="ts">조류</span></span></button>
+    <button type="button" class="tab" role="tab" id="tab-reptile" aria-selected="false" aria-controls="panel-reptile" data-animal="reptile" tabindex="-1"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 2.4c1.5 0 2.7 1.2 2.7 2.8v1.3c1.7.4 3 1.8 3.3 3.8l2.4-1.3c.4-.2.9 0 1 .5l.2 1.6c.1.5-.3.9-.8.9l-2.7.2v1.4l2.7.2c.5 0 .9.4.8.9l-.2 1.6c-.1.5-.6.7-1 .5l-2.4-1.3c-.4 2.1-1.8 3.6-3.6 4.1.2 1.9 1.1 3.2 2.8 4.1.5.2.3 1-.3.9-1.9-.2-3.3-1.1-4.1-2.7h-1.6c-.8 1.6-2.2 2.5-4.1 2.7-.6.1-.8-.7-.3-.9 1.7-.9 2.6-2.2 2.8-4.1-1.8-.5-3.2-2-3.6-4.1L4.6 17.6c-.4.2-.9 0-1-.5l-.2-1.6c-.1-.5.3-.9.8-.9l2.7-.2v-1.4l-2.7-.2c-.5 0-.9-.4-.8-.9l.2-1.6c.1-.5.6-.7 1-.5l2.4 1.3c.3-2 1.6-3.4 3.3-3.8V5.2c0-1.6 1.2-2.8 2.7-2.8Z"/><circle cx="13.5" cy="5.7" r=".7" fill="currentColor" stroke="none"/></svg></span><span class="tab-txt"><span class="tn">파충류</span><span class="ts">UVB 체크</span></span></button>
   </div>
 
   <!-- ══════════ 1. 햄스터 ══════════ -->
@@ -361,44 +649,59 @@
     </div>
 
     <div class="grid2">
-      <div class="card">
-        <p class="step-k">1 · 지금 방 온도</p>
-        <div class="temp-row">
-          <output class="temp-big" id="hamOut" for="hamT">20℃</output>
-          <div class="range-wrap">
-            <input type="range" id="hamT" min="0" max="32" step="1" value="20" aria-label="햄스터 방 온도(섭씨)">
-            <div class="range-scale"><span>0℃</span><span>18~21℃ 권장</span><span>32℃</span></div>
+      <div class="card input-card">
+        <div class="step">
+          <div class="step-head"><span class="step-badge">01</span><h3 class="step-title">지금 방 온도</h3><span class="step-note">0~32℃</span></div>
+          <div class="temp-row">
+            <output class="temp-big" id="hamOut" for="hamT">20℃</output>
+            <div class="range-wrap">
+              <input type="range" id="hamT" min="0" max="32" step="1" value="20" aria-label="햄스터 방 온도(섭씨)">
+              <div class="range-scale"><span>0℃</span><span>18~21℃ 권장</span><span>32℃</span></div>
+            </div>
           </div>
+          <ul class="zone-legend" aria-label="온도 구간 색 안내">
+            <li><i class="z-safe" aria-hidden="true"></i>안전 18~21℃</li>
+            <li><i class="z-warn" aria-hidden="true"></i>주의 10~18℃ · 21~25℃</li>
+            <li><i class="z-danger" aria-hidden="true"></i>위험 10℃ 이하 · 25℃ 이상</li>
+          </ul>
+          <div class="presets" aria-label="자주 쓰는 온도">
+            <button type="button" class="preset" data-target="hamT" data-val="8">8℃ (위험 예시)</button>
+            <button type="button" class="preset" data-target="hamT" data-val="14">14℃</button>
+            <button type="button" class="preset" data-target="hamT" data-val="19">19℃</button>
+            <button type="button" class="preset" data-target="hamT" data-val="22">22℃</button>
+            <button type="button" class="preset" data-target="hamT" data-val="26">26℃</button>
+          </div>
+          <p class="input-hint">온도계 위치가 애매하면 <b>케이지 안 높이</b>에 두세요. 바닥·외벽 근처는 실제보다 낮게 나와요.</p>
         </div>
-        <div class="presets" aria-label="자주 쓰는 온도">
-          <button type="button" class="preset" data-target="hamT" data-val="8">8℃ (위험 예시)</button>
-          <button type="button" class="preset" data-target="hamT" data-val="14">14℃</button>
-          <button type="button" class="preset" data-target="hamT" data-val="19">19℃</button>
-          <button type="button" class="preset" data-target="hamT" data-val="22">22℃</button>
-          <button type="button" class="preset" data-target="hamT" data-val="26">26℃</button>
-        </div>
-        <p class="input-hint">온도계 위치가 애매하면 <b>케이지 안 높이</b>에 두세요. 바닥·외벽 근처는 실제보다 낮게 나와요.</p>
       </div>
 
-      <div class="card" aria-live="polite">
+      <div class="card result-card st-safe" aria-live="polite">
         <p class="res-k">오늘 밤 안전 등급</p>
         <div class="grade g-safe" id="hamGrade"><span class="g-dot" aria-hidden="true"></span><span class="g-lb">안전</span></div>
         <p class="res-verdict" id="hamVerdict">방 온도 20℃ · 권장 18~21℃ 안</p>
         <p class="res-tag" id="hamTag">오늘 밤은 권장 온도 안이에요. 체크리스트만 마저 확인하세요.</p>
-        <div class="keyfact"><span class="kf-k">권장</span><span class="kf-v">18~21℃</span><span class="kf-k">20℃ 아래 주의 · 10℃ 이하 위험</span></div>
-        <p class="tips-h">지금 먼저 할 일</p>
-        <ol class="tips" id="hamTips"></ol>
-        <button type="button" class="copy-btn" id="hamCopy">결과 복사</button>
+        <div class="keyfact"><span class="kf-main"><span class="kf-k">권장</span><span class="kf-v">18~21℃</span></span><span class="kf-sub">20℃ 아래 주의 · 10℃ 이하 위험</span></div>
+        <div class="tips-box">
+          <p class="tips-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.2h5.4L10.8 21l7.7-10.2h-5.4L13 3Z"/></svg>지금 먼저 할 일</p>
+          <ol class="tips" id="hamTips"></ol>
+        </div>
+        <button type="button" class="copy-btn" id="hamCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.8A2.3 2.3 0 0 0 13.2 4.5H6.8A2.3 2.3 0 0 0 4.5 6.8v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></svg>결과 복사</button>
       </div>
     </div>
 
     <div class="danger-box" role="note">
-      <p class="danger-h">응급 신호가 보이면, 계산보다 병원 먼저</p>
-      <p>몸이 차갑게 굳어 움직이지 않거나 숨이 약하고 수염 반응이 없으면, 오래 지켜보지 말고 <b>특수동물 진료가 가능한 동물병원에 먼저 연락</b>하세요. 옮기는 동안에는 손으로 감싸 천천히 체온을 올리고, 뜨거운 핫팩·드라이어는 직접 닿게 하지 마세요.</p>
+      <div class="danger-inner">
+        <p class="danger-h"><span class="danger-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 3.6 19h16.8L12 4.2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>응급 신호가 보이면, 계산보다 병원 먼저</p>
+        <p>몸이 차갑게 굳어 움직이지 않거나 숨이 약하고 수염 반응이 없으면, 오래 지켜보지 말고 <b>특수동물 진료가 가능한 동물병원에 먼저 연락</b>하세요. 옮기는 동안에는 손으로 감싸 천천히 체온을 올리고, 뜨거운 핫팩·드라이어는 직접 닿게 하지 마세요.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3 class="card-h">오늘 밤 체크리스트</h3>
+    <div class="card check-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.2 12.2 2.6 2.6 5-5.2"/></svg></span>
+        <h3 class="card-h">오늘 밤 체크리스트</h3>
+        <span class="card-sub">6가지</span>
+      </div>
       <ul class="checklist" id="hamCheck">
         <li><label><input type="checkbox"><span>온도계는 케이지 바닥이 아니라 <b>높이 있는 자리</b>에 두고 아침·밤 확인</span></label></li>
         <li><label><input type="checkbox"><span>케이지가 외벽·창문 틈·차가운 바닥에 닿지 않게</span></label></li>
@@ -409,43 +712,64 @@
       </ul>
     </div>
 
-    <div class="card stack" style="margin-top:14px">
-      <div>
+    <div class="card prods-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></span>
         <h3 class="card-h">함께 준비하면 좋은 용품</h3>
-        <div class="prods">
-          <article class="prod">
+        <span class="card-sub">추천 3</span>
+      </div>
+      <div class="prods">
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">세라믹 은신처</span>
+            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 34c0-9.4 6.7-17 15-17s15 7.6 15 17H9Z"/><path d="M18.5 34v-5.5a5.5 5.5 0 0 1 11 0V34"/><path d="M5 37.5h38"/><path d="M14.5 20.2c1.5-2.2 3.6-3.9 6-4.7"/></svg>
+          </div>
+          <div class="prod-body">
             <p class="prod-name">랜보어 햄스터 그루터기 세라믹 은신처 대</p>
             <p class="prod-opt">대 · 우드 · 1개</p>
             <p class="prod-desc">은신처 안쪽 냉기를 줄여 주는 세라믹 돌. 베딩과 함께 두면 잠자리가 더 아늑해요.</p>
-            <a class="prod-cta" href="https://link.coupang.com/a/jOiz0hIvw5" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_hamster_hideout">세라믹 은신처 보기 →</a>
-          </article>
-          <article class="prod">
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jOiz0hIvw5" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_hamster_hideout">세라믹 은신처 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">세라믹 히팅램프</span>
+            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5h10v6H19z"/><path d="M19 11c-7 2.5-11 8-11 18h32c0-10-4-15.5-11-18"/><path d="M18.5 29a5.5 5.5 0 0 0 11 0"/><path d="M24 38v3M15 37l-1.8 2.6M33 37l1.8 2.6"/></svg>
+          </div>
+          <div class="prod-body">
             <p class="prod-name">노모이펫 파충류 세라믹 히팅램프 플랫 25W ND-01</p>
             <p class="prod-opt">25W · 블랙 · 2개</p>
             <p class="prod-desc">빛이 없는 세라믹 발열 램프. 온도조절기와 함께 케이지 밖에 설치하세요.</p>
-            <a class="prod-cta" href="https://link.coupang.com/a/jOiCjPRCwK" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_hamster_lamp">세라믹 히팅램프 보기 →</a>
-          </article>
-          <article class="prod">
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jOiCjPRCwK" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_hamster_lamp">세라믹 히팅램프 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">아스펜 베딩</span>
+            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17c5.5-4 11.5-4 17 0s11.5 4 17 0"/><path d="M7 25c5.5-4 11.5-4 17 0s11.5 4 17 0"/><path d="M7 33c5.5-4 11.5-4 17 0s11.5 4 17 0"/><path d="M11 40h26"/><path d="M15 10.5l2-2.5M33 10.5l-1.8-2.5M24 9V6"/></svg>
+          </div>
+          <div class="prod-body">
             <p class="prod-name">밀라모어 소프트 아스펜 베딩</p>
             <p class="prod-opt">10kg · 1개</p>
             <p class="prod-desc">먼지가 적은 아스펜 베딩. 은신처 안에 두껍게 깔아 체온을 지켜 줘요.</p>
-            <a class="prod-cta" href="https://link.coupang.com/a/jOiEc7E3aK" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_hamster_bedding">아스펜 베딩 보기 →</a>
-          </article>
-        </div>
-        <p class="safety-line">히팅램프·온열매트는 <b>온도조절기</b>와 함께 쓰고, <b>케이지 밖</b>·아이가 <b>닿지 않게</b> 설치하세요. 베딩은 젖은 부분만 매일 덜어내고 보충해 주세요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jOiEc7E3aK" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_hamster_bedding">아스펜 베딩 보기 →</a></div>
+        </article>
       </div>
+      <p class="safety-line">히팅램프·온열매트는 <b>온도조절기</b>와 함께 쓰고, <b>케이지 밖</b>·아이가 <b>닿지 않게</b> 설치하세요. 베딩은 젖은 부분만 매일 덜어내고 보충해 주세요.</p>
     </div>
 
-    <div class="card stack" style="margin-top:14px">
-      <div>
+    <div class="card read-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A2.5 2.5 0 0 1 5 20.5Z"/></svg></span>
         <h3 class="card-h">더 자세히 읽기 · 펫살림노트</h3>
-        <!-- 12/28 09:55 공개 확인 — 11호 실 URL 연결 (햄스터 가짜 동면) -->
-        <a class="read-item" href="https://sseolpick.tistory.com/entry/햄스터-가짜-동면-구분" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/햄스터-가짜-동면-구분">
-          <b>햄스터가 아침에 차갑고 움직이지 않을 때, 가짜 동면인지 구분하는 것부터</b>
-          <span>펫살림노트에서 읽기 →</span>
-        </a>
-        <a class="home-btn" href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
       </div>
+      <!-- 12/28 09:55 공개 확인 — 11호 실 URL 연결 (햄스터 가짜 동면) -->
+      <a class="read-item" href="https://sseolpick.tistory.com/entry/햄스터-가짜-동면-구분" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/햄스터-가짜-동면-구분">
+        <b>햄스터가 아침에 차갑고 움직이지 않을 때, 가짜 동면인지 구분하는 것부터</b>
+        <span>펫살림노트에서 읽기 →</span>
+      </a>
+      <a class="home-btn" href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
     </div>
   </section>
 
@@ -457,58 +781,79 @@
     </div>
 
     <div class="grid2">
-      <div class="card">
-        <p class="step-k">1 · 어종 선택</p>
-        <div class="seg-wrap" role="group" aria-label="어종 선택">
-          <button type="button" class="seg on" data-fish="guppy" aria-pressed="true"><b>구피</b><small>권장 22~28℃</small></button>
-          <button type="button" class="seg" data-fish="betta" aria-pressed="false"><b>베타</b><small>권장 24~26℃</small></button>
-        </div>
-
-        <p class="sub-label">2 · 어항 물 용량(L)</p>
-        <div class="num-row">
-          <label for="fishL">물 용량</label>
-          <span class="num-field"><input type="number" id="fishL" min="3" max="300" step="1" value="40" inputmode="numeric" aria-label="어항 물 용량 리터"> <span>L</span></span>
-        </div>
-        <div class="presets" aria-label="용량 빠른 선택">
-          <button type="button" class="preset" data-target="fishL" data-val="20">20L</button>
-          <button type="button" class="preset" data-target="fishL" data-val="40">40L</button>
-          <button type="button" class="preset" data-target="fishL" data-val="60">60L</button>
-          <button type="button" class="preset" data-target="fishL" data-val="100">100L</button>
-        </div>
-
-        <p class="sub-label">3 · 지금 물온도</p>
-        <div class="temp-row">
-          <output class="temp-big" id="fishTOut" for="fishT">24℃</output>
-          <div class="range-wrap">
-            <input type="range" id="fishT" min="10" max="34" step="0.5" value="24" aria-label="어항 지금 물온도(섭씨)">
-            <div class="range-scale"><span>10℃</span><span>34℃</span></div>
+      <div class="card input-card">
+        <div class="step">
+          <div class="step-head"><span class="step-badge">01</span><h3 class="step-title">어종 선택</h3></div>
+          <div class="seg-wrap" role="group" aria-label="어종 선택">
+            <button type="button" class="seg on" data-fish="guppy" aria-pressed="true"><b>구피</b><small>권장 22~28℃</small></button>
+            <button type="button" class="seg" data-fish="betta" aria-pressed="false"><b>베타</b><small>권장 24~26℃</small></button>
           </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">02</span><h3 class="step-title">어항 물 용량</h3><span class="step-note">3~300L</span></div>
+          <div class="num-row">
+            <label for="fishL">물 용량</label>
+            <span class="num-field"><input type="number" id="fishL" min="3" max="300" step="1" value="40" inputmode="numeric" aria-label="어항 물 용량 리터"> <span>L</span></span>
+          </div>
+          <div class="presets" aria-label="용량 빠른 선택">
+            <button type="button" class="preset" data-target="fishL" data-val="20">20L</button>
+            <button type="button" class="preset" data-target="fishL" data-val="40">40L</button>
+            <button type="button" class="preset" data-target="fishL" data-val="60">60L</button>
+            <button type="button" class="preset" data-target="fishL" data-val="100">100L</button>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">03</span><h3 class="step-title">지금 물온도</h3><span class="step-note">10~34℃</span></div>
+          <div class="temp-row">
+            <output class="temp-big" id="fishTOut" for="fishT">24℃</output>
+            <div class="range-wrap">
+              <input type="range" id="fishT" min="10" max="34" step="0.5" value="24" aria-label="어항 지금 물온도(섭씨)">
+              <div class="range-scale"><span>10℃</span><span>34℃</span></div>
+            </div>
+          </div>
+          <ul class="zone-legend" aria-label="수온 구간 색 안내">
+            <li><i class="z-safe" aria-hidden="true"></i><span id="fishLgSafe">안전 22~28℃</span></li>
+            <li><i class="z-warn" aria-hidden="true"></i><span id="fishLgWarn">주의 18~22℃ · 28~30℃</span></li>
+            <li><i class="z-danger" aria-hidden="true"></i><span id="fishLgDanger">위험 18℃ 미만 · 30℃ 초과</span></li>
+          </ul>
         </div>
         <p class="input-hint">수위가 낮으면 실제 물 양이 표시 용량보다 적어서, 밤새 온도가 더 빨리 떨어져요.</p>
       </div>
 
-      <div class="card" aria-live="polite">
+      <div class="card result-card st-safe" aria-live="polite">
         <p class="res-k">적정 히터 출력</p>
-        <p class="watt-big"><b id="fishWatt">50W</b><span id="fishWattSub">물 40L × 0.7~1.3W/L = 28~52W</span></p>
-        <p class="note-line" id="fishNote" hidden></p>
-        <p class="res-k" style="margin-top:8px">오늘 밤 안전 등급</p>
+        <div class="watt-box">
+          <p class="watt-big"><b id="fishWatt">50W</b><span id="fishWattSub">물 40L × 0.7~1.3W/L = 28~52W</span></p>
+          <p class="note-line" id="fishNote" hidden></p>
+        </div>
+        <p class="res-k">오늘 밤 안전 등급</p>
         <div class="grade g-safe" id="fishGrade"><span class="g-dot" aria-hidden="true"></span><span class="g-lb">안전</span></div>
         <p class="res-verdict" id="fishVerdict">물온도 24℃ · 구피 권장 22~28℃ 안</p>
         <p class="res-tag" id="fishTag"></p>
-        <p class="tips-h">지금 먼저 할 일</p>
-        <ol class="tips" id="fishTips"></ol>
+        <div class="tips-box">
+          <p class="tips-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.2h5.4L10.8 21l7.7-10.2h-5.4L13 3Z"/></svg>지금 먼저 할 일</p>
+          <ol class="tips" id="fishTips"></ol>
+        </div>
         <p class="std-line">표준 제품 기준: 20L 25W · 40L 50W · 60L 75W · 100L 100W</p>
-        <button type="button" class="copy-btn" id="fishCopy">결과 복사</button>
+        <button type="button" class="copy-btn" id="fishCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.8A2.3 2.3 0 0 0 13.2 4.5H6.8A2.3 2.3 0 0 0 4.5 6.8v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></svg>결과 복사</button>
       </div>
     </div>
 
     <div class="danger-box" role="note">
-      <p class="danger-h">응급 신호가 보이면, 계산보다 병원 먼저</p>
-      <p>물고기가 바닥에 가라앉아 움직이지 않거나 수면에서 숨을 헐떡이면, 물을 전부 갈지 말고 수온계부터 확인하세요. 급격한 가열·급격한 환수는 독이 되니, <b>1℃씩 천천히</b> 맞추면서 <b>물고기 진료가 가능한 동물병원이나 아쿠아 전문점에 먼저 상담</b>하세요.</p>
+      <div class="danger-inner">
+        <p class="danger-h"><span class="danger-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 3.6 19h16.8L12 4.2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>응급 신호가 보이면, 계산보다 병원 먼저</p>
+        <p>물고기가 바닥에 가라앉아 움직이지 않거나 수면에서 숨을 헐떡이면, 물을 전부 갈지 말고 수온계부터 확인하세요. 급격한 가열·급격한 환수는 독이 되니, <b>1℃씩 천천히</b> 맞추면서 <b>물고기 진료가 가능한 동물병원이나 아쿠아 전문점에 먼저 상담</b>하세요.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3 class="card-h">오늘 밤 체크리스트</h3>
+    <div class="card check-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.2 12.2 2.6 2.6 5-5.2"/></svg></span>
+        <h3 class="card-h">오늘 밤 체크리스트</h3>
+        <span class="card-sub">6가지</span>
+      </div>
       <ul class="checklist" id="fishCheck">
         <li><label><input type="checkbox"><span><b>환수 전 히터 전원 먼저 끄기</b> (10~15분 식힌 뒤 꺼내기)</span></label></li>
         <li><label><input type="checkbox"><span>히터는 물에 충분히 잠긴 상태에서만 전원 켜기 (물 밖 전원 금지)</span></label></li>
@@ -519,43 +864,64 @@
       </ul>
     </div>
 
-    <div class="card stack" style="margin-top:14px">
-      <div>
+    <div class="card prods-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></span>
         <h3 class="card-h">함께 준비하면 좋은 용품</h3>
-        <div class="prods">
-          <article class="prod">
+        <span class="card-sub">추천 3</span>
+      </div>
+      <div class="prods">
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">스마트 히터</span>
+            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="8" width="12" height="29" rx="6"/><circle cx="24" cy="15.5" r="2.4"/><path d="M18 24h12M18 30h12"/><circle cx="13.5" cy="20" r="1.3"/><circle cx="35" cy="17" r="1.1"/><circle cx="34.5" cy="26" r="1.5"/><path d="M8 41c3.2-2.2 6.4-2.2 9.6 0s6.4 2.2 9.6 0 6.4-2.2 9.6 0" opacity=".75"/></svg>
+          </div>
+          <div class="prod-body">
             <p class="prod-name">페이토 온도조절 가능한 안깨지는 스마트 미니 어항 히터 25W PK-SL H Series</p>
             <p class="prod-opt">25W · 1개</p>
             <p class="prod-desc">온도조절(서모스탯)이 되는 25W 스마트 미니 히터. 계산값 25W에 맞는 20~30L 어항에 좋아요.</p>
-            <a class="prod-cta" href="https://link.coupang.com/a/jOiGbDyRVc" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_fish_heater_smart">온도조절 히터 보기 →</a>
-          </article>
-          <article class="prod">
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jOiGbDyRVc" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_fish_heater_smart">온도조절 히터 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">고정형 히터</span>
+            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="10" width="8" height="27" rx="4"/><path d="M20 20h8M20 28h8"/><rect x="14" y="13" width="20" height="21" rx="5" stroke-dasharray="3 3.5"/><path d="M17 41.5h14"/></svg>
+          </div>
+          <div class="prod-body">
             <p class="prod-name">모비딕 방수 미니 고정 히터 KH-25W + 안전캡 세트</p>
             <p class="prod-opt">25W 고정형 · 안전캡 포함 · 2세트</p>
             <p class="prod-desc">정해진 온도로만 켜지는 25W 고정형에, 물고기가 닿지 않게 막아 주는 안전캡이 함께 있는 세트예요.</p>
-            <a class="prod-cta" href="https://link.coupang.com/a/jOiIeznBbU" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_fish_heater_fixed">고정형 히터+안전캡 보기 →</a>
-          </article>
-          <article class="prod">
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jOiIeznBbU" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_fish_heater_fixed">고정형 히터+안전캡 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">디지털 온도계</span>
+            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="8" width="26" height="32" rx="6"/><rect x="16" y="14" width="16" height="10" rx="2"/><path d="M19 19h10"/><circle cx="22" cy="31.5" r="3"/><path d="M27.5 31.5h4.5"/></svg>
+          </div>
+          <div class="prod-body">
             <p class="prod-name">아쿠아비 수족관 디지털 부착형 온도계 TPM-10</p>
             <p class="prod-opt">화이트 · 1개</p>
             <p class="prod-desc">히터 표시등만 믿지 말고, 실제 수온을 따로 재는 디지털 부착형 온도계.</p>
-            <a class="prod-cta" href="https://link.coupang.com/a/jOiKg4SM1Y" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_fish_thermo">디지털 온도계 보기 →</a>
-          </article>
-        </div>
-        <p class="safety-line">히터는 <b>물에 잠긴 상태에서만</b> 전원을 켜고, 환수 전에는 전원을 먼저 끄세요. 전선은 <b>드립 루프</b>로 정리해 물이 타고 흐르지 않게 하세요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jOiKg4SM1Y" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_fish_thermo">디지털 온도계 보기 →</a></div>
+        </article>
       </div>
+      <p class="safety-line">히터는 <b>물에 잠긴 상태에서만</b> 전원을 켜고, 환수 전에는 전원을 먼저 끄세요. 전선은 <b>드립 루프</b>로 정리해 물이 타고 흐르지 않게 하세요.</p>
     </div>
 
-    <div class="card stack" style="margin-top:14px">
-      <div>
+    <div class="card read-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A2.5 2.5 0 0 1 5 20.5Z"/></svg></span>
         <h3 class="card-h">더 자세히 읽기 · 펫살림노트</h3>
-        <!-- 12/28 14:25 공개 확인 — 12호 실 URL 연결 (겨울 어항 히터 25W) -->
-        <a class="read-item" href="https://sseolpick.tistory.com/entry/겨울-어항-히터-25w-온도" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/겨울-어항-히터-25w-온도">
-          <b>겨울 어항, 히터 25W면 몇 리터까지? 물온도가 밤새 떨어질 때 먼저 보는 것</b>
-          <span>펫살림노트에서 읽기 →</span>
-        </a>
-        <a class="home-btn" href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
       </div>
+      <!-- 12/28 14:25 공개 확인 — 12호 실 URL 연결 (겨울 어항 히터 25W) -->
+      <a class="read-item" href="https://sseolpick.tistory.com/entry/겨울-어항-히터-25w-온도" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/겨울-어항-히터-25w-온도">
+        <b>겨울 어항, 히터 25W면 몇 리터까지? 물온도가 밤새 떨어질 때 먼저 보는 것</b>
+        <span>펫살림노트에서 읽기 →</span>
+      </a>
+      <a class="home-btn" href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
     </div>
   </section>
 
@@ -567,40 +933,51 @@
     </div>
 
     <div class="grid2">
-      <div class="card">
-        <p class="step-k">1 · 우리 새 상태</p>
-        <div class="seg-wrap" role="group" aria-label="새 상태 선택">
-          <button type="button" class="seg on" data-bird="adult" aria-pressed="true"><b>성조</b><small>건강한 다 큰 새 · 20~25℃</small></button>
-          <button type="button" class="seg" data-bird="vuln" aria-pressed="false"><b>새끼·노령·병든 새</b><small>권장 26~32℃</small></button>
-        </div>
-
-        <p class="sub-label">2 · 지금 방 온도</p>
-        <div class="temp-row">
-          <output class="temp-big" id="birdOut" for="birdT">22℃</output>
-          <div class="range-wrap">
-            <input type="range" id="birdT" min="0" max="36" step="1" value="22" aria-label="앵무새 방 온도(섭씨)">
-            <div class="range-scale"><span>0℃</span><span>10℃</span><span>25℃</span><span>36℃</span></div>
+      <div class="card input-card">
+        <div class="step">
+          <div class="step-head"><span class="step-badge">01</span><h3 class="step-title">우리 새 상태</h3></div>
+          <div class="seg-wrap" role="group" aria-label="새 상태 선택">
+            <button type="button" class="seg on" data-bird="adult" aria-pressed="true"><b>성조</b><small>건강한 다 큰 새 · 20~25℃</small></button>
+            <button type="button" class="seg" data-bird="vuln" aria-pressed="false"><b>새끼·노령·병든 새</b><small>권장 26~32℃</small></button>
           </div>
         </div>
-        <div class="presets" aria-label="자주 쓰는 온도">
-          <button type="button" class="preset" data-target="birdT" data-val="8">8℃</button>
-          <button type="button" class="preset" data-target="birdT" data-val="15">15℃</button>
-          <button type="button" class="preset" data-target="birdT" data-val="22">22℃</button>
-          <button type="button" class="preset" data-target="birdT" data-val="28">28℃</button>
-          <button type="button" class="preset" data-target="birdT" data-val="34">34℃</button>
+
+        <div class="step">
+          <div class="step-head"><span class="step-badge">02</span><h3 class="step-title">지금 방 온도</h3><span class="step-note">0~36℃</span></div>
+          <div class="temp-row">
+            <output class="temp-big" id="birdOut" for="birdT">22℃</output>
+            <div class="range-wrap">
+              <input type="range" id="birdT" min="0" max="36" step="1" value="22" aria-label="앵무새 방 온도(섭씨)">
+              <div class="range-scale"><span>0℃</span><span>10℃</span><span>25℃</span><span>36℃</span></div>
+            </div>
+          </div>
+          <ul class="zone-legend" aria-label="온도 구간 색 안내">
+            <li><i class="z-safe" aria-hidden="true"></i><span id="birdLgSafe">안전 20~25℃</span></li>
+            <li><i class="z-warn" aria-hidden="true"></i><span id="birdLgWarn">주의 10~20℃ · 25~30℃</span></li>
+            <li><i class="z-danger" aria-hidden="true"></i><span id="birdLgDanger">위험 10℃ 미만</span></li>
+          </ul>
+          <div class="presets" aria-label="자주 쓰는 온도">
+            <button type="button" class="preset" data-target="birdT" data-val="8">8℃</button>
+            <button type="button" class="preset" data-target="birdT" data-val="15">15℃</button>
+            <button type="button" class="preset" data-target="birdT" data-val="22">22℃</button>
+            <button type="button" class="preset" data-target="birdT" data-val="28">28℃</button>
+            <button type="button" class="preset" data-target="birdT" data-val="34">34℃</button>
+          </div>
+          <p class="input-hint">온도는 <b>케이지 높이(새가 앉아 있는 자리)</b> 기준이에요. 창가·바닥 근처는 더 차가워요.</p>
         </div>
-        <p class="input-hint">온도는 <b>케이지 높이(새가 앉아 있는 자리)</b> 기준이에요. 창가·바닥 근처는 더 차가워요.</p>
       </div>
 
-      <div class="card" aria-live="polite">
+      <div class="card result-card st-safe" aria-live="polite">
         <p class="res-k">오늘 밤 안전 등급</p>
         <div class="grade g-safe" id="birdGrade"><span class="g-dot" aria-hidden="true"></span><span class="g-lb">안전</span></div>
         <p class="res-verdict" id="birdVerdict">방 온도 22℃ · 성조 권장 20~25℃ 안</p>
         <p class="res-tag" id="birdTag"></p>
-        <div class="keyfact"><span class="kf-k">성조</span><span class="kf-v">20~25℃</span><span class="kf-k">새끼·노령·병든 새 26~32℃ · 10℃ 아래 위험</span></div>
-        <p class="tips-h">지금 먼저 할 일</p>
-        <ol class="tips" id="birdTips"></ol>
-        <button type="button" class="copy-btn" id="birdCopy">결과 복사</button>
+        <div class="keyfact"><span class="kf-main"><span class="kf-k">성조</span><span class="kf-v">20~25℃</span></span><span class="kf-sub">새끼·노령·병든 새 26~32℃ · 10℃ 아래 위험</span></div>
+        <div class="tips-box">
+          <p class="tips-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.2h5.4L10.8 21l7.7-10.2h-5.4L13 3Z"/></svg>지금 먼저 할 일</p>
+          <ol class="tips" id="birdTips"></ol>
+        </div>
+        <button type="button" class="copy-btn" id="birdCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.8A2.3 2.3 0 0 0 13.2 4.5H6.8A2.3 2.3 0 0 0 4.5 6.8v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></svg>결과 복사</button>
       </div>
     </div>
 
@@ -611,12 +988,18 @@
     </div>
 
     <div class="danger-box" role="note">
-      <p class="danger-h">응급 신호가 보이면, 계산보다 병원 먼저</p>
-      <p>새가 날개를 늘어뜨리고 숨을 가쁘게 쉬거나, 몸이 차갑고 꼬리 깃이 처지며 반응이 없으면 지켜보지 말고 <b>조류 진료가 가능한 동물병원에 먼저 연락</b>하세요. 옮기는 동안에는 따뜻하고 바람 없는 상자에 넣되, 뜨거운 핫팩·직사광은 닿지 않게 해 주세요. 주방 논스틱 조리기구를 과열했을 때도 같은 PTFE 가스 위험이 있어요.</p>
+      <div class="danger-inner">
+        <p class="danger-h"><span class="danger-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 3.6 19h16.8L12 4.2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>응급 신호가 보이면, 계산보다 병원 먼저</p>
+        <p>새가 날개를 늘어뜨리고 숨을 가쁘게 쉬거나, 몸이 차갑고 꼬리 깃이 처지며 반응이 없으면 지켜보지 말고 <b>조류 진료가 가능한 동물병원에 먼저 연락</b>하세요. 옮기는 동안에는 따뜻하고 바람 없는 상자에 넣되, 뜨거운 핫팩·직사광은 닿지 않게 해 주세요. 주방 논스틱 조리기구를 과열했을 때도 같은 PTFE 가스 위험이 있어요.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3 class="card-h">오늘 밤 체크리스트</h3>
+    <div class="card check-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.2 12.2 2.6 2.6 5-5.2"/></svg></span>
+        <h3 class="card-h">오늘 밤 체크리스트</h3>
+        <span class="card-sub">6가지</span>
+      </div>
       <ul class="checklist" id="birdCheck">
         <li><label><input type="checkbox"><span>빛 나는 보온등은 밤에 끄고 <b>12시간은 어둡게</b></span></label></li>
         <li><label><input type="checkbox"><span>밤용 히터는 <b>빛 없는 세라믹 히팅 램프</b>로</span></label></li>
@@ -627,37 +1010,52 @@
       </ul>
     </div>
 
-    <div class="card stack" style="margin-top:14px">
-      <div>
+    <div class="card prods-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></span>
         <h3 class="card-h">함께 준비하면 좋은 용품</h3>
-        <div class="prods two">
-          <article class="prod">
+        <span class="card-sub">추천 2</span>
+      </div>
+      <div class="prods two">
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">세라믹 히팅 램프</span>
+            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5h10v6H19z"/><path d="M19 11c-7 2.5-11 8-11 18h32c0-10-4-15.5-11-18"/><path d="M18.5 29a5.5 5.5 0 0 0 11 0"/><path d="M24 38v3M15 37l-1.8 2.6M33 37l1.8 2.6"/></svg>
+          </div>
+          <div class="prod-body">
             <p class="prod-name">스파크주 세라믹 히팅 램프 50W</p>
             <p class="prod-opt">50W · 1개</p>
             <p class="prod-desc">빛이 없는 세라믹 히팅 램프. 상세에서 PTFE·불소수지 코팅 문구가 없는지 확인하고, 온도조절기와 함께 케이지 밖에 설치하세요.</p>
-            <a class="prod-cta" href="https://link.coupang.com/a/jOiMsKGmMC" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_bird_ceramic_lamp">세라믹 히팅 램프 보기 →</a>
-          </article>
-          <article class="prod">
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jOiMsKGmMC" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_bird_ceramic_lamp">세라믹 히팅 램프 보기 →</a></div>
+        </article>
+        <article class="prod">
+          <div class="prod-media" aria-hidden="true">
+            <span class="prod-tag">디지털 온습도계</span>
+            <svg class="art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="28" height="30" rx="6"/><path d="M24 15c2.8 3.6 4.4 6 4.4 8.2a4.4 4.4 0 0 1-8.8 0c0-2.2 1.6-4.6 4.4-8.2Z"/><path d="M16 33h16"/><circle cx="33.5" cy="15.5" r="1.2"/></svg>
+          </div>
+          <div class="prod-body">
             <p class="prod-name">[1+1] 테라돔 테라리움 파충류 부착식 디지털 온습도계</p>
             <p class="prod-opt">블랙 · 2개</p>
             <p class="prod-desc">케이지 높이의 온도·습도를 따로 재는 디지털 온습도계. 케이지 밖에서 붙여 확인하세요.</p>
-            <a class="prod-cta" href="https://link.coupang.com/a/jOiOcYQ6w0" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_bird_thermo">디지털 온습도계 보기 →</a>
-          </article>
-        </div>
-        <p class="safety-line">히터는 <b>온도조절기</b>와 함께, <b>케이지 밖</b>·새가 <b>닿지 않게</b> 설치하세요. 램프 제품 상세에서 <b>PTFE(테프론·불소수지) 코팅이 없는지</b> 꼭 확인하세요.</p>
+          </div>
+          <div class="prod-foot"><a class="prod-cta" href="https://link.coupang.com/a/jOiOcYQ6w0" target="_blank" rel="sponsored nofollow noopener" data-intent="pet_bird_thermo">디지털 온습도계 보기 →</a></div>
+        </article>
       </div>
+      <p class="safety-line">히터는 <b>온도조절기</b>와 함께, <b>케이지 밖</b>·새가 <b>닿지 않게</b> 설치하세요. 램프 제품 상세에서 <b>PTFE(테프론·불소수지) 코팅이 없는지</b> 꼭 확인하세요.</p>
     </div>
 
-    <div class="card stack" style="margin-top:14px">
-      <div>
+    <div class="card read-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A2.5 2.5 0 0 1 5 20.5Z"/></svg></span>
         <h3 class="card-h">더 자세히 읽기 · 펫살림노트</h3>
-        <!-- 12/28 19:25 공개 확인 — 13호 실 URL 연결 (앵무새 겨울 보온등 코팅) -->
-        <a class="read-item" href="https://sseolpick.tistory.com/entry/앵무새-겨울-보온등-코팅" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/앵무새-겨울-보온등-코팅">
-          <b>앵무새 겨울 보온등, 밤새 켜 두면 안 되는 이유와 코팅 확인법</b>
-          <span>펫살림노트에서 읽기 →</span>
-        </a>
-        <a class="home-btn" href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
       </div>
+      <!-- 12/28 19:25 공개 확인 — 13호 실 URL 연결 (앵무새 겨울 보온등 코팅) -->
+      <a class="read-item" href="https://sseolpick.tistory.com/entry/앵무새-겨울-보온등-코팅" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/앵무새-겨울-보온등-코팅">
+        <b>앵무새 겨울 보온등, 밤새 켜 두면 안 되는 이유와 코팅 확인법</b>
+        <span>펫살림노트에서 읽기 →</span>
+      </a>
+      <a class="home-btn" href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
     </div>
   </section>
 
@@ -669,23 +1067,34 @@
     </div>
 
     <div class="card">
-      <h3 class="card-h">UVB 한눈에 보기</h3>
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16M14.5 4v16"/></svg></span>
+        <h3 class="card-h">UVB 한눈에 보기</h3>
+        <span class="card-sub">6가지</span>
+      </div>
       <div class="tbl-wrap">
         <table class="tbl">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">기준</th></tr>
+          </thead>
           <tbody>
-            <tr><th>UVB 5.0</th><td>열대·숲성 파충류(레오파드게코 등)에 쓰는 표준이에요.</td></tr>
-            <tr><th>UVB 10.0</th><td>사막성 파충류(거북이·사막 도마뱀 등)에 더 강한 UVB예요.</td></tr>
-            <tr><th>설치 거리</th><td><b>23~30cm</b>. 제품 안내와 종에 맞춰 조절하세요.</td></tr>
-            <tr><th>교체 주기</th><td><b>9~12개월마다</b>. 눈에 불빛이 보여도 UVB 출력은 서서히 줄어요.</td></tr>
-            <tr><th>유리·플라스틱</th><td>UVB를 막아요. <b>망(철망) 위</b>에 설치하세요.</td></tr>
-            <tr><th>겨울 실내</th><td>보온(온도)과 UVB를 함께 확인하세요. 레오파드게코는 25~30℃·습도 20~30%를 참고해요.</td></tr>
+            <tr><th scope="row">UVB 5.0</th><td>열대·숲성 파충류(레오파드게코 등)에 쓰는 표준이에요.</td></tr>
+            <tr><th scope="row">UVB 10.0</th><td>사막성 파충류(거북이·사막 도마뱀 등)에 더 강한 UVB예요.</td></tr>
+            <tr><th scope="row">설치 거리</th><td><b>23~30cm</b>. 제품 안내와 종에 맞춰 조절하세요.</td></tr>
+            <tr><th scope="row">교체 주기</th><td><b>9~12개월마다</b>. 눈에 불빛이 보여도 UVB 출력은 서서히 줄어요.</td></tr>
+            <tr><th scope="row">유리·플라스틱</th><td>UVB를 막아요. <b>망(철망) 위</b>에 설치하세요.</td></tr>
+            <tr><th scope="row">겨울 실내</th><td>보온(온도)과 UVB를 함께 확인하세요. 레오파드게코는 25~30℃·습도 20~30%를 참고해요.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <div class="card" style="margin-top:14px">
-      <h3 class="card-h">겨울 점검 체크리스트</h3>
+    <div class="card check-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.2 12.2 2.6 2.6 5-5.2"/></svg></span>
+        <h3 class="card-h">겨울 점검 체크리스트</h3>
+        <span class="card-sub">6가지</span>
+      </div>
       <ul class="checklist">
         <li><label><input type="checkbox"><span>UVB 램프를 산 날·바꾼 날을 적어 두기</span></label></li>
         <li><label><input type="checkbox"><span><b>9~12개월</b>이 지났으면 새 램프로 교체</span></label></li>
@@ -696,8 +1105,11 @@
       </ul>
     </div>
 
-    <div class="card" style="margin-top:14px">
-      <h3 class="card-h">더 자세히 읽기 · 펫살림노트</h3>
+    <div class="card read-card">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A2.5 2.5 0 0 1 5 20.5Z"/></svg></span>
+        <h3 class="card-h">더 자세히 읽기 · 펫살림노트</h3>
+      </div>
       <!-- 12/29 09:53 공개 확인 — 14호 실 URL 연결 (레오파드게코 겨울 UVB) -->
       <a class="read-item" href="https://sseolpick.tistory.com/entry/레오파드게코-겨울-uvb" target="_blank" rel="noopener" data-article="https://sseolpick.tistory.com/entry/레오파드게코-겨울-uvb">
         <b>레오파드게코 겨울 UVB, 5.0과 10.0 중 무엇을 켜야 할까</b>
@@ -708,37 +1120,40 @@
   </section>
 
   <section class="refs" aria-label="계산 기준과 출처">
-    <h2>계산 기준과 출처</h2>
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 5.8v5.7c0 4.3 3.1 7.4 7.5 8.7 4.4-1.3 7.5-4.4 7.5-8.7V5.8L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg>계산 기준과 출처</h2>
     <ul>
       <li><b>햄스터</b>: 권장 18~21℃(PDSA·Woodgreen), 20℃ 아래 주의, 10℃ 이하 가짜 동면(토퍼) 위험(PetMD·MSD). 22~24℃는 권장 상한 초과, 25℃ 이상은 고온 위험으로 분류했어요.</li>
       <li><b>관상어</b>: 구피 22~28℃·베타 24~26℃(RSPCA). 히터 출력은 물 1L당 0.7~1.3W 기준으로 계산하고, 표준 제품 출력(25·50·75·100·150·200·300W) 중 범위에 맞는 값을 골라요.</li>
       <li><b>앵무새</b>: 성조 20~25℃, 새끼·노령·병든 새 26~32℃, 10℃ 아래 위험(RSPCA). 12시간 밝음·12시간 어둠과 PTFE 가스 경고는 VCA·AAV·Cornell 자료를 따랐어요.</li>
       <li><b>파충류</b>: UVB 5.0/10.0 구분, 설치 거리 23~30cm, 9~12개월 교체(MSD·VCA·IHS). 레오파드게코 25~30℃·습도 20~30%.</li>
     </ul>
-    <p style="margin-top:8px">이 계산기는 일반 정보 제공용이며 수의학적 진단·치료를 대신하지 않습니다. 응급 증상이 있으면 특수동물(조류·파충류 포함) 진료가 가능한 동물병원에 먼저 연락하세요.</p>
+    <p>이 계산기는 일반 정보 제공용이며 수의학적 진단·치료를 대신하지 않습니다. 응급 증상이 있으면 특수동물(조류·파충류 포함) 진료가 가능한 동물병원에 먼저 연락하세요.</p>
   </section>
 
 </main>
 
-<footer class="foot">
+<footer class="footwrap">
   <div class="wrap">
-    <p><b>펫살림노트 · 특수동물 겨울 안전 도구</b></p>
-    <p>이 페이지는 일반 정보 제공용이며 수의학적 진단·치료를 대신하지 않습니다. 응급 증상이 있으면 특수동물 진료가 가능한 동물병원에 먼저 연락하세요.</p>
-    <div class="foot-links">
-      <a href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
-      <a href="pet-links.html?src=winter-check">링크 허브로 돌아가기</a>
+    <div class="foot">
+      <div class="foot-head">
+        <img class="foot-logo" src="assets/petsalimnote-logo-lux-c.png" alt="" width="26" height="26">
+        <p style="margin:0"><b>펫살림노트 · 특수동물 겨울 안전 도구</b></p>
+      </div>
+      <p>이 페이지는 일반 정보 제공용이며 수의학적 진단·치료를 대신하지 않습니다. 응급 증상이 있으면 특수동물 진료가 가능한 동물병원에 먼저 연락하세요.</p>
+      <div class="foot-links">
+        <a href="https://sseolpick.tistory.com" target="_blank" rel="noopener">펫살림노트 전체 글 보기 →</a>
+        <a href="pet-links.html?src=winter-check">링크 허브로 돌아가기</a>
+      </div>
+      <p class="copy">© 2026 펫살림노트</p>
     </div>
-    <p class="copy">© 2026 펫살림노트</p>
   </div>
 </footer>
-
-</div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
 <noscript>
   <div class="wrap" style="padding-bottom:20px">
-    <p style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:12px 14px;font-size:14px;color:#3F3F46;">JavaScript를 켜면 입력한 온도에 따른 안전 등급과 히터 출력이 자동으로 계산됩니다. 기준 표는 위의 계산 기준과 출처에서 확인할 수 있어요.</p>
+    <p style="background:#F7F8FA;border:1px solid #EBEEF2;border-radius:12px;padding:12px 14px;font-size:14px;color:#475569;">JavaScript를 켜면 입력한 온도에 따른 안전 등급과 히터 출력이 자동으로 계산됩니다. 기준 표는 위의 계산 기준과 출처에서 확인할 수 있어요.</p>
   </div>
 </noscript>
 
@@ -803,6 +1218,11 @@
   function paintGrade(el, g){
     el.className = 'grade g-' + g;
     $('.g-lb', el).textContent = (g === 'safe' ? SAFE : g === 'warn' ? WARN : DANGER);
+    var rc = el.closest ? el.closest('.result-card') : null;
+    if(rc){
+      rc.classList.remove('st-safe', 'st-warn', 'st-danger');
+      rc.classList.add('st-' + g);
+    }
   }
   function fillTips(ol, arr){
     ol.innerHTML = '';
@@ -969,6 +1389,16 @@
     $('#fishTOut').textContent = fmt(t) + '℃';
     var s = fishState(L, t);
     fishLast = s;
+    var fsp = s.sp;
+    var fz = function(v){ return ((v - 10) / 24 * 100).toFixed(2) + '%'; };
+    fishT.style.setProperty('--z1', fz(fsp.dlo));
+    fishT.style.setProperty('--z2', fz(fsp.min));
+    fishT.style.setProperty('--z3', fz(fsp.max));
+    fishT.style.setProperty('--z4', fz(fsp.dhi));
+    var fLgS = $('#fishLgSafe'), fLgW = $('#fishLgWarn'), fLgD = $('#fishLgDanger');
+    if(fLgS) fLgS.textContent = '안전 ' + fsp.min + '~' + fsp.max + '℃';
+    if(fLgW) fLgW.textContent = '주의 ' + fsp.dlo + '~' + fsp.min + '℃ · ' + fsp.max + '~' + fsp.dhi + '℃';
+    if(fLgD) fLgD.textContent = '위험 ' + fsp.dlo + '℃ 미만 · ' + fsp.dhi + '℃ 초과';
     $('#fishWatt').textContent = s.w.pick + 'W';
     $('#fishWattSub').textContent = '물 ' + L + 'L × 0.7~1.3W/L = ' + fmt(s.w.lo) + '~' + fmt(s.w.hi) + 'W';
     var note = $('#fishNote');
@@ -1113,6 +1543,21 @@
     $('#birdOut').textContent = t + '℃';
     var s = birdState(birdStatus, t);
     birdLast = s;
+    var bz = function(v){ return (v / 36 * 100).toFixed(2) + '%'; };
+    birdT.style.setProperty('--z1', bz(10));
+    if(birdStatus === 'adult'){
+      birdT.style.setProperty('--z2', bz(20));
+      birdT.style.setProperty('--z3', bz(25));
+      birdT.style.setProperty('--z4', bz(30));
+    } else {
+      birdT.style.setProperty('--z2', bz(26));
+      birdT.style.setProperty('--z3', bz(32));
+      birdT.style.setProperty('--z4', '100%');
+    }
+    var bLgS = $('#birdLgSafe'), bLgW = $('#birdLgWarn'), bLgD = $('#birdLgDanger');
+    if(bLgS) bLgS.textContent = birdStatus === 'adult' ? '안전 20~25℃' : '안전 26~32℃';
+    if(bLgW) bLgW.textContent = birdStatus === 'adult' ? '주의 10~20℃ · 25~30℃' : '주의 10~26℃ · 32℃ 초과';
+    if(bLgD) bLgD.textContent = '위험 10℃ 미만';
     paintGrade($('#birdGrade'), s.g);
     $('#birdVerdict').textContent = s.verdict;
     $('#birdTag').textContent = s.tag;
