@@ -52,3 +52,12 @@
 - **신규 제휴 6종(`sseolpickpet`, `curl -sI` 302 검증)**: 강아지 — 자유펫 레드허니밤 `215888823`(jTU7eOKxC8) · 바사바사 발열 패딩 조끼 `7756492836`(jTU9GCJWAm) · 탐사 노워시 풋 버블 클렌저 `6346404020`(jTVbzx3xv2) / 고양이 — oneisall 스테인리스 급수기 `8880019852`(jTVdsDAG72) · 아이리버 ITH-100 `9642046260`(jTVfhTfZJY) · 펫츠몬 극세사 숨숨집 `7885601149`(jTVg85cD36). 기존 4종의 쿠팡 8링크·티스토리 13곳·이미지 8장·로직은 무수정.
 - **이미지**: `assets/products/09-dog-paw-balm.webp` ~ `14-cat-hideout.webp` 6장 추가(1024×640, v4와 같은 쿨그레이 스튜디오 실사). 총 14장.
 - **`pet-links.html` v3**: `#F2F4F6` 캔버스 + `#FFFFFF`(`1px #E2E6EC` + 미세 그림자) 카드 + `#F7F8FA` 인셋 박스 3단 레이어. 피처 카드 `6종 동물 겨울 케어 계산기`로 최신화, 기존 앵커 13개·로고 C·GA4 `hub_click` 유지.
+
+## 2027-01-01 · 모바일 쿠팡 MLP 이탈 방지 안내 + 링크 허브 틱톡 채널
+
+- **`pet-winter-check.html`**: 쿠팡 제휴 CTA 14개 전체(`link.coupang.com/a/…`, `href`·`data-intent`·`subid` 무수정) 바로 아래 `.prod-foot` 안에 한 줄 안내 `.mlp-note`를 넣었습니다.
+  `※ 쿠팡에서 ‘선택한 상품’ 표시가 붙은 카드를 한 번 더 눌러 주세요.`
+  모바일 쿠팡 앱이 `link.coupang.com/a/…` 클릭 시 `선택한 상품` 배지가 붙은 카드 목록을 먼저 띄워 이탈하는 것을 막기 위한 문구입니다. 12.5px·600·`var(--ink-2)`·가운데 정렬·`word-break:keep-all`·`text-wrap:balance`, 390px에서 2줄·1440px 3열에서 1~2줄, 가로 넘침 0.
+  링크별 분포: 강아지 3 · 고양이 3 · 햄스터 3 · 관상어 3 · 앵무새 2 = 14.
+- **`pet-links.html`**: 채널 목록에 **틱톡 `@milo.daily365`**(`https://www.tiktok.com/@milo.daily365`)를 추가해 6채널 체제로 맞췄고(`data-sec="channel" data-target="tiktok"`), meta·og:description에도 틱톡을 넣었습니다. 쿠팡 직링크는 없어(대가성 문구만 유지) MLP 안내는 넣지 않았습니다.
+- **검증**: 외부 링크 전수 `curl -sIL` 200(깨진 링크 0, 틱톡 200·`uniqueId:milo.daily365`·`nickname:펫살림노트` 확인), Playwright 390/1440 라이브 — 가로 넘침 0, 콘솔 에러 0, 쿠팡 링크 14/14 보존.
