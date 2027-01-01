@@ -61,3 +61,11 @@
   링크별 분포: 강아지 3 · 고양이 3 · 햄스터 3 · 관상어 3 · 앵무새 2 = 14.
 - **`pet-links.html`**: 채널 목록에 **틱톡 `@milo.daily365`**(`https://www.tiktok.com/@milo.daily365`)를 추가해 6채널 체제로 맞췄고(`data-sec="channel" data-target="tiktok"`), meta·og:description에도 틱톡을 넣었습니다. 쿠팡 직링크는 없어(대가성 문구만 유지) MLP 안내는 넣지 않았습니다.
 - **검증**: 외부 링크 전수 `curl -sIL` 200(깨진 링크 0, 틱톡 200·`uniqueId:milo.daily365`·`nickname:펫살림노트` 확인), Playwright 390/1440 라이브 — 가로 넘침 0, 콘솔 에러 0, 쿠팡 링크 14/14 보존.
+
+## 2027-01-01 · `pet-links.html` 프로필 링크 3번 「강아지 겨울 신발 기준표」 카드
+
+- IG 릴스·틱톡 3호(`1/3 08:47`, 「강아지 겨울 신발, 사이즈표만 보고 사면 안 됩니다」)의 `프로필 링크 [3번]` CTA 착지용 카드를 마스트헤드 바로 아래 상단에 추가했습니다.
+- 카드 구성: `3번` 배지 · `강아지 겨울 신발 기준표` 제목 · 3기준(01 발 폭 실측 / 02 홈 있는 밑창 / 03 벨크로 고정) · 귀가 후 발가락 사이 확인 1줄 · 참고 링크 2개 · 쿠팡 MLP 안내 1줄.
+- 참고 링크: 핀 112호 착지 상품 `https://link.coupang.com/a/jXyCmpzB9M`(`target="_blank" rel="sponsored nofollow noopener"`, `data-sec="standard" data-target="pin112"`, 값 무수정) · 블로그스팟 2호 `https://petsalimnote.blogspot.com/2026/12/dog-winter-coat-sizing.html`.
+- 쿠팡 링크 1곳이 새로 들어가 카드 하단에 `※ 쿠팡에서 ‘선택한 상품’ 표시가 붙은 카드를 한 번 더 눌러 주세요.` 안내를 함께 넣었습니다(푸터 대가성 문구 유지).
+- 클린 화이트 3단 레이어 유지(새 색상 0), 가격 숫자·과장 0, 기존 가이드 5개·채널 6개 무손상. 390·360·1440px 가로 넘침 0, 콘솔 에러 0.
