@@ -217,8 +217,8 @@
   .foot p{ margin:0 0 6px; font-size:13px; line-height:1.65; font-weight:400; color:var(--ink-2); }
   .foot .copy{ margin:10px 0 0; font-size:12.5px; font-weight:500; letter-spacing:.02em; color:var(--ink-3); }
 
-  /* ── 프로필 링크 3번 · 기준표 카드 ── */
-  .standard{ margin:0 0 18px; }
+  /* ── 프로필 링크 · 기준표 / 겨울 관리표 카드 ── */
+  .standard, .cycle{ margin:0 0 18px; }
   .std-card{
     padding:18px; border-radius:18px; background:var(--card);
     border:1px solid var(--line); box-shadow:var(--shadow-card);
@@ -229,6 +229,7 @@
     min-width:60px; height:46px; padding:0 12px; border-radius:12px;
     background:var(--point); color:#FFFFFF; font-size:20px; line-height:1; font-weight:800; letter-spacing:-.01em;
   }
+  .std-no-label{ padding:0 14px; font-size:17px; letter-spacing:-.01em; }
   .std-head{ min-width:0; display:flex; flex-direction:column; gap:2px; }
   .std-kicker{ font-size:13px; line-height:1.4; font-weight:700; color:var(--ink-2); }
   .std-title{ margin:0; font-size:clamp(21px, 5.6vw, 23px); line-height:1.3; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
@@ -245,6 +246,11 @@
   .std-item{ min-width:0; display:flex; flex-direction:column; gap:2px; }
   .std-item strong{ font-size:16px; line-height:1.4; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
   .std-item span{ font-size:14px; line-height:1.55; color:var(--ink-2); }
+  .std-when{
+    flex:none; min-width:58px; height:28px; padding:0 8px; border-radius:8px; display:grid; place-items:center;
+    background:var(--card); border:1px solid var(--line); color:var(--ink);
+    font-size:13px; line-height:1; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  }
   .std-after{ margin:0 0 14px; padding:0 2px; font-size:14.5px; line-height:1.6; font-weight:600; color:var(--ink); }
   .std-after strong{ font-weight:800; }
   .std-ref{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px; }
@@ -271,6 +277,7 @@
       grid-template-areas:
         "head head"
         "std std"
+        "cycle cycle"
         "tool tool"
         "guides channels"
         "foot foot";
@@ -285,6 +292,7 @@
     .masthead h1{ margin:0 0 1px; font-size:24px; }
     .tagline{ font-size:15px; }
     .standard{ grid-area:std; margin:0 0 18px; }
+    .cycle{ grid-area:cycle; margin:0 0 18px; }
     .std-card{ padding:18px 20px; }
     .std-list{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
     .std-list li{ height:100%; }
@@ -366,6 +374,54 @@
         <span class="std-ref-label">참고</span>
         <a href="https://link.coupang.com/a/jXyCmpzB9M" data-sec="standard" data-target="pin112" target="_blank" rel="sponsored nofollow noopener">핀 112호 · 강아지 겨울 신발 보기</a>
         <a href="https://petsalimnote.blogspot.com/2026/12/dog-winter-coat-sizing.html" data-sec="standard" data-target="blogspot-coat-sizing">블로그스팟 · 강아지 겨울 방한복 사이즈 기준</a>
+      </div>
+      <p class="std-mlp">※ 쿠팡에서 ‘선택한 상품’ 표시가 붙은 카드를 한 번 더 눌러 주세요.</p>
+    </article>
+  </section>
+
+  <!-- ── 프로필 링크 · 겨울 관리표 (고양이 겨울 관리 주기 6단계) ── -->
+  <section class="cycle" aria-labelledby="cycle-title">
+    <article class="std-card">
+      <div class="std-top">
+        <span class="std-no std-no-label">겨울 관리표</span>
+        <div class="std-head">
+          <span class="std-kicker">프로필 링크 · 고양이 겨울 관리</span>
+          <h2 class="std-title" id="cycle-title">고양이 겨울 관리 주기 6단계</h2>
+        </div>
+      </div>
+      <ol class="std-list">
+        <li>
+          <span class="std-when">매일</span>
+          <div class="std-item"><strong>습도 40~60% · 물그릇 · 화장실</strong><span>자기 전 3분, 습도계부터 보고 물그릇 물을 새로 갈아요. 화장실 오줌·대변도 확인해요.</span></div>
+        </li>
+        <li>
+          <span class="std-when">매주</span>
+          <div class="std-item"><strong>귀 · 발바닥 · 빗질</strong><span>귀는 거즈로 귓바퀴만 닦고, 발바닥 패드 갈라짐을 보고, 빗질은 목덜미부터 4단계로 해요.</span></div>
+        </li>
+        <li>
+          <span class="std-when">2주마다</span>
+          <div class="std-item"><strong>정수기 필터 · 모래 전체 갈이</strong><span>필터와 펌프를 흐르는 물에 헹구고, 모래통은 비워 세척·건조한 뒤 새 모래로 갈아요.</span></div>
+        </li>
+        <li>
+          <span class="std-when">매월</span>
+          <div class="std-item"><strong>발톱 · 가습기 수조 세척</strong><span>발톱은 투명한 부분만 핑크 혈관 앞까지 하나씩, 수조는 식초 물로 헹군 뒤 완전히 말려요.</span></div>
+        </li>
+        <li>
+          <span class="std-when">분기</span>
+          <div class="std-item"><strong>스크래처 · 담요 · 온열매트</strong><span>스크래처 밑판·기둥 흔들림, 담요 털 빠짐, 온열매트 44도 이하와 전선을 점검해요.</span></div>
+        </li>
+        <li>
+          <span class="std-when">6개월+</span>
+          <div class="std-item"><strong>정기검진 · 체중 · 구강</strong><span>병원 정기검진 때 체중과 구강 상태를 함께 확인해요.</span></div>
+        </li>
+      </ol>
+      <p class="std-after"><strong>안 하면</strong> 물이 부족해 소변이 농축되면 방광염 위험이 커지고, 온열매트 44도 이상은 저온 화상 위험이 커져요.</p>
+      <div class="std-ref">
+        <span class="std-ref-label">참고</span>
+        <a href="https://holyyomi.github.io/winter-check/pet-winter-check.html#cat" data-sec="cycle" data-target="cat-calculator">고양이 겨울 계산기 · 습도·물그릇 목표</a>
+        <a href="https://sseolpick.tistory.com/entry/%EA%B3%A0%EC%96%91%EC%9D%B4-%EA%B2%A8%EC%9A%B8-%EB%AC%BC-%EC%84%AD%EC%B7%A8" data-sec="cycle" data-target="cat-winter-water">티스토리 · 고양이 겨울 물 섭취</a>
+        <a href="https://petsalimnote.blogspot.com/2026/12/cat-litter-dust-winter.html" data-sec="cycle" data-target="cat-litter-dust-winter">블로그스팟 · 고양이 모래 먼지</a>
+        <a href="https://link.coupang.com/a/jTVdsDAG72" data-sec="cycle" data-target="coupang-cat-fountain" target="_blank" rel="sponsored nofollow noopener">쿠팡 · 고양이 스테인리스 급수기 보기</a>
       </div>
       <p class="std-mlp">※ 쿠팡에서 ‘선택한 상품’ 표시가 붙은 카드를 한 번 더 눌러 주세요.</p>
     </article>
